@@ -1,0 +1,122 @@
+<UserControl x:Class="AutoClicker.App.Views.HotkeysView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AutoClicker.App.ViewModels"
+             xmlns:local="clr-namespace:AutoClicker.App.Views"
+             Unloaded="OnUnloaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AutoClicker.App;component/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+        <TextBlock Text="{Binding [Nav.Hotkeys]}" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Margin="0,10,0,0" Text="{Binding [Hotkeys.Intro]}" FontSize="15" TextWrapping="Wrap"
+                   Foreground="{DynamicResource Brush.TextSecondary}" />
+
+        <ItemsControl Margin="0,22,0,0" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:HotkeyRowViewModel}">
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12"
+                            AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyRow_{0}}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Margin="0,4,0,0" Text="{Binding Hint}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding BindingText}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Right"
+                                               AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyBinding_{0}}" />
+                                    <TextBlock Text="{Binding StatusText}" HorizontalAlignment="Right" Margin="0,2,0,0"
+                                               AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyStatus_{0}}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                                        <Setter Property="Foreground" Value="#E5484D" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+
+                            <local:HotkeyCaptureBox Margin="0,12,0,0" Style="{StaticResource InputTextBoxStyle}"
+                                                    Text="{Binding CapturePrompt, Mode=OneWay}"
+                                                    CaptureCommand="{Binding CaptureCommand}"
+                                                    Visibility="{Binding IsCapturing, Converter={StaticResource BoolToVisibility}}"
+                                                    AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyCapture_{0}}" />
+                            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Text="{Binding DataContext.[Hotkeys.CaptureHint], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                       Foreground="{DynamicResource Brush.TextSecondary}"
+                                       Visibility="{Binding IsCapturing, Converter={StaticResource BoolToVisibility}}" />
+
+                            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="{Binding Message}"
+                                       Visibility="{Binding HasMessage, Converter={StaticResource BoolToVisibility}}"
+                                       AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyMessage_{0}}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#E5484D" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" MinWidth="84"
+                                        Content="{Binding DataContext.[Hotkeys.Change], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        Command="{Binding EditCommand}"
+                                        Visibility="{Binding IsCapturing, Converter={StaticResource InverseBoolToVisibility}}"
+                                        AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyEdit_{0}}" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" MinWidth="84"
+                                        Content="{Binding DataContext.[Hotkeys.Cancel], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        Command="{Binding CancelCommand}"
+                                        Visibility="{Binding IsCapturing, Converter={StaticResource BoolToVisibility}}"
+                                        AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyCancel_{0}}" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" MinWidth="84"
+                                        Content="{Binding DataContext.[Hotkeys.Clear], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        Command="{Binding ClearCommand}"
+                                        AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyClear_{0}}" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" MinWidth="84"
+                                        Content="{Binding DataContext.[Hotkeys.Retry], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        Command="{Binding RetryCommand}"
+                                        Visibility="{Binding IsFailed, Converter={StaticResource BoolToVisibility}}"
+                                        AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyRetry_{0}}" />
+                                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Center"
+                                          Content="{Binding DataContext.[Hotkeys.Col.Enabled], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                          IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                          Visibility="{Binding CanToggleEnabled, Converter={StaticResource BoolToVisibility}}"
+                                          AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyEnabled_{0}}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Margin="0,4,0,0"
+                Content="{Binding [Hotkeys.ResetDefaults]}" Command="{Binding ResetDefaultsCommand}"
+                AutomationProperties.AutomationId="ResetHotkeysButton" />
+        <TextBlock Margin="0,16,0,0" TextWrapping="Wrap" Text="{Binding [Hotkeys.Note]}"
+                   Foreground="{DynamicResource Brush.TextSecondary}" />
+    </StackPanel>
+</UserControl>

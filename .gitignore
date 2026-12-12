@@ -1,0 +1,31 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+TestResults/
+publish/
+
+# Generated architecture analysis
+graphify-out/
+
+# IDE and local files
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Generated architecture analysis artifacts
+docs/architecture/analysis/analysis/
+
+# Runtime, portable, and user data
+*.db
+*.sqlite
+*.sqlite3
+settings.json
+data/
+portable.flag
+AutoClicker.portable
+
+# Local AI agent tooling and internal architecture pipeline artifacts
+.agents/
+docs/architecture/

@@ -1,0 +1,441 @@
+<UserControl x:Class="AutoClicker.App.Views.AdvancedView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AutoClicker.App.ViewModels"
+             xmlns:local="clr-namespace:AutoClicker.App.Views">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AutoClicker.App;component/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <Style x:Key="SmallBox" TargetType="TextBox" BasedOn="{StaticResource InputTextBoxStyle}">
+                <Setter Property="Width" Value="84" />
+            </Style>
+            <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                <Setter Property="Margin" Value="0,0,8,8" />
+                <Setter Property="MinWidth" Value="84" />
+            </Style>
+
+            <!-- Duration value plus unit selector. -->
+            <DataTemplate x:Key="DurationTemplate" DataType="{x:Type vm:DurationInputViewModel}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Style="{StaticResource InputTextBoxStyle}" Width="90"
+                             Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
+                    <ComboBox Margin="8,0,0,0" MinWidth="130"
+                              ItemsSource="{Binding UnitOptions}"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding Unit, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayName" />
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- Editor used for both the action sequence and the multiple-positions list. -->
+            <DataTemplate DataType="{x:Type vm:StepEditorViewModel}">
+                <StackPanel IsEnabled="{Binding IsEditable}">
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding ListTitle}" />
+
+                    <Grid Margin="0,12,0,0">
+                        <ListBox Style="{StaticResource ThemedListBoxStyle}"
+                                 ItemContainerStyle="{StaticResource ThemedListBoxItemStyle}"
+                                 MinHeight="96" MaxHeight="220"
+                                 ItemsSource="{Binding Rows}"
+                                 SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+                                 AutomationProperties.AutomationId="StepList">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Summary}" TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Margin="14" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                   TextWrapping="Wrap" IsHitTestVisible="False"
+                                   Foreground="{DynamicResource Brush.TextSecondary}"
+                                   Text="{Binding EmptyText}"
+                                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button Style="{StaticResource ToolButton}" Content="{Binding [Editor.Delete]}" Command="{Binding DeleteCommand}"
+                                AutomationProperties.AutomationId="DeleteStepButton" />
+                        <Button Style="{StaticResource ToolButton}" Content="{Binding [Editor.Duplicate]}" Command="{Binding DuplicateCommand}"
+                                AutomationProperties.AutomationId="DuplicateStepButton" />
+                        <Button Style="{StaticResource ToolButton}" Content="{Binding [Editor.MoveUp]}" Command="{Binding MoveUpCommand}"
+                                AutomationProperties.AutomationId="MoveUpButton" />
+                        <Button Style="{StaticResource ToolButton}" Content="{Binding [Editor.MoveDown]}" Command="{Binding MoveDownCommand}"
+                                AutomationProperties.AutomationId="MoveDownButton" />
+                        <Button Style="{StaticResource ToolButton}" Content="{Binding [Editor.Clear]}" Command="{Binding ClearCommand}"
+                                AutomationProperties.AutomationId="ClearStepsButton" />
+                    </WrapPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,8,0,10" FontWeight="SemiBold"
+                               Text="{Binding [Editor.Form]}" />
+
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,12" MinWidth="200" Visibility="{Binding ShowType, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Field.ActionType]}" />
+                            <ComboBox ItemsSource="{Binding TypeOptions}"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding SelectedType, Mode=TwoWay}"
+                                      DisplayMemberPath="DisplayName"
+                                      AutomationProperties.AutomationId="StepTypeCombo" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,12" MinWidth="150" Visibility="{Binding ShowButton, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Dashboard.MouseButton]}" />
+                            <ComboBox ItemsSource="{Binding ButtonOptions}"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding SelectedButton, Mode=TwoWay}"
+                                      DisplayMemberPath="DisplayName"
+                                      AutomationProperties.AutomationId="StepButtonCombo" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,12" MinWidth="150" Visibility="{Binding ShowClickType, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Dashboard.ClickType]}" />
+                            <ComboBox ItemsSource="{Binding ClickTypeOptions}"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding SelectedClickType, Mode=TwoWay}"
+                                      DisplayMemberPath="DisplayName"
+                                      AutomationProperties.AutomationId="StepClickTypeCombo" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,12" Visibility="{Binding ShowClickType, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Field.ClickCount]}" />
+                            <TextBox Style="{StaticResource SmallBox}"
+                                     Text="{Binding ClickCountText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="StepCountBox" />
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,0,12"
+                              Content="{Binding [Field.UseCursor]}"
+                              IsChecked="{Binding UseCursor, Mode=TwoWay}"
+                              Visibility="{Binding ShowUseCursor, Converter={StaticResource BoolToVisibility}}"
+                              AutomationProperties.AutomationId="StepUseCursorCheck" />
+
+                    <WrapPanel Visibility="{Binding ShowPosition, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Margin="0,0,12,12">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Field.X]}" />
+                            <TextBox Style="{StaticResource SmallBox}"
+                                     Text="{Binding PositionX, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="StepXBox" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,12">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Field.Y]}" />
+                            <TextBox Style="{StaticResource SmallBox}"
+                                     Text="{Binding PositionY, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="StepYBox" />
+                        </StackPanel>
+                        <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom" Margin="0,0,8,12"
+                                Content="{Binding [Editor.Pick]}" Command="{Binding PickCommand}"
+                                AutomationProperties.AutomationId="StepPickButton" />
+                        <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom" Margin="0,0,8,12"
+                                Content="{Binding [Editor.PreviewPosition]}" Command="{Binding PreviewPositionCommand}"
+                                AutomationProperties.AutomationId="StepPreviewPositionButton" />
+                    </WrapPanel>
+
+                    <StackPanel Margin="0,0,0,12" Visibility="{Binding ShowHold, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding HoldLabel}" />
+                        <ContentControl Content="{Binding Hold}" ContentTemplate="{StaticResource DurationTemplate}"
+                                        HorizontalAlignment="Left" Focusable="False" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding DelayLabel}" />
+                        <ContentControl Content="{Binding Delay}" ContentTemplate="{StaticResource DurationTemplate}"
+                                        HorizontalAlignment="Left" Focusable="False" />
+                    </StackPanel>
+
+                    <Border Margin="0,0,0,12" Padding="12,8"
+                            Background="{DynamicResource Brush.InputBackground}"
+                            BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                            Visibility="{Binding HasFormError, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding FormError}" TextWrapping="Wrap"
+                                   AutomationProperties.AutomationId="StepFormError" />
+                    </Border>
+
+                    <WrapPanel>
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" MinWidth="140"
+                                Content="{Binding AddText}" Command="{Binding AddCommand}"
+                                AutomationProperties.AutomationId="AddStepButton" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" MinWidth="140"
+                                Content="{Binding ApplyText}" Command="{Binding ApplyCommand}"
+                                AutomationProperties.AutomationId="ApplyStepButton" />
+                    </WrapPanel>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+        <!-- Header -->
+        <DockPanel>
+            <Border DockPanel.Dock="Right"
+                    Padding="14,6"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource Brush.SurfaceAlt}"
+                    BorderBrush="{DynamicResource Brush.Accent}"
+                    BorderThickness="1"
+                    CornerRadius="14">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding [Dashboard.Status]}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                    <TextBlock Margin="8,0,0,0" FontWeight="SemiBold" Text="{Binding StateText}"
+                               AutomationProperties.AutomationId="AdvStateText" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding [Nav.Advanced]}" FontSize="30" FontWeight="SemiBold" />
+        </DockPanel>
+        <TextBlock Margin="0,8,0,0" Text="{Binding [Adv.Subtitle]}"
+                   Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" />
+
+        <!-- Controls -->
+        <WrapPanel Margin="0,20,0,0">
+            <Button Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Start]}" Command="{Binding StartCommand}"
+                    AutomationProperties.AutomationId="AdvStartButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Pause]}" Command="{Binding PauseCommand}"
+                    AutomationProperties.AutomationId="AdvPauseButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Resume]}" Command="{Binding ResumeCommand}"
+                    AutomationProperties.AutomationId="AdvResumeButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" MinWidth="110"
+                    Content="{Binding [Dashboard.Stop]}" Command="{Binding StopCommand}"
+                    AutomationProperties.AutomationId="AdvStopButton" />
+        </WrapPanel>
+
+        <!-- Messages -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="{DynamicResource Brush.Accent}" BorderThickness="2,1,1,1"
+                Visibility="{Binding HasCountdown, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock FontWeight="SemiBold" Text="{Binding CountdownText}" TextWrapping="Wrap"
+                       AutomationProperties.AutomationId="AdvCountdownText" />
+        </Border>
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvErrorText" />
+        </Border>
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                Visibility="{Binding HasSessionError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding SessionErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvSessionErrorText" />
+        </Border>
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="#F5A524" BorderThickness="2,1,1,1"
+                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding WarningText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvWarningText" />
+        </Border>
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="#F5A524" BorderThickness="2,1,1,1"
+                Visibility="{Binding IsOtherSessionActive, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding [Adv.OtherSession]}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvOtherSessionText" />
+        </Border>
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
+                BorderBrush="{DynamicResource Brush.Accent}" BorderThickness="2,1,1,1"
+                Visibility="{Binding HasEndReason, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding EndReasonText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvEndReasonText" />
+        </Border>
+
+        <!-- Source and run options -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" IsEnabled="{Binding CanEdit}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Adv.RunOptions]}" />
+
+                <WrapPanel Margin="0,16,0,0">
+                    <StackPanel Margin="0,0,16,14" MinWidth="220">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Source]}" />
+                        <ComboBox ItemsSource="{Binding SourceOptions}"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding SelectedSource, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayName"
+                                  AutomationProperties.AutomationId="SourceCombo" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,14" MinWidth="220">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Repeat]}" />
+                        <ComboBox ItemsSource="{Binding RepeatOptions}"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding SelectedRepeat, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayName"
+                                  AutomationProperties.AutomationId="RepeatCombo" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,14" Visibility="{Binding IsRepeatCountVisible, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.RepeatCount]}" />
+                        <TextBox Style="{StaticResource SmallBox}"
+                                 Text="{Binding RepeatCountText, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="RepeatCountBox" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,4,0,6" Text="{Binding [Adv.StartDelay]}" />
+                <WrapPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StartHours, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StartHoursBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Hours]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StartMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StartMinutesBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Minutes]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StartSeconds, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StartSecondsBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Seconds]}" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,8" Text="{Binding [Adv.StopAfter]}" />
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,0,10"
+                          Content="{Binding [Adv.StopByDuration]}"
+                          IsChecked="{Binding StopByDuration, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="StopByDurationCheck" />
+                <WrapPanel IsEnabled="{Binding StopByDuration}">
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StopHours, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StopHoursBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Hours]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StopMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StopMinutesBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Minutes]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBox Style="{StaticResource SmallBox}" Text="{Binding StopSeconds, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="StopSecondsBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Seconds]}" />
+                    </StackPanel>
+                </WrapPanel>
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,4,0,10"
+                          Content="{Binding [Adv.StopBySequences]}"
+                          IsChecked="{Binding StopBySequences, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="StopBySequencesCheck" />
+                <TextBox Style="{StaticResource SmallBox}" HorizontalAlignment="Left"
+                         IsEnabled="{Binding StopBySequences}"
+                         Text="{Binding StopSequencesText, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.AutomationId="StopSequencesBox" />
+
+                <TextBlock Margin="0,16,0,0" Text="{Binding [Adv.Semantics]}"
+                           Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" FontSize="12" />
+            </StackPanel>
+        </Border>
+
+        <!-- Editor -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Margin="0,0,0,12" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap"
+                           Text="{Binding [Adv.Locked]}"
+                           Visibility="{Binding IsSessionActive, Converter={StaticResource BoolToVisibility}}" />
+                <ContentControl Content="{Binding ActiveEditor}" Focusable="False" />
+            </StackPanel>
+        </Border>
+
+        <!-- Preview -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Adv.Preview.Title]}" />
+                <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap"
+                           Text="{Binding [Adv.Preview.Note]}" />
+                <TextBlock Margin="0,6,0,12" TextWrapping="Wrap" Text="{Binding EstimatedText}"
+                           AutomationProperties.AutomationId="EstimatedText" />
+                <Grid Margin="11,0,0,6" Visibility="{Binding IsPreviewEmpty, Converter={StaticResource InverseBoolToVisibility}}">
+                    <Grid.Resources>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource FieldLabelStyle}">
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Style>
+                    </Grid.Resources>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="36" />
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="70" />
+                        <ColumnDefinition Width="80" />
+                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="100" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding [Col.Index]}" />
+                    <TextBlock Grid.Column="1" Text="{Binding [Col.Type]}" />
+                    <TextBlock Grid.Column="2" Text="{Binding [Col.Coordinates]}" />
+                    <TextBlock Grid.Column="3" Text="{Binding [Col.Button]}" />
+                    <TextBlock Grid.Column="4" Text="{Binding [Col.ClickType]}" />
+                    <TextBlock Grid.Column="5" Text="{Binding [Col.Count]}" />
+                    <TextBlock Grid.Column="6" Text="{Binding [Col.Hold]}" />
+                    <TextBlock Grid.Column="7" Text="{Binding [Col.Delay]}" />
+                </Grid>
+                <Grid>
+                    <ListBox Style="{StaticResource ThemedListBoxStyle}"
+                             ItemContainerStyle="{StaticResource StaticListBoxItemStyle}"
+                             MaxHeight="280"
+                             Focusable="False"
+                             ItemsSource="{Binding PreviewRows}"
+                             AutomationProperties.AutomationId="PreviewList">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="60" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="100" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Index}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding TypeText}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Coordinates}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Button}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding ClickTypeText}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding CountText}" />
+                                    <TextBlock Grid.Column="6" Text="{Binding HoldText}" />
+                                    <TextBlock Grid.Column="7" Text="{Binding DelayText}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Margin="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="{DynamicResource Brush.TextSecondary}"
+                               Text="{Binding [Adv.Preview.Empty]}"
+                               Visibility="{Binding IsPreviewEmpty, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Progress -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Adv.Stats.Title]}" />
+                <WrapPanel Margin="0,14,0,0">
+                    <StackPanel Margin="0,0,32,8" MinWidth="120">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Stats.Sequences]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding SequencesText}"
+                                   AutomationProperties.AutomationId="SequencesText" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,32,8" MinWidth="120">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Stats.Actions]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding ActionsText}"
+                                   AutomationProperties.AutomationId="ActionsText" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,32,8" MinWidth="120">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Stats.Clicks]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding ClicksText}"
+                                   AutomationProperties.AutomationId="ClicksText" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,32,8" MinWidth="120">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Stats.Elapsed]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding ElapsedText}"
+                                   AutomationProperties.AutomationId="ElapsedText" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,8" MinWidth="120">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Adv.Stats.Current]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding CurrentActionText}"
+                                   AutomationProperties.AutomationId="CurrentActionText" />
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

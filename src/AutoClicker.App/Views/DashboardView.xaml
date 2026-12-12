@@ -1,0 +1,215 @@
+<UserControl x:Class="AutoClicker.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AutoClicker.App;component/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <Style x:Key="IntervalBox" TargetType="TextBox" BasedOn="{StaticResource InputTextBoxStyle}">
+                <Setter Property="Width" Value="90" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+        <!-- Header: state badge -->
+        <DockPanel>
+            <Border DockPanel.Dock="Right"
+                    Padding="14,6"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource Brush.SurfaceAlt}"
+                    BorderBrush="{DynamicResource Brush.Accent}"
+                    BorderThickness="1"
+                    CornerRadius="14">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding [Dashboard.Status]}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                    <TextBlock Margin="8,0,0,0"
+                               FontWeight="SemiBold"
+                               Text="{Binding StateText}"
+                               AutomationProperties.AutomationId="StateText" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding [Nav.Dashboard]}" FontSize="30" FontWeight="SemiBold" />
+        </DockPanel>
+        <TextBlock Margin="0,8,0,0"
+                   Text="{Binding [Dashboard.Safety]}"
+                   Foreground="{DynamicResource Brush.TextSecondary}"
+                   TextWrapping="Wrap" />
+
+        <!-- Controls -->
+        <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+            <Button Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Start]}" Command="{Binding StartCommand}"
+                    AutomationProperties.AutomationId="StartButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Pause]}" Command="{Binding PauseCommand}"
+                    AutomationProperties.AutomationId="PauseButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" MinWidth="110"
+                    Content="{Binding [Dashboard.Resume]}" Command="{Binding ResumeCommand}"
+                    AutomationProperties.AutomationId="ResumeButton" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" MinWidth="110"
+                    Content="{Binding [Dashboard.Stop]}" Command="{Binding StopCommand}"
+                    AutomationProperties.AutomationId="StopButton" />
+        </StackPanel>
+
+        <!-- Messages -->
+        <Border Margin="0,16,0,0"
+                Style="{StaticResource CardStyle}"
+                Padding="14,10"
+                BorderBrush="#E5484D"
+                BorderThickness="2,1,1,1"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="ErrorText" />
+        </Border>
+        <Border Margin="0,16,0,0"
+                Style="{StaticResource CardStyle}"
+                Padding="14,10"
+                BorderBrush="#E5484D"
+                BorderThickness="2,1,1,1"
+                Visibility="{Binding HasSessionError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding SessionErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="SessionErrorText" />
+        </Border>
+        <Border Margin="0,16,0,0"
+                Style="{StaticResource CardStyle}"
+                Padding="14,10"
+                BorderBrush="#F5A524"
+                BorderThickness="2,1,1,1"
+                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding WarningText}" TextWrapping="Wrap" AutomationProperties.AutomationId="WarningText" />
+        </Border>
+
+        <!-- Settings -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" IsEnabled="{Binding CanEditSettings}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Dashboard.Settings]}" />
+
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Dashboard.MouseButton]}" />
+                        <ComboBox ItemsSource="{Binding ButtonOptions}"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding SelectedButton, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayName"
+                                  AutomationProperties.AutomationId="ButtonCombo" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Dashboard.ClickType]}" />
+                        <ComboBox ItemsSource="{Binding ClickTypeOptions}"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding SelectedClickType, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayName"
+                                  AutomationProperties.AutomationId="ClickTypeCombo" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,18,0,6" Text="{Binding [Dashboard.Interval]}" />
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBox Style="{StaticResource IntervalBox}" Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="HoursBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Hours]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBox Style="{StaticResource IntervalBox}" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="MinutesBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Minutes]}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBox Style="{StaticResource IntervalBox}" Text="{Binding Seconds, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="SecondsBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Seconds]}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBox Style="{StaticResource IntervalBox}" Text="{Binding Milliseconds, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="MillisecondsBox" />
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="2,4,0,0" Text="{Binding [Interval.Milliseconds]}" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Margin="0,8,0,0" Foreground="{DynamicResource Brush.TextSecondary}"
+                           Text="{Binding EffectiveIntervalText}"
+                           AutomationProperties.AutomationId="EffectiveIntervalText" />
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,18,0,6" Text="{Binding [Dashboard.ClickCount]}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Style="{StaticResource InputTextBoxStyle}" Width="140"
+                             IsEnabled="{Binding IsCountEditable}"
+                             Text="{Binding ClickCountText, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.AutomationId="ClickCountBox" />
+                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="18,0,0,0"
+                              Content="{Binding [Dashboard.Infinite]}"
+                              IsChecked="{Binding IsInfinite, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="InfiniteCheck" />
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,18,0,6" Text="{Binding [Dashboard.Position]}" />
+                <ComboBox ItemsSource="{Binding PositionModeOptions}"
+                          SelectedValuePath="Value"
+                          SelectedValue="{Binding SelectedPositionMode, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          MaxWidth="320"
+                          HorizontalAlignment="Left"
+                          Width="320"
+                          AutomationProperties.AutomationId="PositionCombo" />
+
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,12,0,0"
+                          Content="{Binding [Dashboard.FollowCursor]}"
+                          IsChecked="{Binding FollowCursor, Mode=TwoWay}"
+                          Visibility="{Binding IsCurrentCursorPosition, Converter={StaticResource BoolToVisibility}}"
+                          AutomationProperties.AutomationId="FollowCursorCheck" />
+
+                <StackPanel Margin="0,12,0,0" Visibility="{Binding IsFixedPosition, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{Binding [Dashboard.X]}" />
+                        <TextBox Style="{StaticResource InputTextBoxStyle}" Width="90" Margin="8,0,16,0"
+                                 Text="{Binding PositionX, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="PositionXBox" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding [Dashboard.Y]}" />
+                        <TextBox Style="{StaticResource InputTextBoxStyle}" Width="90" Margin="8,0,16,0"
+                                 Text="{Binding PositionY, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.AutomationId="PositionYBox" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Padding="14,7"
+                                Content="{Binding [Dashboard.PickPosition]}"
+                                Command="{Binding PickPositionCommand}"
+                                AutomationProperties.AutomationId="PickButton" />
+                    </StackPanel>
+                    <TextBlock Margin="0,8,0,0"
+                               Foreground="{DynamicResource Brush.TextSecondary}"
+                               Text="{Binding CursorText}"
+                               AutomationProperties.AutomationId="CursorText" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Statistics -->
+        <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Dashboard.Statistics]}" />
+                <UniformGrid Margin="0,14,0,0" Columns="4">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Stats.Cycles]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding CyclesText}" AutomationProperties.AutomationId="CyclesText" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Stats.Clicks]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding ClicksText}" AutomationProperties.AutomationId="ClicksText" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Stats.Elapsed]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding ElapsedText}" AutomationProperties.AutomationId="ElapsedText" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Stats.Rate]}" />
+                        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding RateText}" AutomationProperties.AutomationId="RateText" />
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

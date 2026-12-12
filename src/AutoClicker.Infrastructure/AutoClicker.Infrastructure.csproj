@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="AutoClicker.Infrastructure.Tests" />
+    <ProjectReference Include="..\AutoClicker.Core\AutoClicker.Core.csproj" />
+    <ProjectReference Include="..\AutoClicker.Application\AutoClicker.Application.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>

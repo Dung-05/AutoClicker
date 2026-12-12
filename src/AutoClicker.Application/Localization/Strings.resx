@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Application.Title" xml:space="preserve"><value>AutoClicker</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Theme.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Page.Phase" xml:space="preserve"><value>Planned for Phase {0}</value></data>
+  <data name="Page.Foundation.Title" xml:space="preserve"><value>Planned feature</value></data>
+  <data name="Page.Foundation.Description" xml:space="preserve"><value>This section is not implemented in version 1.0.0 and does not send input or run automation.</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav.Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Nav.MacroRecorder" xml:space="preserve"><value>Macro Recorder</value></data>
+  <data name="Nav.Hotkeys" xml:space="preserve"><value>Hotkeys</value></data>
+  <data name="Nav.Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Nav.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav.About" xml:space="preserve"><value>About</value></data>
+  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Configure and run the auto clicker.</value></data>
+  <data name="Dashboard.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Dashboard.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Dashboard.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Dashboard.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Dashboard.Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Dashboard.Settings" xml:space="preserve"><value>Click settings</value></data>
+  <data name="Dashboard.MouseButton" xml:space="preserve"><value>Mouse button</value></data>
+  <data name="Dashboard.ClickType" xml:space="preserve"><value>Click type</value></data>
+  <data name="Dashboard.Interval" xml:space="preserve"><value>Click interval</value></data>
+  <data name="Dashboard.EffectiveInterval" xml:space="preserve"><value>Effective interval: {0}</value></data>
+  <data name="Dashboard.ClickCount" xml:space="preserve"><value>Number of clicks</value></data>
+  <data name="Dashboard.Infinite" xml:space="preserve"><value>Repeat until stopped</value></data>
+  <data name="Dashboard.Position" xml:space="preserve"><value>Click position</value></data>
+  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Click wherever the cursor is</value></data>
+  <data name="Dashboard.X" xml:space="preserve"><value>X</value></data>
+  <data name="Dashboard.Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Dashboard.PickPosition" xml:space="preserve"><value>Pick on screen</value></data>
+  <data name="Dashboard.CursorNow" xml:space="preserve"><value>Cursor: {0}, {1}</value></data>
+  <data name="Dashboard.Statistics" xml:space="preserve"><value>Statistics</value></data>
+  <data name="Dashboard.Safety" xml:space="preserve"><value>Clicks are real mouse input. Press Stop to end a run, or use the global hotkeys (F9 is the emergency stop).</value></data>
+  <data name="Dashboard.RunError" xml:space="preserve"><value>The run stopped because of an error: {0}</value></data>
+  <data name="State.Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="State.Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="State.Running" xml:space="preserve"><value>Running</value></data>
+  <data name="State.Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="State.Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="State.Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="State.Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Mouse.Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Mouse.Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Mouse.Middle" xml:space="preserve"><value>Middle</value></data>
+  <data name="ClickType.Single" xml:space="preserve"><value>Single click</value></data>
+  <data name="ClickType.Double" xml:space="preserve"><value>Double click</value></data>
+  <data name="Position.CurrentCursor" xml:space="preserve"><value>Current cursor position</value></data>
+  <data name="Position.Fixed" xml:space="preserve"><value>Fixed position</value></data>
+  <data name="Interval.Hours" xml:space="preserve"><value>Hours</value></data>
+  <data name="Interval.Minutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="Interval.Seconds" xml:space="preserve"><value>Seconds</value></data>
+  <data name="Interval.Milliseconds" xml:space="preserve"><value>Milliseconds</value></data>
+  <data name="Stats.Cycles" xml:space="preserve"><value>Click cycles</value></data>
+  <data name="Stats.Clicks" xml:space="preserve"><value>Physical clicks</value></data>
+  <data name="Stats.Elapsed" xml:space="preserve"><value>Elapsed time</value></data>
+  <data name="Stats.Rate" xml:space="preserve"><value>Clicks per second</value></data>
+  <data name="Validation.IntervalInvalid" xml:space="preserve"><value>Interval values must be whole numbers.</value></data>
+  <data name="Validation.IntervalNegative" xml:space="preserve"><value>Interval values cannot be negative.</value></data>
+  <data name="Validation.IntervalTooSmall" xml:space="preserve"><value>The interval must be at least 1 millisecond.</value></data>
+  <data name="Validation.IntervalTooLarge" xml:space="preserve"><value>The interval cannot exceed 24 hours.</value></data>
+  <data name="Validation.IntervalShort" xml:space="preserve"><value>Intervals under 20 ms are best-effort and may not be exact.</value></data>
+  <data name="Validation.CountInvalid" xml:space="preserve"><value>The number of clicks must be a whole number.</value></data>
+  <data name="Validation.CountRange" xml:space="preserve"><value>The number of clicks must be between 1 and 1,000,000,000.</value></data>
+  <data name="Validation.CoordinateInvalid" xml:space="preserve"><value>X and Y must be whole numbers.</value></data>
+  <data name="Validation.CoordinateOffScreen" xml:space="preserve"><value>The position is outside the visible screen area.</value></data>
+  <data name="Picker.Hint" xml:space="preserve"><value>Click to choose a position. Esc or right-click cancels.</value></data>
+  <data name="Page.Advanced.Description" xml:space="preserve"><value>Build click sequences and multi-position runs with repeat, start delay and stop conditions.</value></data>
+  <data name="Page.MacroRecorder.Description" xml:space="preserve"><value>Record and play back mouse and keyboard actions. Recording starts only when you press Start.</value></data>
+  <data name="Page.Hotkeys.Description" xml:space="preserve"><value>Assign global shortcuts for Start / Stop, Pause / Resume and the Emergency Stop.</value></data>
+  <data name="Page.Profiles.Description" xml:space="preserve"><value>Profile management is planned for a future release. Profiles will allow you to organize separate automation configurations; no profile management functionality is available in version 1.0.0.</value></data>
+  <data name="Page.Settings.Description" xml:space="preserve"><value>Persistent application preferences are planned for a future release. Settings will manage general application preferences; in version 1.0.0, theme, language, and hotkey preferences are session-only.</value></data>
+  <data name="Page.About.Description" xml:space="preserve"><value>Open-source Windows desktop automation utility for timed clicking, click sequences, global hotkeys, and macro recording.</value></data>
+  <data name="Unit.Milliseconds" xml:space="preserve"><value>milliseconds</value></data>
+  <data name="Unit.Seconds" xml:space="preserve"><value>seconds</value></data>
+  <data name="Action.Click" xml:space="preserve"><value>Mouse Click</value></data>
+  <data name="Action.Hold" xml:space="preserve"><value>Mouse Hold</value></data>
+  <data name="Action.Release" xml:space="preserve"><value>Mouse Release</value></data>
+  <data name="Action.Move" xml:space="preserve"><value>Mouse Move</value></data>
+  <data name="Action.Delay" xml:space="preserve"><value>Delay</value></data>
+  <data name="Row.CurrentCursor" xml:space="preserve"><value>Current cursor</value></data>
+  <data name="Row.UntilReleased" xml:space="preserve"><value>Until released</value></data>
+  <data name="Col.Index" xml:space="preserve"><value>#</value></data>
+  <data name="Col.Type" xml:space="preserve"><value>Action</value></data>
+  <data name="Col.Coordinates" xml:space="preserve"><value>Position</value></data>
+  <data name="Col.Button" xml:space="preserve"><value>Button</value></data>
+  <data name="Col.ClickType" xml:space="preserve"><value>Click type</value></data>
+  <data name="Col.Count" xml:space="preserve"><value>Count</value></data>
+  <data name="Col.Hold" xml:space="preserve"><value>Hold</value></data>
+  <data name="Col.Delay" xml:space="preserve"><value>Delay</value></data>
+  <data name="Field.ClickDuration" xml:space="preserve"><value>Click duration</value></data>
+  <data name="Field.HoldDuration" xml:space="preserve"><value>Hold duration (0 = until released)</value></data>
+  <data name="Field.PositionDelay" xml:space="preserve"><value>Delay before next position</value></data>
+  <data name="Field.Delay" xml:space="preserve"><value>Delay before next action</value></data>
+  <data name="Field.ActionType" xml:space="preserve"><value>Action type</value></data>
+  <data name="Field.X" xml:space="preserve"><value>X</value></data>
+  <data name="Field.Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Field.UseCursor" xml:space="preserve"><value>Use current cursor position</value></data>
+  <data name="Field.ClickCount" xml:space="preserve"><value>Click count</value></data>
+  <data name="Editor.Positions" xml:space="preserve"><value>Positions</value></data>
+  <data name="Editor.Sequence" xml:space="preserve"><value>Sequence actions</value></data>
+  <data name="Editor.AddPosition" xml:space="preserve"><value>Add position</value></data>
+  <data name="Editor.AddAction" xml:space="preserve"><value>Add action</value></data>
+  <data name="Editor.EditPosition" xml:space="preserve"><value>Update position</value></data>
+  <data name="Editor.EditAction" xml:space="preserve"><value>Update action</value></data>
+  <data name="Editor.EmptyPositions" xml:space="preserve"><value>No positions yet. Fill in the form and choose Add position.</value></data>
+  <data name="Editor.EmptyActions" xml:space="preserve"><value>No actions yet. Fill in the form and choose Add action.</value></data>
+  <data name="Editor.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Editor.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Editor.MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Editor.MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Editor.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Editor.Pick" xml:space="preserve"><value>Pick position</value></data>
+  <data name="Editor.PreviewPosition" xml:space="preserve"><value>Preview position</value></data>
+  <data name="Editor.Form" xml:space="preserve"><value>Action details</value></data>
+  <data name="Sequence.Form.X" xml:space="preserve"><value>X must be a whole number.</value></data>
+  <data name="Sequence.Form.Y" xml:space="preserve"><value>Y must be a whole number.</value></data>
+  <data name="Sequence.Form.Count" xml:space="preserve"><value>Click count must be a whole number from 1 to 10000.</value></data>
+  <data name="Sequence.Form.Hold" xml:space="preserve"><value>Duration must be a number from 0 to 86400 seconds.</value></data>
+  <data name="Sequence.Form.Delay" xml:space="preserve"><value>Delay must be a number from 0 to 86400 seconds.</value></data>
+  <data name="Sequence.Input.RepeatCount" xml:space="preserve"><value>Repeat count must be a whole number of at least 1.</value></data>
+  <data name="Sequence.Input.StartDelay" xml:space="preserve"><value>Start delay must use non-negative numbers (at most 30 days).</value></data>
+  <data name="Sequence.Input.StopDuration" xml:space="preserve"><value>Stop-after duration must be greater than zero.</value></data>
+  <data name="Sequence.Input.StopSequences" xml:space="preserve"><value>Stop-after sequence count must be a whole number of at least 1.</value></data>
+  <data name="Sequence.Issue.Empty" xml:space="preserve"><value>Add at least one action before starting.</value></data>
+  <data name="Sequence.Issue.TooManyActions" xml:space="preserve"><value>The sequence has too many actions (maximum 10000).</value></data>
+  <data name="Sequence.Issue.InvalidType" xml:space="preserve"><value>Action {0}: unknown action type.</value></data>
+  <data name="Sequence.Issue.InvalidButton" xml:space="preserve"><value>Action {0}: invalid mouse button.</value></data>
+  <data name="Sequence.Issue.MissingPosition" xml:space="preserve"><value>Action {0}: a position is required.</value></data>
+  <data name="Sequence.Issue.PositionOutOfRange" xml:space="preserve"><value>Action {0}: the position is outside the visible screen area.</value></data>
+  <data name="Sequence.Issue.DelayRange" xml:space="preserve"><value>Action {0}: the delay is out of range (0 to 24 hours).</value></data>
+  <data name="Sequence.Issue.DelayRequired" xml:space="preserve"><value>Action {0}: a Delay action needs a duration greater than zero.</value></data>
+  <data name="Sequence.Issue.HoldDurationRange" xml:space="preserve"><value>Action {0}: the duration is out of range (0 to 24 hours).</value></data>
+  <data name="Sequence.Issue.InvalidClickType" xml:space="preserve"><value>Action {0}: invalid click type.</value></data>
+  <data name="Sequence.Issue.ClickCountRange" xml:space="preserve"><value>Action {0}: click count must be from 1 to 10000.</value></data>
+  <data name="Sequence.Issue.ClickWhileHeld" xml:space="preserve"><value>Action {0}: this button is currently held; release it before clicking.</value></data>
+  <data name="Sequence.Issue.HoldAlreadyHeld" xml:space="preserve"><value>Action {0}: this button is already held.</value></data>
+  <data name="Sequence.Issue.ReleaseNotHeld" xml:space="preserve"><value>Action {0}: this button is not being held, so there is nothing to release.</value></data>
+  <data name="Sequence.Issue.UnreleasedHold" xml:space="preserve"><value>Action {0}: this hold has no duration and is never released. Set a duration or add a Release action.</value></data>
+  <data name="Sequence.Issue.PassTooShort" xml:space="preserve"><value>A repeating sequence must take at least 1 ms per pass. Add a delay.</value></data>
+  <data name="Sequence.Issue.InvalidRepeatMode" xml:space="preserve"><value>Invalid repeat mode.</value></data>
+  <data name="Sequence.Issue.RepeatCountRange" xml:space="preserve"><value>The repeat count is out of range.</value></data>
+  <data name="Sequence.Issue.StartDelayRange" xml:space="preserve"><value>The start delay is out of range.</value></data>
+  <data name="Sequence.Issue.StopDurationRange" xml:space="preserve"><value>The stop-after duration is out of range.</value></data>
+  <data name="Sequence.Issue.StopSequencesRange" xml:space="preserve"><value>The stop-after sequence count is out of range.</value></data>
+  <data name="Sequence.Issue.StopSequencesUnreachable" xml:space="preserve"><value>The stop-after sequence count is higher than the repeat count, so the run will end after the repeat count instead.</value></data>
+  <data name="Source.Sequence" xml:space="preserve"><value>Click sequence</value></data>
+  <data name="Source.Positions" xml:space="preserve"><value>Multiple positions</value></data>
+  <data name="Repeat.Once" xml:space="preserve"><value>Run once</value></data>
+  <data name="Repeat.Count" xml:space="preserve"><value>Repeat a number of times</value></data>
+  <data name="Repeat.Infinite" xml:space="preserve"><value>Repeat until stopped</value></data>
+  <data name="End.None" xml:space="preserve"><value></value></data>
+  <data name="End.Finished" xml:space="preserve"><value>Finished: all passes completed.</value></data>
+  <data name="End.DurationLimit" xml:space="preserve"><value>Stopped: the stop-after duration was reached.</value></data>
+  <data name="End.SequenceLimit" xml:space="preserve"><value>Stopped: the stop-after sequence count was reached.</value></data>
+  <data name="End.UserStopped" xml:space="preserve"><value>Stopped by the user.</value></data>
+  <data name="End.Error" xml:space="preserve"><value>Stopped because of an error.</value></data>
+  <data name="Adv.Subtitle" xml:space="preserve"><value>Every run uses a snapshot taken when you press Start, and all held buttons are released when it ends.</value></data>
+  <data name="Adv.Source" xml:space="preserve"><value>Automation source</value></data>
+  <data name="Adv.RunOptions" xml:space="preserve"><value>Run options</value></data>
+  <data name="Adv.Repeat" xml:space="preserve"><value>Repeat mode</value></data>
+  <data name="Adv.RepeatCount" xml:space="preserve"><value>Number of passes</value></data>
+  <data name="Adv.StartDelay" xml:space="preserve"><value>Start delay</value></data>
+  <data name="Adv.StopAfter" xml:space="preserve"><value>Stop after</value></data>
+  <data name="Adv.StopByDuration" xml:space="preserve"><value>Running time</value></data>
+  <data name="Adv.StopBySequences" xml:space="preserve"><value>Completed sequences</value></data>
+  <data name="Adv.Semantics" xml:space="preserve"><value>A pass is one run through every action. Click count is the number of clicks per Click action (a double click makes two physical clicks per click). Stop after counts completed passes, and running time excludes the start delay and paused time. Whichever condition is reached first ends the run.</value></data>
+  <data name="Adv.OtherSession" xml:space="preserve"><value>Another automation session is running. Stop it before starting this one.</value></data>
+  <data name="Adv.Locked" xml:space="preserve"><value>The editor is locked while a session is running.</value></data>
+  <data name="Adv.Countdown" xml:space="preserve"><value>Starting in {0}. No input is sent until the countdown finishes.</value></data>
+  <data name="Adv.Preview.Title" xml:space="preserve"><value>Sequence preview</value></data>
+  <data name="Adv.Preview.Note" xml:space="preserve"><value>Read-only. The preview never sends mouse or keyboard input.</value></data>
+  <data name="Adv.Preview.Estimated" xml:space="preserve"><value>{0} actions per pass, about {1} per pass.</value></data>
+  <data name="Adv.Preview.Empty" xml:space="preserve"><value>Nothing to preview yet.</value></data>
+  <data name="Adv.Stats.Title" xml:space="preserve"><value>Progress</value></data>
+  <data name="Adv.Stats.Sequences" xml:space="preserve"><value>Completed sequences</value></data>
+  <data name="Adv.Stats.Actions" xml:space="preserve"><value>Actions executed</value></data>
+  <data name="Adv.Stats.Clicks" xml:space="preserve"><value>Physical clicks</value></data>
+  <data name="Adv.Stats.Elapsed" xml:space="preserve"><value>Running time</value></data>
+  <data name="Adv.Stats.Current" xml:space="preserve"><value>Current action</value></data>
+  <data name="Hotkeys.Intro" xml:space="preserve"><value>Global shortcuts work while AutoClicker is minimized or another application is active. Click Change, then press the new shortcut.</value></data>
+  <data name="Hotkeys.Col.Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Hotkeys.Col.Shortcut" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="Hotkeys.Col.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Hotkeys.Col.Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Hotkeys.Action.StartStop" xml:space="preserve"><value>Start / Stop Auto Click</value></data>
+  <data name="Hotkeys.Action.PauseResume" xml:space="preserve"><value>Pause / Resume</value></data>
+  <data name="Hotkeys.Action.EmergencyStop" xml:space="preserve"><value>Emergency Stop</value></data>
+  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Starts the Dashboard auto click, or stops the running session (Dashboard or Advanced).</value></data>
+  <data name="Hotkeys.Hint.PauseResume" xml:space="preserve"><value>Pauses the running session, or resumes a paused one. Held mouse buttons stay held while paused.</value></data>
+  <data name="Hotkeys.Hint.EmergencyStop" xml:space="preserve"><value>Stops all automation and releases every held input. Always enabled and cannot be cleared.</value></data>
+  <data name="Hotkeys.Unassigned" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="Hotkeys.Status.Registered" xml:space="preserve"><value>Active</value></data>
+  <data name="Hotkeys.Status.Unassigned" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="Hotkeys.Status.Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Hotkeys.Status.Failed" xml:space="preserve"><value>Registration failed</value></data>
+  <data name="Hotkeys.Status.Suspended" xml:space="preserve"><value>Paused while editing</value></data>
+  <data name="Hotkeys.Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Hotkeys.Assign" xml:space="preserve"><value>Assign</value></data>
+  <data name="Hotkeys.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Hotkeys.Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Hotkeys.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Hotkeys.ResetDefaults" xml:space="preserve"><value>Reset default hotkeys</value></data>
+  <data name="Hotkeys.CapturePrompt" xml:space="preserve"><value>Press the new shortcut… (Esc to cancel)</value></data>
+  <data name="Hotkeys.CaptureHint" xml:space="preserve"><value>Use a single key or combine Ctrl, Alt, Shift and Win. Windows keeps some Win combinations for itself.</value></data>
+  <data name="Hotkeys.Note" xml:space="preserve"><value>AutoClicker can tell when Windows refuses a shortcut, but Windows does not say which program owns it, and shortcuts that other programs handle internally cannot be detected.</value></data>
+  <data name="Hotkeys.Warning.Typing" xml:space="preserve"><value>Saved. This key types text, so it is intercepted everywhere and cannot be typed in other programs. Consider adding Ctrl, Alt or Shift.</value></data>
+  <data name="Hotkeys.Error.NoKey" xml:space="preserve"><value>Choose a key for the shortcut.</value></data>
+  <data name="Hotkeys.Error.ModifierOnly" xml:space="preserve"><value>A shortcut needs a normal key; Ctrl, Alt, Shift or Win alone cannot be used.</value></data>
+  <data name="Hotkeys.Error.UnsupportedKey" xml:space="preserve"><value>This key cannot be used as a global shortcut.</value></data>
+  <data name="Hotkeys.Error.NeedsModifier" xml:space="preserve"><value>This key needs Ctrl, Alt, Shift or Win; on its own it would break normal editing and navigation.</value></data>
+  <data name="Hotkeys.Error.ReservedByWindows" xml:space="preserve"><value>Windows reserves this combination and never delivers it to applications.</value></data>
+  <data name="Hotkeys.Error.Duplicate" xml:space="preserve"><value>Already used by “{0}” in AutoClicker. Choose a different shortcut.</value></data>
+  <data name="Hotkeys.Error.AlreadyRegistered" xml:space="preserve"><value>Windows reports this shortcut is already in use by another program or by Windows. Choose a different shortcut, or close the other program and click Retry.</value></data>
+  <data name="Hotkeys.Error.InvalidCombination" xml:space="preserve"><value>Windows rejected this combination.</value></data>
+  <data name="Hotkeys.Error.Unavailable" xml:space="preserve"><value>The shortcut could not be registered (Windows error {0}).</value></data>
+  <data name="Hotkeys.Error.CannotClearEmergency" xml:space="preserve"><value>Emergency Stop cannot be cleared. Change it to another shortcut instead.</value></data>
+  <data name="Hotkeys.Error.CannotDisableEmergency" xml:space="preserve"><value>Emergency Stop cannot be disabled.</value></data>
+  <data name="Hotkeys.Error.NotActive" xml:space="preserve"><value>This shortcut is not active.</value></data>
+  <data name="Banner.EmergencyUnavailable" xml:space="preserve"><value>Emergency Stop ({0}) is NOT active: {1} Until it is fixed, use the Stop buttons.</value></data>
+  <data name="Banner.Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Banner.ChooseKey" xml:space="preserve"><value>Choose another key</value></data>
+  <data name="Banner.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Notice.DashboardStarted" xml:space="preserve"><value>Auto click started.</value></data>
+  <data name="Notice.DashboardStopped" xml:space="preserve"><value>Auto click stopped.</value></data>
+  <data name="Notice.AdvancedStopped" xml:space="preserve"><value>Advanced sequence stopped.</value></data>
+  <data name="Notice.Paused" xml:space="preserve"><value>Paused.</value></data>
+  <data name="Notice.Resumed" xml:space="preserve"><value>Resumed.</value></data>
+  <data name="Notice.StartRejectedInvalidSettings" xml:space="preserve"><value>Cannot start: the Dashboard settings are invalid. Fix them on the Dashboard.</value></data>
+  <data name="Notice.StartRejectedBusy" xml:space="preserve"><value>Cannot start: another automation session is active or being stopped.</value></data>
+  <data name="Notice.StartRejectedEmergencyStop" xml:space="preserve"><value>Cannot start: an emergency stop is still finishing.</value></data>
+  <data name="Notice.PauseUnavailable" xml:space="preserve"><value>Pause is not available right now (for example during the start countdown).</value></data>
+  <data name="Notice.NothingActive" xml:space="preserve"><value>Nothing is running.</value></data>
+  <data name="Notice.EmergencyStopped" xml:space="preserve"><value>EMERGENCY STOP: all automation stopped and all held inputs released. Sessions stopped: {0}.</value></data>
+  <data name="Notice.EmergencyStopIncomplete" xml:space="preserve"><value>EMERGENCY STOP: not everything could be confirmed stopped. Check the Stop buttons.</value></data>
+  <data name="Notice.MacroStopped" xml:space="preserve"><value>Macro playback was stopped.</value></data>
+  <data name="Notice.StartRejectedRecording" xml:space="preserve"><value>Auto click was not started because a macro recording is in progress. Stop the recording first.</value></data>
+  <data name="Macro.Section.Recording" xml:space="preserve"><value>Recording</value></data>
+  <data name="Macro.Section.Playback" xml:space="preserve"><value>Playback</value></data>
+  <data name="Macro.Section.Info" xml:space="preserve"><value>Information</value></data>
+  <data name="Macro.RecordMouse" xml:space="preserve"><value>Record mouse clicks</value></data>
+  <data name="Macro.RecordMovement" xml:space="preserve"><value>Record mouse movement</value></data>
+  <data name="Macro.RecordKeyboard" xml:space="preserve"><value>Record keyboard</value></data>
+  <data name="Macro.KeyboardWarning" xml:space="preserve"><value>Warning: keyboard recording captures every key you press in any program, possibly including sensitive information such as passwords. Only key codes are stored, only in memory, and nothing is sent anywhere. Do not type secrets while recording.</value></data>
+  <data name="Macro.KeyboardAck" xml:space="preserve"><value>I understand and want to record the keyboard</value></data>
+  <data name="Macro.MoveInterval" xml:space="preserve"><value>Movement sampling interval (ms)</value></data>
+  <data name="Macro.Start" xml:space="preserve"><value>Start recording</value></data>
+  <data name="Macro.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Macro.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Macro.Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Macro.Save" xml:space="preserve"><value>Save macro</value></data>
+  <data name="Macro.Name" xml:space="preserve"><value>Macro name</value></data>
+  <data name="Macro.DefaultName" xml:space="preserve"><value>Macro {0}</value></data>
+  <data name="Macro.Selected" xml:space="preserve"><value>Macro to play</value></data>
+  <data name="Macro.Latest" xml:space="preserve"><value>Latest recording (unsaved)</value></data>
+  <data name="Macro.LoopMode" xml:space="preserve"><value>Loop mode</value></data>
+  <data name="Macro.Loop.Once" xml:space="preserve"><value>Play once</value></data>
+  <data name="Macro.Loop.Repeat" xml:space="preserve"><value>Repeat N times</value></data>
+  <data name="Macro.Loop.Infinite" xml:space="preserve"><value>Infinite loop</value></data>
+  <data name="Macro.RepeatCount" xml:space="preserve"><value>Repeat count</value></data>
+  <data name="Macro.Speed" xml:space="preserve"><value>Playback speed (x)</value></data>
+  <data name="Macro.StepMode" xml:space="preserve"><value>Step-by-step</value></data>
+  <data name="Macro.SpeedNote" xml:space="preserve"><value>Speed divides every delay and click hold time. Order and coordinates never change.</value></data>
+  <data name="Macro.Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Macro.Step" xml:space="preserve"><value>Next step</value></data>
+  <data name="Macro.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Macro.Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Macro.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Macro.Progress" xml:space="preserve"><value>Playback progress</value></data>
+  <data name="Macro.CurrentAction" xml:space="preserve"><value>Current action</value></data>
+  <data name="Macro.ProgressFormat" xml:space="preserve"><value>Iteration {0} of {1}, action {2} of {3}</value></data>
+  <data name="Macro.Privacy" xml:space="preserve"><value>Recording starts only when you press Start. Nothing is recorded in the background, typed text is never stored, and no data leaves this computer. Windows sign-in and secure-desktop screens cannot be recorded.</value></data>
+  <data name="Macro.Indicator" xml:space="preserve"><value>● RECORDING {0}</value></data>
+  <data name="Macro.IndicatorPaused" xml:space="preserve"><value>⏸ RECORDING PAUSED {0}</value></data>
+  <data name="Macro.Status.Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="Macro.Status.Recording" xml:space="preserve"><value>Recording</value></data>
+  <data name="Macro.Status.RecordingPaused" xml:space="preserve"><value>Recording paused</value></data>
+  <data name="Macro.Status.Playing" xml:space="preserve"><value>Playing</value></data>
+  <data name="Macro.Status.PlayingPaused" xml:space="preserve"><value>Playback paused</value></data>
+  <data name="Macro.Status.Stepping" xml:space="preserve"><value>Waiting for next step</value></data>
+  <data name="Macro.Status.Completed" xml:space="preserve"><value>Playback completed</value></data>
+  <data name="Macro.Status.Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Macro.Status.Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Macro.Recorded" xml:space="preserve"><value>Recording finished: {0} actions.</value></data>
+  <data name="Macro.Saved" xml:space="preserve"><value>Saved "{0}".</value></data>
+  <data name="Macro.Error.Interval" xml:space="preserve"><value>The movement interval must be between 1 and 1000 ms.</value></data>
+  <data name="Macro.Error.Speed" xml:space="preserve"><value>Speed must be between 0.1 and 10.</value></data>
+  <data name="Macro.Error.Count" xml:space="preserve"><value>The repeat count must be at least 1.</value></data>
+  <data name="Macro.Error.NoMacro" xml:space="preserve"><value>Select or record a macro first.</value></data>
+  <data name="Macro.Error.Busy" xml:space="preserve"><value>Another automation is running. Stop it first.</value></data>
+  <data name="Macro.Error.Invalid" xml:space="preserve"><value>The macro is not valid and cannot be played.</value></data>
+  <data name="Macro.Error.Playback" xml:space="preserve"><value>Playback failed: {0}</value></data>
+  <data name="Macro.Error.Recording" xml:space="preserve"><value>Recording failed: {0}</value></data>
+  <data name="Macro.Action.MouseMove" xml:space="preserve"><value>Move to {0}</value></data>
+  <data name="Macro.Action.MouseDown" xml:space="preserve"><value>{0} button down at {1}</value></data>
+  <data name="Macro.Action.MouseUp" xml:space="preserve"><value>{0} button up at {1}</value></data>
+  <data name="Macro.Action.MouseClick" xml:space="preserve"><value>{0} click at {1}</value></data>
+  <data name="Macro.Action.KeyDown" xml:space="preserve"><value>Key down (code {0})</value></data>
+  <data name="Macro.Action.KeyUp" xml:space="preserve"><value>Key up (code {0})</value></data>
+  <data name="Macro.Action.Delay" xml:space="preserve"><value>Wait {0} ms</value></data>
+  <data name="Macro.Section.Library" xml:space="preserve"><value>Macro Library</value></data>
+  <data name="Macro.Section.Timeline" xml:space="preserve"><value>Timeline Editor</value></data>
+  <data name="Macro.Section.Properties" xml:space="preserve"><value>Action Properties</value></data>
+  <data name="Macro.Library.Search" xml:space="preserve"><value>Search macros</value></data>
+  <data name="Macro.Library.New" xml:space="preserve"><value>New</value></data>
+  <data name="Macro.Library.Load" xml:space="preserve"><value>Load</value></data>
+  <data name="Macro.Library.SaveAs" xml:space="preserve"><value>Save As</value></data>
+  <data name="Macro.Library.Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Macro.Library.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Macro.Library.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Macro.Library.Import" xml:space="preserve"><value>Import JSON</value></data>
+  <data name="Macro.Library.Export" xml:space="preserve"><value>Export JSON</value></data>
+  <data name="Macro.Library.Loaded" xml:space="preserve"><value>Loaded "{0}" ({1} actions).</value></data>
+  <data name="Macro.Library.Renamed" xml:space="preserve"><value>Renamed macro to "{0}".</value></data>
+  <data name="Macro.Library.Duplicated" xml:space="preserve"><value>Duplicated as "{0}".</value></data>
+  <data name="Macro.Library.Deleted" xml:space="preserve"><value>Deleted "{0}".</value></data>
+  <data name="Macro.Library.Imported" xml:space="preserve"><value>Imported "{0}" ({1} actions). Press Play when ready.</value></data>
+  <data name="Macro.Library.Exported" xml:space="preserve"><value>Exported "{0}".</value></data>
+  <data name="Macro.Library.ConfirmDeleteTitle" xml:space="preserve"><value>Delete Macro</value></data>
+  <data name="Macro.Library.ConfirmDeleteBody" xml:space="preserve"><value>Delete "{0}" permanently from the library?</value></data>
+  <data name="Macro.Library.ConfirmDiscardTitle" xml:space="preserve"><value>Unsaved Changes</value></data>
+  <data name="Macro.Library.ConfirmDiscardBody" xml:space="preserve"><value>Discard unsaved timeline changes?</value></data>
+  <data name="Macro.Library.Error.NameRequired" xml:space="preserve"><value>Enter a macro name.</value></data>
+  <data name="Macro.Library.Error.ImportFailed" xml:space="preserve"><value>Import failed: {0}</value></data>
+  <data name="Macro.Library.Error.ExportFailed" xml:space="preserve"><value>Export failed: {0}</value></data>
+  <data name="Macro.Timeline.Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Macro.Timeline.Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Macro.Timeline.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Macro.Timeline.Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Macro.Timeline.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Macro.Timeline.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Macro.Timeline.MoveUp" xml:space="preserve"><value>Move Up</value></data>
+  <data name="Macro.Timeline.MoveDown" xml:space="preserve"><value>Move Down</value></data>
+  <data name="Macro.Timeline.Type" xml:space="preserve"><value>Action Type</value></data>
+  <data name="Macro.Timeline.DelayBefore" xml:space="preserve"><value>Delay Before (ms)</value></data>
+  <data name="Macro.Timeline.Position" xml:space="preserve"><value>Position (X, Y)</value></data>
+  <data name="Macro.Timeline.UseCursor" xml:space="preserve"><value>Use current cursor position</value></data>
+  <data name="Macro.Timeline.Pick" xml:space="preserve"><value>Pick</value></data>
+  <data name="Macro.Timeline.Button" xml:space="preserve"><value>Mouse Button</value></data>
+  <data name="Macro.Timeline.Duration" xml:space="preserve"><value>Hold Duration (ms)</value></data>
+  <data name="Macro.Timeline.VirtualKey" xml:space="preserve"><value>Virtual Key (1–254)</value></data>
+  <data name="Macro.Timeline.ExtendedKey" xml:space="preserve"><value>Extended Key</value></data>
+  <data name="Macro.Timeline.Modifiers" xml:space="preserve"><value>Modifiers</value></data>
+  <data name="Macro.Timeline.Error.InvalidAction" xml:space="preserve"><value>Check the action properties: delay/duration must be ≥ 0, coordinates must be integers, and virtual key must be 1–254.</value></data>
+  <data name="Macro.Timeline.Summary" xml:space="preserve"><value>{0} actions • Total {1} ms</value></data>
+  <data name="Macro.Library.ActionUnit" xml:space="preserve"><value>action</value></data>
+  <data name="Macro.Library.ActionsUnit" xml:space="preserve"><value>actions</value></data>
+  <data name="About.ProductLabel" xml:space="preserve"><value>Application</value></data>
+  <data name="About.VersionLabel" xml:space="preserve"><value>Version</value></data>
+  <data name="About.DeveloperLabel" xml:space="preserve"><value>Developer</value></data>
+  <data name="About.CopyrightLabel" xml:space="preserve"><value>Copyright</value></data>
+  <data name="About.LicenseLabel" xml:space="preserve"><value>License</value></data>
+  <data name="About.LicenseValue" xml:space="preserve"><value>MIT License</value></data>
+  <data name="About.PlatformLabel" xml:space="preserve"><value>Platform</value></data>
+  <data name="About.PlatformValue" xml:space="preserve"><value>Windows 10/11 x64</value></data>
+  <data name="About.StatusLabel" xml:space="preserve"><value>Distribution</value></data>
+  <data name="About.StatusValue" xml:space="preserve"><value>Open Source (Portable Self-Contained x64)</value></data>
+  <data name="About.ThirdPartyTitle" xml:space="preserve"><value>Third-Party Acknowledgements</value></data>
+  <data name="About.ThirdPartyBody" xml:space="preserve"><value>AutoClicker uses Microsoft.Data.Sqlite and Microsoft.Extensions.* (MIT), SQLitePCLRaw (Apache-2.0), and SQLite (Public Domain). Third-party packages retain their own licenses and copyrights.</value></data>
+  <data name="About.DocumentsTitle" xml:space="preserve"><value>Release Documents</value></data>
+  <data name="About.OpenLicense" xml:space="preserve"><value>Open LICENSE</value></data>
+  <data name="About.OpenChangelog" xml:space="preserve"><value>Open CHANGELOG.md</value></data>
+  <data name="About.OpenThirdPartyNotices" xml:space="preserve"><value>Open THIRD_PARTY_NOTICES.md</value></data>
+  <data name="About.DocumentsUnavailable" xml:space="preserve"><value>Some local release documents were not found in the application directory.</value></data>
+  <data name="About.OpenFailed" xml:space="preserve"><value>Could not open {0}.</value></data>
+  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Manage appearance, language, and global hotkey preferences.</value></data>
+  <data name="Settings.Section.Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.Section.AppearanceHint" xml:space="preserve"><value>Choose Light or Dark mode for the application window.</value></data>
+  <data name="Settings.Section.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings.Section.LanguageHint" xml:space="preserve"><value>Switch the display language immediately without restarting.</value></data>
+  <data name="Settings.Section.Hotkeys" xml:space="preserve"><value>Global Hotkeys</value></data>
+  <data name="Settings.Section.HotkeysHint" xml:space="preserve"><value>Configure global shortcuts. Emergency Stop defaults to F9 and is always required for safety.</value></data>
+  <data name="Settings.Hotkeys.MandatoryBadge" xml:space="preserve"><value>Mandatory</value></data>
+  <data name="Settings.Persistence.LoadError" xml:space="preserve"><value>Could not load saved settings. Session defaults are active and the existing file was left unchanged.</value></data>
+  <data name="Settings.Persistence.SaveError" xml:space="preserve"><value>Could not save settings changes. Your current session remains active, but changes may not persist after closing.</value></data>
+  <data name="Settings.Reset.Title" xml:space="preserve"><value>Reset to Defaults</value></data>
+  <data name="Settings.Reset.Description" xml:space="preserve"><value>Restore Light theme, English language, and default global hotkeys. Saved macros and databases are not affected.</value></data>
+  <data name="Settings.Reset.Button" xml:space="preserve"><value>Reset to Defaults</value></data>
+  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Only application preferences and global hotkeys will be reset to defaults (Light, English, =, and F9). Continue?</value></data>
+  <data name="Settings.Reset.ConfirmButton" xml:space="preserve"><value>Confirm Reset</value></data>
+  <data name="Settings.Reset.CancelButton" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Settings.Reset.Success" xml:space="preserve"><value>Application settings were reset to defaults.</value></data>
+  <data name="Settings.Reset.PartialHotkeyError" xml:space="preserve"><value>Settings reset was incomplete because one or more default hotkeys could not be registered. Existing active shortcuts were preserved where possible.</value></data>
+  <data name="Settings.Reset.CriticalEmergencyError" xml:space="preserve"><value>Critical: Default Emergency Stop (F9) could not be registered and the previous Emergency Stop shortcut could not be restored. Rebind Emergency Stop immediately.</value></data>
+  <data name="Settings.Reset.SaveError" xml:space="preserve"><value>Settings were reset for this session, but could not be saved to disk.</value></data>
+  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Create, switch, rename, duplicate, and manage automation profiles.</value></data>
+  <data name="Profiles.Summary.ActiveLabel" xml:space="preserve"><value>Active Profile</value></data>
+  <data name="Profiles.Summary.DefaultLabel" xml:space="preserve"><value>Default Profile</value></data>
+  <data name="Profiles.Create.SectionTitle" xml:space="preserve"><value>Create Profile</value></data>
+  <data name="Profiles.Create.NameLabel" xml:space="preserve"><value>Profile Name</value></data>
+  <data name="Profiles.Create.Button" xml:space="preserve"><value>Create Profile</value></data>
+  <data name="Profiles.List.SectionTitle" xml:space="preserve"><value>Saved Profiles</value></data>
+  <data name="Profiles.Badge.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Profiles.Badge.Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Profiles.Meta.Created" xml:space="preserve"><value>Created: {0}</value></data>
+  <data name="Profiles.Meta.Updated" xml:space="preserve"><value>Updated: {0}</value></data>
+  <data name="Profiles.Action.Activate" xml:space="preserve"><value>Switch To</value></data>
+  <data name="Profiles.Action.SetDefault" xml:space="preserve"><value>Set Default</value></data>
+  <data name="Profiles.Action.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Profiles.Action.Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Profiles.Action.SaveRename" xml:space="preserve"><value>Save</value></data>
+  <data name="Profiles.Action.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Profiles.Action.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Profiles.Delete.ConfirmPrompt" xml:space="preserve"><value>Delete profile "{0}"? This removes the profile file from disk and cannot be undone.</value></data>
+  <data name="Profiles.Delete.ConfirmButton" xml:space="preserve"><value>Confirm Delete</value></data>
+  <data name="Profiles.Status.Created" xml:space="preserve"><value>Created and activated profile "{0}".</value></data>
+  <data name="Profiles.Status.Switched" xml:space="preserve"><value>Switched to profile "{0}".</value></data>
+  <data name="Profiles.Status.Duplicated" xml:space="preserve"><value>Duplicated profile as "{0}".</value></data>
+  <data name="Profiles.Status.Renamed" xml:space="preserve"><value>Renamed profile to "{0}".</value></data>
+  <data name="Profiles.Status.Deleted" xml:space="preserve"><value>Deleted profile "{0}".</value></data>
+  <data name="Profiles.Status.DefaultUpdated" xml:space="preserve"><value>Default profile set to "{0}".</value></data>
+  <data name="Profiles.Error.Busy" xml:space="preserve"><value>Cannot change or delete profiles while automation, recording, position picking, or held inputs are active.</value></data>
+  <data name="Profiles.Error.Validation" xml:space="preserve"><value>Profile name must be 1 to 80 characters.</value></data>
+  <data name="Profiles.Error.NotFound" xml:space="preserve"><value>The selected profile could not be found.</value></data>
+  <data name="Profiles.Error.CannotDeleteLast" xml:space="preserve"><value>The last remaining profile cannot be deleted.</value></data>
+  <data name="Profiles.Error.PersistenceFailed" xml:space="preserve"><value>Could not save or update profile files on disk.</value></data>
+  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Current Dashboard or Advanced settings contain invalid values. Fix them before switching profiles.</value></data>
+  <data name="Profiles.Error.HydrationFailed" xml:space="preserve"><value>Could not apply the selected profile to the UI. Previous settings were restored.</value></data>
+  <data name="Sidebar.ActiveProfile" xml:space="preserve"><value>Active Profile</value></data>
+</root>

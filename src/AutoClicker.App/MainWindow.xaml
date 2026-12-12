@@ -1,0 +1,243 @@
+<Window x:Class="AutoClicker.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AutoClicker.App.ViewModels"
+        xmlns:views="clr-namespace:AutoClicker.App.Views"
+        Title="{Binding WindowTitle}"
+        Width="1120"
+        Height="760"
+        MinWidth="860"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Brush.WindowBackground}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdvancedViewModel}">
+            <views:AdvancedView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HotkeysViewModel}">
+            <views:HotkeysView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MacroRecorderViewModel}">
+            <views:MacroRecorderView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProfilesViewModel}">
+            <views:ProfilesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutView />
+        </DataTemplate>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <DataTemplate DataType="{x:Type vm:PageContentViewModel}">
+            <StackPanel MaxWidth="760"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap" />
+                <TextBlock Margin="0,10,0,0"
+                           Text="{Binding Description}"
+                           FontSize="15"
+                           Foreground="{DynamicResource Brush.TextSecondary}"
+                           TextWrapping="Wrap" />
+                <Border Margin="0,28,0,0"
+                        Padding="18"
+                        Background="{DynamicResource Brush.SurfaceAlt}"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FoundationTitle}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Text="{Binding FoundationDescription}"
+                                   Foreground="{DynamicResource Brush.TextSecondary}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Text="{Binding PlannedPhase}"
+                                   Foreground="{DynamicResource Brush.Accent}"
+                                   FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <DockPanel LastChildFill="True" Margin="18">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="{Binding WindowTitle}"
+                               Margin="8,4,8,24"
+                               FontSize="23"
+                               FontWeight="Bold" />
+                    <ItemsControl ItemsSource="{Binding NavigationItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:NavigationItemViewModel}">
+                                <Button Margin="0,3"
+                                        Padding="12,10"
+                                        HorizontalContentAlignment="Left"
+                                        Content="{Binding Title}"
+                                        Command="{Binding NavigateCommand}">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource Brush.Accent}" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="4,16,4,4">
+                    <StackPanel Margin="0,0,0,14"
+                                Visibility="{Binding HasProfileSelector, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Orientation="Horizontal" Margin="4,0,4,6" VerticalAlignment="Center">
+                            <Path Width="13"
+                                  Height="13"
+                                  Margin="0,0,6,0"
+                                  Stretch="Uniform"
+                                  Fill="{DynamicResource Brush.Accent}"
+                                  Data="M12,12A4,4 0 1,0 8,8A4,4 0 0,0 12,12M12,14C7.58,14 4,15.79 4,18V20H20V18C20,15.79 16.42,14 12,14Z" />
+                            <TextBlock Text="{Binding ActiveProfileLabel}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource Brush.TextSecondary}" />
+                        </StackPanel>
+                        <ComboBox ItemsSource="{Binding SidebarProfiles}"
+                                  SelectedValuePath="Id"
+                                  SelectedValue="{Binding SelectedSidebarProfileId, Mode=TwoWay}"
+                                  TextSearch.TextPath="Name"
+                                  AutomationProperties.Name="{Binding ActiveProfileLabel}"
+                                  AutomationProperties.AutomationId="SidebarProfileComboBox">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:SidebarProfileOptionViewModel}">
+                                    <DockPanel LastChildFill="True">
+                                        <Ellipse DockPanel.Dock="Left"
+                                                 Width="7"
+                                                 Height="7"
+                                                 Margin="0,0,6,0"
+                                                 VerticalAlignment="Center"
+                                                 Fill="{DynamicResource Brush.Accent}"
+                                                 Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}" />
+                                        <TextBlock Text="{Binding Name}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Margin="4,6,4,0"
+                                   Text="{Binding ProfileSwitchError}"
+                                   FontSize="11"
+                                   Foreground="#E5484D"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding HasProfileSwitchError, Converter={StaticResource BoolToVisibility}}"
+                                   AutomationProperties.AutomationId="SidebarProfileErrorText" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding ThemeLabel}"
+                               Margin="4,0,4,6"
+                               FontSize="12"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                    <ComboBox ItemsSource="{Binding ThemeOptions}"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding SelectedTheme, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayName"
+                              AutomationProperties.Name="{Binding ThemeLabel}" />
+                    <TextBlock Text="{Binding LanguageLabel}"
+                               Margin="4,14,4,6"
+                               FontSize="12"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                    <ComboBox ItemsSource="{Binding LanguageOptions}"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding SelectedLanguage, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayName"
+                              AutomationProperties.Name="{Binding LanguageLabel}" />
+                </StackPanel>
+            </DockPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#B3261E" Padding="16,10"
+                    Visibility="{Binding Notifications.HasEmergencyWarning, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.AutomationId="EmergencyWarningBanner">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+                        <Button Margin="0,0,8,0" Padding="12,5" Content="{Binding Notifications[Banner.Retry]}"
+                                Command="{Binding Notifications.RetryEmergencyCommand}"
+                                AutomationProperties.AutomationId="EmergencyRetryButton" />
+                        <Button Padding="12,5" Content="{Binding Notifications[Banner.ChooseKey]}"
+                                Command="{Binding Notifications.ChooseKeyCommand}"
+                                AutomationProperties.AutomationId="EmergencyChooseKeyButton" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Notifications.EmergencyWarningText}" Foreground="White"
+                               FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Row="1" Padding="16,10" Background="#7A1620"
+                    Visibility="{Binding MacroRecorder.IsIndicatorVisible, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.AutomationId="RecordingIndicator">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Margin="12,0,0,0" Padding="12,5"
+                            Content="{Binding MacroRecorder[Macro.Stop]}"
+                            Command="{Binding MacroRecorder.StopRecordingCommand}"
+                            AutomationProperties.AutomationId="IndicatorStopButton" />
+                    <TextBlock Text="{Binding MacroRecorder.IndicatorText}" Foreground="White"
+                               FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"
+                               AutomationProperties.AutomationId="RecordingIndicatorText" />
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Row="2" Padding="16,10" Background="{DynamicResource Brush.Accent}"
+                    Visibility="{Binding Notifications.HasNotice, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.AutomationId="NoticeBanner">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Margin="12,0,0,0" Padding="12,5"
+                            Content="{Binding Notifications[Banner.Dismiss]}"
+                            Command="{Binding Notifications.DismissCommand}" />
+                    <TextBlock Text="{Binding Notifications.NoticeText}" Foreground="White"
+                               FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"
+                               AutomationProperties.AutomationId="NoticeText" />
+                </DockPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="3"
+                          Padding="42"
+                          VerticalScrollBarVisibility="Auto">
+                <ContentControl Content="{Binding CurrentPage}" />
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

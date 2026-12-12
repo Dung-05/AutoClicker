@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Application.Title" xml:space="preserve"><value>AutoClicker</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Theme.Light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Theme.Dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Page.Phase" xml:space="preserve"><value>Dự kiến ở Giai đoạn {0}</value></data>
+  <data name="Page.Foundation.Title" xml:space="preserve"><value>Tính năng dự kiến</value></data>
+  <data name="Page.Foundation.Description" xml:space="preserve"><value>Mục này chưa được triển khai trong phiên bản 1.0.0 và không gửi đầu vào hay chạy tự động hóa.</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Nav.Advanced" xml:space="preserve"><value>Nâng cao</value></data>
+  <data name="Nav.MacroRecorder" xml:space="preserve"><value>Ghi macro</value></data>
+  <data name="Nav.Hotkeys" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Nav.Profiles" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Nav.Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Nav.About" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Cấu hình và chạy trình tự động nhấp chuột.</value></data>
+  <data name="Dashboard.Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Dashboard.Start" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="Dashboard.Pause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Dashboard.Resume" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="Dashboard.Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Dashboard.Settings" xml:space="preserve"><value>Cài đặt nhấp chuột</value></data>
+  <data name="Dashboard.MouseButton" xml:space="preserve"><value>Nút chuột</value></data>
+  <data name="Dashboard.ClickType" xml:space="preserve"><value>Kiểu nhấp</value></data>
+  <data name="Dashboard.Interval" xml:space="preserve"><value>Khoảng thời gian giữa các lần nhấp</value></data>
+  <data name="Dashboard.EffectiveInterval" xml:space="preserve"><value>Khoảng thời gian thực tế: {0}</value></data>
+  <data name="Dashboard.ClickCount" xml:space="preserve"><value>Số lần nhấp</value></data>
+  <data name="Dashboard.Infinite" xml:space="preserve"><value>Lặp lại đến khi dừng</value></data>
+  <data name="Dashboard.Position" xml:space="preserve"><value>Vị trí nhấp</value></data>
+  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Nhấp tại nơi con trỏ đang đứng</value></data>
+  <data name="Dashboard.X" xml:space="preserve"><value>X</value></data>
+  <data name="Dashboard.Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Dashboard.PickPosition" xml:space="preserve"><value>Chọn trên màn hình</value></data>
+  <data name="Dashboard.CursorNow" xml:space="preserve"><value>Con trỏ: {0}, {1}</value></data>
+  <data name="Dashboard.Statistics" xml:space="preserve"><value>Thống kê</value></data>
+  <data name="Dashboard.Safety" xml:space="preserve"><value>Các lần nhấp là thao tác chuột thật. Nhấn Dừng để kết thúc, hoặc dùng phím tắt toàn cục (F9 là dừng khẩn cấp).</value></data>
+  <data name="Dashboard.RunError" xml:space="preserve"><value>Lần chạy đã dừng do lỗi: {0}</value></data>
+  <data name="State.Idle" xml:space="preserve"><value>Nhàn rỗi</value></data>
+  <data name="State.Waiting" xml:space="preserve"><value>Đang chờ</value></data>
+  <data name="State.Running" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="State.Paused" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="State.Stopped" xml:space="preserve"><value>Đã dừng</value></data>
+  <data name="State.Completed" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="State.Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Mouse.Left" xml:space="preserve"><value>Trái</value></data>
+  <data name="Mouse.Right" xml:space="preserve"><value>Phải</value></data>
+  <data name="Mouse.Middle" xml:space="preserve"><value>Giữa</value></data>
+  <data name="ClickType.Single" xml:space="preserve"><value>Nhấp đơn</value></data>
+  <data name="ClickType.Double" xml:space="preserve"><value>Nhấp đúp</value></data>
+  <data name="Position.CurrentCursor" xml:space="preserve"><value>Vị trí con trỏ hiện tại</value></data>
+  <data name="Position.Fixed" xml:space="preserve"><value>Vị trí cố định</value></data>
+  <data name="Interval.Hours" xml:space="preserve"><value>Giờ</value></data>
+  <data name="Interval.Minutes" xml:space="preserve"><value>Phút</value></data>
+  <data name="Interval.Seconds" xml:space="preserve"><value>Giây</value></data>
+  <data name="Interval.Milliseconds" xml:space="preserve"><value>Mili giây</value></data>
+  <data name="Stats.Cycles" xml:space="preserve"><value>Chu kỳ nhấp</value></data>
+  <data name="Stats.Clicks" xml:space="preserve"><value>Số lần nhấp thực</value></data>
+  <data name="Stats.Elapsed" xml:space="preserve"><value>Thời gian đã chạy</value></data>
+  <data name="Stats.Rate" xml:space="preserve"><value>Lần nhấp mỗi giây</value></data>
+  <data name="Validation.IntervalInvalid" xml:space="preserve"><value>Giá trị khoảng thời gian phải là số nguyên.</value></data>
+  <data name="Validation.IntervalNegative" xml:space="preserve"><value>Giá trị khoảng thời gian không được âm.</value></data>
+  <data name="Validation.IntervalTooSmall" xml:space="preserve"><value>Khoảng thời gian tối thiểu là 1 mili giây.</value></data>
+  <data name="Validation.IntervalTooLarge" xml:space="preserve"><value>Khoảng thời gian không được vượt quá 24 giờ.</value></data>
+  <data name="Validation.IntervalShort" xml:space="preserve"><value>Khoảng thời gian dưới 20 ms chỉ là cố gắng tối đa và có thể không chính xác.</value></data>
+  <data name="Validation.CountInvalid" xml:space="preserve"><value>Số lần nhấp phải là số nguyên.</value></data>
+  <data name="Validation.CountRange" xml:space="preserve"><value>Số lần nhấp phải từ 1 đến 1.000.000.000.</value></data>
+  <data name="Validation.CoordinateInvalid" xml:space="preserve"><value>X và Y phải là số nguyên.</value></data>
+  <data name="Validation.CoordinateOffScreen" xml:space="preserve"><value>Vị trí nằm ngoài vùng hiển thị của màn hình.</value></data>
+  <data name="Picker.Hint" xml:space="preserve"><value>Nhấp để chọn vị trí. Nhấn Esc hoặc chuột phải để hủy.</value></data>
+  <data name="Page.Advanced.Description" xml:space="preserve"><value>Tạo chuỗi nhấp chuột và chạy nhiều vị trí với lặp lại, trì hoãn bắt đầu và điều kiện dừng.</value></data>
+  <data name="Page.MacroRecorder.Description" xml:space="preserve"><value>Ghi và phát lại thao tác chuột, bàn phím. Chỉ ghi khi bạn bấm Bắt đầu ghi.</value></data>
+  <data name="Page.Hotkeys.Description" xml:space="preserve"><value>Gán phím tắt toàn cục cho Bắt đầu / Dừng, Tạm dừng / Tiếp tục và Dừng khẩn cấp.</value></data>
+  <data name="Page.Profiles.Description" xml:space="preserve"><value>Quản lý hồ sơ dự kiến sẽ được triển khai trong phiên bản tương lai. Hồ sơ sẽ giúp bạn sắp xếp các cấu hình tự động hóa riêng biệt; phiên bản 1.0.0 hiện chưa hỗ trợ quản lý hồ sơ.</value></data>
+  <data name="Page.Settings.Description" xml:space="preserve"><value>Lưu trữ tùy chọn ứng dụng dự kiến sẽ được triển khai trong phiên bản tương lai. Cài đặt sẽ quản lý các tùy chọn chung; ở phiên bản 1.0.0, giao diện, ngôn ngữ và phím tắt chỉ áp dụng trong phiên làm việc hiện tại.</value></data>
+  <data name="Page.About.Description" xml:space="preserve"><value>Tiện ích tự động hóa mã nguồn mở trên Windows hỗ trợ nhấp chuột theo chu kỳ, chuỗi thao tác, phím tắt toàn cục và ghi macro.</value></data>
+  <data name="Unit.Milliseconds" xml:space="preserve"><value>mili giây</value></data>
+  <data name="Unit.Seconds" xml:space="preserve"><value>giây</value></data>
+  <data name="Action.Click" xml:space="preserve"><value>Nhấp chuột</value></data>
+  <data name="Action.Hold" xml:space="preserve"><value>Giữ chuột</value></data>
+  <data name="Action.Release" xml:space="preserve"><value>Nhả chuột</value></data>
+  <data name="Action.Move" xml:space="preserve"><value>Di chuyển chuột</value></data>
+  <data name="Action.Delay" xml:space="preserve"><value>Chờ</value></data>
+  <data name="Row.CurrentCursor" xml:space="preserve"><value>Con trỏ hiện tại</value></data>
+  <data name="Row.UntilReleased" xml:space="preserve"><value>Đến khi nhả</value></data>
+  <data name="Col.Index" xml:space="preserve"><value>#</value></data>
+  <data name="Col.Type" xml:space="preserve"><value>Hành động</value></data>
+  <data name="Col.Coordinates" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="Col.Button" xml:space="preserve"><value>Nút</value></data>
+  <data name="Col.ClickType" xml:space="preserve"><value>Kiểu nhấp</value></data>
+  <data name="Col.Count" xml:space="preserve"><value>Số lần</value></data>
+  <data name="Col.Hold" xml:space="preserve"><value>Giữ</value></data>
+  <data name="Col.Delay" xml:space="preserve"><value>Chờ</value></data>
+  <data name="Field.ClickDuration" xml:space="preserve"><value>Thời gian nhấn</value></data>
+  <data name="Field.HoldDuration" xml:space="preserve"><value>Thời gian giữ (0 = đến khi nhả)</value></data>
+  <data name="Field.PositionDelay" xml:space="preserve"><value>Chờ trước vị trí kế tiếp</value></data>
+  <data name="Field.Delay" xml:space="preserve"><value>Chờ trước hành động kế tiếp</value></data>
+  <data name="Field.ActionType" xml:space="preserve"><value>Loại hành động</value></data>
+  <data name="Field.X" xml:space="preserve"><value>X</value></data>
+  <data name="Field.Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Field.UseCursor" xml:space="preserve"><value>Dùng vị trí con trỏ hiện tại</value></data>
+  <data name="Field.ClickCount" xml:space="preserve"><value>Số lần nhấp</value></data>
+  <data name="Editor.Positions" xml:space="preserve"><value>Các vị trí</value></data>
+  <data name="Editor.Sequence" xml:space="preserve"><value>Các hành động trong chuỗi</value></data>
+  <data name="Editor.AddPosition" xml:space="preserve"><value>Thêm vị trí</value></data>
+  <data name="Editor.AddAction" xml:space="preserve"><value>Thêm hành động</value></data>
+  <data name="Editor.EditPosition" xml:space="preserve"><value>Cập nhật vị trí</value></data>
+  <data name="Editor.EditAction" xml:space="preserve"><value>Cập nhật hành động</value></data>
+  <data name="Editor.EmptyPositions" xml:space="preserve"><value>Chưa có vị trí nào. Điền biểu mẫu và chọn Thêm vị trí.</value></data>
+  <data name="Editor.EmptyActions" xml:space="preserve"><value>Chưa có hành động nào. Điền biểu mẫu và chọn Thêm hành động.</value></data>
+  <data name="Editor.Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Editor.Duplicate" xml:space="preserve"><value>Nhân bản</value></data>
+  <data name="Editor.MoveUp" xml:space="preserve"><value>Lên</value></data>
+  <data name="Editor.MoveDown" xml:space="preserve"><value>Xuống</value></data>
+  <data name="Editor.Clear" xml:space="preserve"><value>Xóa tất cả</value></data>
+  <data name="Editor.Pick" xml:space="preserve"><value>Chọn vị trí</value></data>
+  <data name="Editor.PreviewPosition" xml:space="preserve"><value>Xem trước vị trí</value></data>
+  <data name="Editor.Form" xml:space="preserve"><value>Chi tiết hành động</value></data>
+  <data name="Sequence.Form.X" xml:space="preserve"><value>X phải là số nguyên.</value></data>
+  <data name="Sequence.Form.Y" xml:space="preserve"><value>Y phải là số nguyên.</value></data>
+  <data name="Sequence.Form.Count" xml:space="preserve"><value>Số lần nhấp phải là số nguyên từ 1 đến 10000.</value></data>
+  <data name="Sequence.Form.Hold" xml:space="preserve"><value>Thời lượng phải là số từ 0 đến 86400 giây.</value></data>
+  <data name="Sequence.Form.Delay" xml:space="preserve"><value>Thời gian chờ phải là số từ 0 đến 86400 giây.</value></data>
+  <data name="Sequence.Input.RepeatCount" xml:space="preserve"><value>Số lần lặp phải là số nguyên từ 1 trở lên.</value></data>
+  <data name="Sequence.Input.StartDelay" xml:space="preserve"><value>Độ trễ bắt đầu phải là số không âm (tối đa 30 ngày).</value></data>
+  <data name="Sequence.Input.StopDuration" xml:space="preserve"><value>Thời lượng dừng phải lớn hơn 0.</value></data>
+  <data name="Sequence.Input.StopSequences" xml:space="preserve"><value>Số chuỗi để dừng phải là số nguyên từ 1 trở lên.</value></data>
+  <data name="Sequence.Issue.Empty" xml:space="preserve"><value>Hãy thêm ít nhất một hành động trước khi bắt đầu.</value></data>
+  <data name="Sequence.Issue.TooManyActions" xml:space="preserve"><value>Chuỗi có quá nhiều hành động (tối đa 10000).</value></data>
+  <data name="Sequence.Issue.InvalidType" xml:space="preserve"><value>Hành động {0}: loại hành động không hợp lệ.</value></data>
+  <data name="Sequence.Issue.InvalidButton" xml:space="preserve"><value>Hành động {0}: nút chuột không hợp lệ.</value></data>
+  <data name="Sequence.Issue.MissingPosition" xml:space="preserve"><value>Hành động {0}: cần có vị trí.</value></data>
+  <data name="Sequence.Issue.PositionOutOfRange" xml:space="preserve"><value>Hành động {0}: vị trí nằm ngoài vùng màn hình hiển thị.</value></data>
+  <data name="Sequence.Issue.DelayRange" xml:space="preserve"><value>Hành động {0}: thời gian chờ nằm ngoài phạm vi (0 đến 24 giờ).</value></data>
+  <data name="Sequence.Issue.DelayRequired" xml:space="preserve"><value>Hành động {0}: hành động Chờ cần thời lượng lớn hơn 0.</value></data>
+  <data name="Sequence.Issue.HoldDurationRange" xml:space="preserve"><value>Hành động {0}: thời lượng nằm ngoài phạm vi (0 đến 24 giờ).</value></data>
+  <data name="Sequence.Issue.InvalidClickType" xml:space="preserve"><value>Hành động {0}: kiểu nhấp không hợp lệ.</value></data>
+  <data name="Sequence.Issue.ClickCountRange" xml:space="preserve"><value>Hành động {0}: số lần nhấp phải từ 1 đến 10000.</value></data>
+  <data name="Sequence.Issue.ClickWhileHeld" xml:space="preserve"><value>Hành động {0}: nút này đang được giữ; hãy nhả trước khi nhấp.</value></data>
+  <data name="Sequence.Issue.HoldAlreadyHeld" xml:space="preserve"><value>Hành động {0}: nút này đã đang được giữ.</value></data>
+  <data name="Sequence.Issue.ReleaseNotHeld" xml:space="preserve"><value>Hành động {0}: nút này không đang được giữ nên không có gì để nhả.</value></data>
+  <data name="Sequence.Issue.UnreleasedHold" xml:space="preserve"><value>Hành động {0}: lần giữ này không có thời lượng và không bao giờ được nhả. Hãy đặt thời lượng hoặc thêm hành động Nhả chuột.</value></data>
+  <data name="Sequence.Issue.PassTooShort" xml:space="preserve"><value>Chuỗi lặp lại phải mất ít nhất 1 ms mỗi lượt. Hãy thêm thời gian chờ.</value></data>
+  <data name="Sequence.Issue.InvalidRepeatMode" xml:space="preserve"><value>Chế độ lặp không hợp lệ.</value></data>
+  <data name="Sequence.Issue.RepeatCountRange" xml:space="preserve"><value>Số lần lặp nằm ngoài phạm vi.</value></data>
+  <data name="Sequence.Issue.StartDelayRange" xml:space="preserve"><value>Độ trễ bắt đầu nằm ngoài phạm vi.</value></data>
+  <data name="Sequence.Issue.StopDurationRange" xml:space="preserve"><value>Thời lượng dừng nằm ngoài phạm vi.</value></data>
+  <data name="Sequence.Issue.StopSequencesRange" xml:space="preserve"><value>Số chuỗi để dừng nằm ngoài phạm vi.</value></data>
+  <data name="Sequence.Issue.StopSequencesUnreachable" xml:space="preserve"><value>Số chuỗi để dừng lớn hơn số lần lặp nên phiên chạy sẽ kết thúc theo số lần lặp.</value></data>
+  <data name="Source.Sequence" xml:space="preserve"><value>Chuỗi nhấp chuột</value></data>
+  <data name="Source.Positions" xml:space="preserve"><value>Nhiều vị trí</value></data>
+  <data name="Repeat.Once" xml:space="preserve"><value>Chạy một lần</value></data>
+  <data name="Repeat.Count" xml:space="preserve"><value>Lặp lại số lần nhất định</value></data>
+  <data name="Repeat.Infinite" xml:space="preserve"><value>Lặp lại đến khi dừng</value></data>
+  <data name="End.None" xml:space="preserve"><value></value></data>
+  <data name="End.Finished" xml:space="preserve"><value>Hoàn tất: đã chạy xong mọi lượt.</value></data>
+  <data name="End.DurationLimit" xml:space="preserve"><value>Đã dừng: đạt thời lượng dừng.</value></data>
+  <data name="End.SequenceLimit" xml:space="preserve"><value>Đã dừng: đạt số chuỗi để dừng.</value></data>
+  <data name="End.UserStopped" xml:space="preserve"><value>Người dùng đã dừng.</value></data>
+  <data name="End.Error" xml:space="preserve"><value>Đã dừng do lỗi.</value></data>
+  <data name="Adv.Subtitle" xml:space="preserve"><value>Mỗi lần chạy dùng bản chụp tại thời điểm nhấn Bắt đầu, và mọi nút đang giữ sẽ được nhả khi kết thúc.</value></data>
+  <data name="Adv.Source" xml:space="preserve"><value>Nguồn tự động hóa</value></data>
+  <data name="Adv.RunOptions" xml:space="preserve"><value>Tùy chọn chạy</value></data>
+  <data name="Adv.Repeat" xml:space="preserve"><value>Chế độ lặp</value></data>
+  <data name="Adv.RepeatCount" xml:space="preserve"><value>Số lượt chạy</value></data>
+  <data name="Adv.StartDelay" xml:space="preserve"><value>Trì hoãn bắt đầu</value></data>
+  <data name="Adv.StopAfter" xml:space="preserve"><value>Dừng sau</value></data>
+  <data name="Adv.StopByDuration" xml:space="preserve"><value>Thời gian chạy</value></data>
+  <data name="Adv.StopBySequences" xml:space="preserve"><value>Số chuỗi đã hoàn tất</value></data>
+  <data name="Adv.Semantics" xml:space="preserve"><value>Một lượt là một lần chạy qua mọi hành động. Số lần nhấp là số lần nhấp cho mỗi hành động Nhấp chuột (nhấp đúp tạo hai lần nhấn vật lý cho mỗi lần nhấp). Dừng sau đếm số lượt đã hoàn tất, và thời gian chạy không tính độ trễ bắt đầu và thời gian tạm dừng. Điều kiện nào đạt trước sẽ kết thúc phiên chạy.</value></data>
+  <data name="Adv.OtherSession" xml:space="preserve"><value>Một phiên tự động hóa khác đang chạy. Hãy dừng nó trước khi bắt đầu phiên này.</value></data>
+  <data name="Adv.Locked" xml:space="preserve"><value>Trình soạn thảo bị khóa khi phiên đang chạy.</value></data>
+  <data name="Adv.Countdown" xml:space="preserve"><value>Bắt đầu sau {0}. Không có thao tác nào được gửi cho đến khi đếm ngược kết thúc.</value></data>
+  <data name="Adv.Preview.Title" xml:space="preserve"><value>Xem trước chuỗi</value></data>
+  <data name="Adv.Preview.Note" xml:space="preserve"><value>Chỉ đọc. Phần xem trước không bao giờ gửi thao tác chuột hay bàn phím.</value></data>
+  <data name="Adv.Preview.Estimated" xml:space="preserve"><value>{0} hành động mỗi lượt, khoảng {1} mỗi lượt.</value></data>
+  <data name="Adv.Preview.Empty" xml:space="preserve"><value>Chưa có gì để xem trước.</value></data>
+  <data name="Adv.Stats.Title" xml:space="preserve"><value>Tiến trình</value></data>
+  <data name="Adv.Stats.Sequences" xml:space="preserve"><value>Số chuỗi hoàn tất</value></data>
+  <data name="Adv.Stats.Actions" xml:space="preserve"><value>Hành động đã chạy</value></data>
+  <data name="Adv.Stats.Clicks" xml:space="preserve"><value>Số lần nhấn vật lý</value></data>
+  <data name="Adv.Stats.Elapsed" xml:space="preserve"><value>Thời gian chạy</value></data>
+  <data name="Adv.Stats.Current" xml:space="preserve"><value>Hành động hiện tại</value></data>
+  <data name="Hotkeys.Intro" xml:space="preserve"><value>Phím tắt toàn cục hoạt động khi AutoClicker đang thu nhỏ hoặc khi ứng dụng khác đang được dùng. Nhấn Thay đổi rồi nhấn phím tắt mới.</value></data>
+  <data name="Hotkeys.Col.Action" xml:space="preserve"><value>Hành động</value></data>
+  <data name="Hotkeys.Col.Shortcut" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Hotkeys.Col.Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Hotkeys.Col.Enabled" xml:space="preserve"><value>Bật</value></data>
+  <data name="Hotkeys.Action.StartStop" xml:space="preserve"><value>Bắt đầu / Dừng Auto Click</value></data>
+  <data name="Hotkeys.Action.PauseResume" xml:space="preserve"><value>Tạm dừng / Tiếp tục</value></data>
+  <data name="Hotkeys.Action.EmergencyStop" xml:space="preserve"><value>Dừng khẩn cấp</value></data>
+  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Bắt đầu Auto Click ở Bảng điều khiển, hoặc dừng phiên đang chạy (Bảng điều khiển hoặc Nâng cao).</value></data>
+  <data name="Hotkeys.Hint.PauseResume" xml:space="preserve"><value>Tạm dừng phiên đang chạy, hoặc tiếp tục phiên đã tạm dừng. Nút chuột đang giữ vẫn được giữ khi tạm dừng.</value></data>
+  <data name="Hotkeys.Hint.EmergencyStop" xml:space="preserve"><value>Dừng toàn bộ tự động hóa và nhả mọi thao tác đang giữ. Luôn được bật và không thể xóa.</value></data>
+  <data name="Hotkeys.Unassigned" xml:space="preserve"><value>Chưa gán</value></data>
+  <data name="Hotkeys.Status.Registered" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Hotkeys.Status.Unassigned" xml:space="preserve"><value>Chưa gán</value></data>
+  <data name="Hotkeys.Status.Disabled" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Hotkeys.Status.Failed" xml:space="preserve"><value>Đăng ký thất bại</value></data>
+  <data name="Hotkeys.Status.Suspended" xml:space="preserve"><value>Tạm ngưng khi đang chỉnh sửa</value></data>
+  <data name="Hotkeys.Change" xml:space="preserve"><value>Thay đổi</value></data>
+  <data name="Hotkeys.Assign" xml:space="preserve"><value>Gán</value></data>
+  <data name="Hotkeys.Clear" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Hotkeys.Retry" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="Hotkeys.Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Hotkeys.ResetDefaults" xml:space="preserve"><value>Đặt lại phím tắt mặc định</value></data>
+  <data name="Hotkeys.CapturePrompt" xml:space="preserve"><value>Nhấn phím tắt mới… (Esc để hủy)</value></data>
+  <data name="Hotkeys.CaptureHint" xml:space="preserve"><value>Dùng một phím đơn hoặc kết hợp Ctrl, Alt, Shift và Win. Windows giữ riêng một số tổ hợp với Win.</value></data>
+  <data name="Hotkeys.Note" xml:space="preserve"><value>AutoClicker biết khi Windows từ chối một phím tắt, nhưng Windows không cho biết chương trình nào đang dùng nó, và không thể phát hiện các phím tắt mà chương trình khác tự xử lý bên trong.</value></data>
+  <data name="Hotkeys.Warning.Typing" xml:space="preserve"><value>Đã lưu. Phím này dùng để gõ chữ nên sẽ bị chặn ở mọi nơi và không gõ được trong chương trình khác. Hãy cân nhắc thêm Ctrl, Alt hoặc Shift.</value></data>
+  <data name="Hotkeys.Error.NoKey" xml:space="preserve"><value>Hãy chọn một phím cho phím tắt.</value></data>
+  <data name="Hotkeys.Error.ModifierOnly" xml:space="preserve"><value>Phím tắt cần một phím thông thường; không thể chỉ dùng Ctrl, Alt, Shift hoặc Win.</value></data>
+  <data name="Hotkeys.Error.UnsupportedKey" xml:space="preserve"><value>Không thể dùng phím này làm phím tắt toàn cục.</value></data>
+  <data name="Hotkeys.Error.NeedsModifier" xml:space="preserve"><value>Phím này cần Ctrl, Alt, Shift hoặc Win; dùng riêng sẽ làm hỏng việc soạn thảo và di chuyển thông thường.</value></data>
+  <data name="Hotkeys.Error.ReservedByWindows" xml:space="preserve"><value>Windows dành riêng tổ hợp này và không bao giờ gửi cho ứng dụng.</value></data>
+  <data name="Hotkeys.Error.Duplicate" xml:space="preserve"><value>Đã được dùng cho “{0}” trong AutoClicker. Hãy chọn phím tắt khác.</value></data>
+  <data name="Hotkeys.Error.AlreadyRegistered" xml:space="preserve"><value>Windows báo phím tắt này đang được chương trình khác hoặc chính Windows sử dụng. Hãy chọn phím tắt khác, hoặc đóng chương trình kia rồi nhấn Thử lại.</value></data>
+  <data name="Hotkeys.Error.InvalidCombination" xml:space="preserve"><value>Windows từ chối tổ hợp phím này.</value></data>
+  <data name="Hotkeys.Error.Unavailable" xml:space="preserve"><value>Không thể đăng ký phím tắt (lỗi Windows {0}).</value></data>
+  <data name="Hotkeys.Error.CannotClearEmergency" xml:space="preserve"><value>Không thể xóa phím Dừng khẩn cấp. Hãy đổi sang phím tắt khác.</value></data>
+  <data name="Hotkeys.Error.CannotDisableEmergency" xml:space="preserve"><value>Không thể tắt phím Dừng khẩn cấp.</value></data>
+  <data name="Hotkeys.Error.NotActive" xml:space="preserve"><value>Phím tắt này chưa hoạt động.</value></data>
+  <data name="Banner.EmergencyUnavailable" xml:space="preserve"><value>Dừng khẩn cấp ({0}) KHÔNG hoạt động: {1} Cho đến khi khắc phục, hãy dùng các nút Dừng.</value></data>
+  <data name="Banner.Retry" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="Banner.ChooseKey" xml:space="preserve"><value>Chọn phím khác</value></data>
+  <data name="Banner.Dismiss" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Notice.DashboardStarted" xml:space="preserve"><value>Đã bắt đầu Auto Click.</value></data>
+  <data name="Notice.DashboardStopped" xml:space="preserve"><value>Đã dừng Auto Click.</value></data>
+  <data name="Notice.AdvancedStopped" xml:space="preserve"><value>Đã dừng chuỗi nâng cao.</value></data>
+  <data name="Notice.Paused" xml:space="preserve"><value>Đã tạm dừng.</value></data>
+  <data name="Notice.Resumed" xml:space="preserve"><value>Đã tiếp tục.</value></data>
+  <data name="Notice.StartRejectedInvalidSettings" xml:space="preserve"><value>Không thể bắt đầu: cài đặt ở Bảng điều khiển không hợp lệ. Hãy sửa ở Bảng điều khiển.</value></data>
+  <data name="Notice.StartRejectedBusy" xml:space="preserve"><value>Không thể bắt đầu: một phiên tự động hóa khác đang chạy hoặc đang được dừng.</value></data>
+  <data name="Notice.StartRejectedEmergencyStop" xml:space="preserve"><value>Không thể bắt đầu: dừng khẩn cấp vẫn đang hoàn tất.</value></data>
+  <data name="Notice.PauseUnavailable" xml:space="preserve"><value>Hiện không thể tạm dừng (ví dụ khi đang đếm ngược trước khi bắt đầu).</value></data>
+  <data name="Notice.NothingActive" xml:space="preserve"><value>Không có gì đang chạy.</value></data>
+  <data name="Notice.EmergencyStopped" xml:space="preserve"><value>DỪNG KHẨN CẤP: đã dừng toàn bộ tự động hóa và nhả mọi thao tác đang giữ. Số phiên đã dừng: {0}.</value></data>
+  <data name="Notice.EmergencyStopIncomplete" xml:space="preserve"><value>DỪNG KHẨN CẤP: không thể xác nhận mọi thứ đã dừng. Hãy kiểm tra các nút Dừng.</value></data>
+  <data name="Notice.MacroStopped" xml:space="preserve"><value>Đã dừng phát macro.</value></data>
+  <data name="Notice.StartRejectedRecording" xml:space="preserve"><value>Chưa bắt đầu tự động bấm vì đang ghi macro. Hãy dừng ghi trước.</value></data>
+  <data name="Macro.Section.Recording" xml:space="preserve"><value>Ghi</value></data>
+  <data name="Macro.Section.Playback" xml:space="preserve"><value>Phát lại</value></data>
+  <data name="Macro.Section.Info" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="Macro.RecordMouse" xml:space="preserve"><value>Ghi thao tác bấm chuột</value></data>
+  <data name="Macro.RecordMovement" xml:space="preserve"><value>Ghi di chuyển chuột</value></data>
+  <data name="Macro.RecordKeyboard" xml:space="preserve"><value>Ghi bàn phím</value></data>
+  <data name="Macro.KeyboardWarning" xml:space="preserve"><value>Cảnh báo: ghi bàn phím sẽ ghi lại mọi phím bạn nhấn trong mọi chương trình, có thể gồm thông tin nhạy cảm như mật khẩu. Chỉ lưu mã phím, chỉ trong bộ nhớ và không gửi đi đâu. Không nhập thông tin bí mật khi đang ghi.</value></data>
+  <data name="Macro.KeyboardAck" xml:space="preserve"><value>Tôi hiểu và muốn ghi bàn phím</value></data>
+  <data name="Macro.MoveInterval" xml:space="preserve"><value>Khoảng lấy mẫu di chuyển (ms)</value></data>
+  <data name="Macro.Start" xml:space="preserve"><value>Bắt đầu ghi</value></data>
+  <data name="Macro.Pause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Macro.Resume" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="Macro.Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Macro.Save" xml:space="preserve"><value>Lưu macro</value></data>
+  <data name="Macro.Name" xml:space="preserve"><value>Tên macro</value></data>
+  <data name="Macro.DefaultName" xml:space="preserve"><value>Macro {0}</value></data>
+  <data name="Macro.Selected" xml:space="preserve"><value>Macro cần phát</value></data>
+  <data name="Macro.Latest" xml:space="preserve"><value>Bản ghi mới nhất (chưa lưu)</value></data>
+  <data name="Macro.LoopMode" xml:space="preserve"><value>Chế độ lặp</value></data>
+  <data name="Macro.Loop.Once" xml:space="preserve"><value>Phát một lần</value></data>
+  <data name="Macro.Loop.Repeat" xml:space="preserve"><value>Lặp N lần</value></data>
+  <data name="Macro.Loop.Infinite" xml:space="preserve"><value>Lặp vô hạn</value></data>
+  <data name="Macro.RepeatCount" xml:space="preserve"><value>Số lần lặp</value></data>
+  <data name="Macro.Speed" xml:space="preserve"><value>Tốc độ phát (x)</value></data>
+  <data name="Macro.StepMode" xml:space="preserve"><value>Từng bước</value></data>
+  <data name="Macro.SpeedNote" xml:space="preserve"><value>Tốc độ chia mọi thời gian chờ và thời gian giữ chuột. Thứ tự và tọa độ không đổi.</value></data>
+  <data name="Macro.Play" xml:space="preserve"><value>Phát</value></data>
+  <data name="Macro.Step" xml:space="preserve"><value>Bước tiếp</value></data>
+  <data name="Macro.Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Macro.Duration" xml:space="preserve"><value>Thời lượng</value></data>
+  <data name="Macro.Actions" xml:space="preserve"><value>Số thao tác</value></data>
+  <data name="Macro.Progress" xml:space="preserve"><value>Tiến độ phát</value></data>
+  <data name="Macro.CurrentAction" xml:space="preserve"><value>Thao tác hiện tại</value></data>
+  <data name="Macro.ProgressFormat" xml:space="preserve"><value>Lần lặp {0}/{1}, thao tác {2}/{3}</value></data>
+  <data name="Macro.Privacy" xml:space="preserve"><value>Chỉ ghi khi bạn bấm Bắt đầu. Không ghi ngầm, không lưu văn bản đã gõ và không có dữ liệu nào rời khỏi máy. Không thể ghi màn hình đăng nhập hoặc desktop bảo mật của Windows.</value></data>
+  <data name="Macro.Indicator" xml:space="preserve"><value>● ĐANG GHI {0}</value></data>
+  <data name="Macro.IndicatorPaused" xml:space="preserve"><value>⏸ TẠM DỪNG GHI {0}</value></data>
+  <data name="Macro.Status.Idle" xml:space="preserve"><value>Rảnh</value></data>
+  <data name="Macro.Status.Recording" xml:space="preserve"><value>Đang ghi</value></data>
+  <data name="Macro.Status.RecordingPaused" xml:space="preserve"><value>Đã tạm dừng ghi</value></data>
+  <data name="Macro.Status.Playing" xml:space="preserve"><value>Đang phát</value></data>
+  <data name="Macro.Status.PlayingPaused" xml:space="preserve"><value>Đã tạm dừng phát</value></data>
+  <data name="Macro.Status.Stepping" xml:space="preserve"><value>Chờ bước tiếp theo</value></data>
+  <data name="Macro.Status.Completed" xml:space="preserve"><value>Đã phát xong</value></data>
+  <data name="Macro.Status.Stopped" xml:space="preserve"><value>Đã dừng</value></data>
+  <data name="Macro.Status.Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Macro.Recorded" xml:space="preserve"><value>Đã ghi xong: {0} thao tác.</value></data>
+  <data name="Macro.Saved" xml:space="preserve"><value>Đã lưu "{0}".</value></data>
+  <data name="Macro.Error.Interval" xml:space="preserve"><value>Khoảng di chuyển phải từ 1 đến 1000 ms.</value></data>
+  <data name="Macro.Error.Speed" xml:space="preserve"><value>Tốc độ phải từ 0,1 đến 10.</value></data>
+  <data name="Macro.Error.Count" xml:space="preserve"><value>Số lần lặp phải ít nhất là 1.</value></data>
+  <data name="Macro.Error.NoMacro" xml:space="preserve"><value>Hãy chọn hoặc ghi một macro trước.</value></data>
+  <data name="Macro.Error.Busy" xml:space="preserve"><value>Một tự động hóa khác đang chạy. Hãy dừng nó trước.</value></data>
+  <data name="Macro.Error.Invalid" xml:space="preserve"><value>Macro không hợp lệ nên không thể phát.</value></data>
+  <data name="Macro.Error.Playback" xml:space="preserve"><value>Phát lại thất bại: {0}</value></data>
+  <data name="Macro.Error.Recording" xml:space="preserve"><value>Ghi thất bại: {0}</value></data>
+  <data name="Macro.Action.MouseMove" xml:space="preserve"><value>Di chuyển tới {0}</value></data>
+  <data name="Macro.Action.MouseDown" xml:space="preserve"><value>Nhấn giữ nút {0} tại {1}</value></data>
+  <data name="Macro.Action.MouseUp" xml:space="preserve"><value>Thả nút {0} tại {1}</value></data>
+  <data name="Macro.Action.MouseClick" xml:space="preserve"><value>Bấm nút {0} tại {1}</value></data>
+  <data name="Macro.Action.KeyDown" xml:space="preserve"><value>Nhấn phím (mã {0})</value></data>
+  <data name="Macro.Action.KeyUp" xml:space="preserve"><value>Thả phím (mã {0})</value></data>
+  <data name="Macro.Action.Delay" xml:space="preserve"><value>Chờ {0} ms</value></data>
+  <data name="Macro.Section.Library" xml:space="preserve"><value>Thư viện Macro</value></data>
+  <data name="Macro.Section.Timeline" xml:space="preserve"><value>Trình chỉnh sửa Timeline</value></data>
+  <data name="Macro.Section.Properties" xml:space="preserve"><value>Thuộc tính thao tác</value></data>
+  <data name="Macro.Library.Search" xml:space="preserve"><value>Tìm kiếm macro</value></data>
+  <data name="Macro.Library.New" xml:space="preserve"><value>Tạo mới</value></data>
+  <data name="Macro.Library.Load" xml:space="preserve"><value>Tải</value></data>
+  <data name="Macro.Library.SaveAs" xml:space="preserve"><value>Lưu thành</value></data>
+  <data name="Macro.Library.Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Macro.Library.Duplicate" xml:space="preserve"><value>Nhân bản</value></data>
+  <data name="Macro.Library.Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Macro.Library.Import" xml:space="preserve"><value>Nhập JSON</value></data>
+  <data name="Macro.Library.Export" xml:space="preserve"><value>Xuất JSON</value></data>
+  <data name="Macro.Library.Loaded" xml:space="preserve"><value>Đã tải "{0}" ({1} thao tác).</value></data>
+  <data name="Macro.Library.Renamed" xml:space="preserve"><value>Đã đổi tên macro thành "{0}".</value></data>
+  <data name="Macro.Library.Duplicated" xml:space="preserve"><value>Đã nhân bản thành "{0}".</value></data>
+  <data name="Macro.Library.Deleted" xml:space="preserve"><value>Đã xóa "{0}".</value></data>
+  <data name="Macro.Library.Imported" xml:space="preserve"><value>Đã nhập "{0}" ({1} thao tác). Bấm Phát khi sẵn sàng.</value></data>
+  <data name="Macro.Library.Exported" xml:space="preserve"><value>Đã xuất "{0}".</value></data>
+  <data name="Macro.Library.ConfirmDeleteTitle" xml:space="preserve"><value>Xóa Macro</value></data>
+  <data name="Macro.Library.ConfirmDeleteBody" xml:space="preserve"><value>Xóa vĩnh viễn "{0}" khỏi thư viện?</value></data>
+  <data name="Macro.Library.ConfirmDiscardTitle" xml:space="preserve"><value>Thay đổi chưa lưu</value></data>
+  <data name="Macro.Library.ConfirmDiscardBody" xml:space="preserve"><value>Bỏ qua các thay đổi chưa lưu trên timeline?</value></data>
+  <data name="Macro.Library.Error.NameRequired" xml:space="preserve"><value>Hãy nhập tên macro.</value></data>
+  <data name="Macro.Library.Error.ImportFailed" xml:space="preserve"><value>Nhập thất bại: {0}</value></data>
+  <data name="Macro.Library.Error.ExportFailed" xml:space="preserve"><value>Xuất thất bại: {0}</value></data>
+  <data name="Macro.Timeline.Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="Macro.Timeline.Redo" xml:space="preserve"><value>Làm lại</value></data>
+  <data name="Macro.Timeline.Add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Macro.Timeline.Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Macro.Timeline.Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Macro.Timeline.Duplicate" xml:space="preserve"><value>Nhân bản</value></data>
+  <data name="Macro.Timeline.MoveUp" xml:space="preserve"><value>Lên</value></data>
+  <data name="Macro.Timeline.MoveDown" xml:space="preserve"><value>Xuống</value></data>
+  <data name="Macro.Timeline.Type" xml:space="preserve"><value>Loại thao tác</value></data>
+  <data name="Macro.Timeline.DelayBefore" xml:space="preserve"><value>Trễ trước (ms)</value></data>
+  <data name="Macro.Timeline.Position" xml:space="preserve"><value>Vị trí (X, Y)</value></data>
+  <data name="Macro.Timeline.UseCursor" xml:space="preserve"><value>Dùng vị trí con trỏ hiện tại</value></data>
+  <data name="Macro.Timeline.Pick" xml:space="preserve"><value>Chọn</value></data>
+  <data name="Macro.Timeline.Button" xml:space="preserve"><value>Nút chuột</value></data>
+  <data name="Macro.Timeline.Duration" xml:space="preserve"><value>Thời gian giữ (ms)</value></data>
+  <data name="Macro.Timeline.VirtualKey" xml:space="preserve"><value>Mã phím ảo (1–254)</value></data>
+  <data name="Macro.Timeline.ExtendedKey" xml:space="preserve"><value>Phím mở rộng</value></data>
+  <data name="Macro.Timeline.Modifiers" xml:space="preserve"><value>Phím bổ trợ</value></data>
+  <data name="Macro.Timeline.Error.InvalidAction" xml:space="preserve"><value>Kiểm tra thuộc tính: độ trễ/giữ phải ≥ 0, tọa độ là số nguyên và mã phím từ 1–254.</value></data>
+  <data name="Macro.Timeline.Summary" xml:space="preserve"><value>{0} thao tác • Tổng {1} ms</value></data>
+  <data name="Macro.Library.ActionUnit" xml:space="preserve"><value>thao tác</value></data>
+  <data name="Macro.Library.ActionsUnit" xml:space="preserve"><value>thao tác</value></data>
+  <data name="About.ProductLabel" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="About.VersionLabel" xml:space="preserve"><value>Phiên bản</value></data>
+  <data name="About.DeveloperLabel" xml:space="preserve"><value>Nhà phát triển</value></data>
+  <data name="About.CopyrightLabel" xml:space="preserve"><value>Bản quyền</value></data>
+  <data name="About.LicenseLabel" xml:space="preserve"><value>Giấy phép</value></data>
+  <data name="About.LicenseValue" xml:space="preserve"><value>Giấy phép MIT</value></data>
+  <data name="About.PlatformLabel" xml:space="preserve"><value>Nền tảng</value></data>
+  <data name="About.PlatformValue" xml:space="preserve"><value>Windows 10/11 x64</value></data>
+  <data name="About.StatusLabel" xml:space="preserve"><value>Phát hành</value></data>
+  <data name="About.StatusValue" xml:space="preserve"><value>Mã nguồn mở (Portable Self-Contained x64)</value></data>
+  <data name="About.ThirdPartyTitle" xml:space="preserve"><value>Ghi nhận bên thứ ba</value></data>
+  <data name="About.ThirdPartyBody" xml:space="preserve"><value>AutoClicker sử dụng Microsoft.Data.Sqlite và Microsoft.Extensions.* (MIT), SQLitePCLRaw (Apache-2.0) cùng SQLite (Public Domain). Các thư viện bên thứ ba giữ nguyên giấy phép và bản quyền riêng.</value></data>
+  <data name="About.DocumentsTitle" xml:space="preserve"><value>Tài liệu phát hành</value></data>
+  <data name="About.OpenLicense" xml:space="preserve"><value>Mở LICENSE</value></data>
+  <data name="About.OpenChangelog" xml:space="preserve"><value>Mở CHANGELOG.md</value></data>
+  <data name="About.OpenThirdPartyNotices" xml:space="preserve"><value>Mở THIRD_PARTY_NOTICES.md</value></data>
+  <data name="About.DocumentsUnavailable" xml:space="preserve"><value>Không tìm thấy một số tài liệu phát hành trong thư mục ứng dụng.</value></data>
+  <data name="About.OpenFailed" xml:space="preserve"><value>Không thể mở {0}.</value></data>
+  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Quản lý giao diện, ngôn ngữ và phím tắt toàn cục.</value></data>
+  <data name="Settings.Section.Appearance" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Settings.Section.AppearanceHint" xml:space="preserve"><value>Chọn chế độ Sáng hoặc Tối cho cửa sổ ứng dụng.</value></data>
+  <data name="Settings.Section.Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Settings.Section.LanguageHint" xml:space="preserve"><value>Chuyển ngôn ngữ hiển thị ngay lập tức mà không cần khởi động lại.</value></data>
+  <data name="Settings.Section.Hotkeys" xml:space="preserve"><value>Phím tắt toàn cục</value></data>
+  <data name="Settings.Section.HotkeysHint" xml:space="preserve"><value>Cấu hình phím tắt toàn cục. Dừng khẩn cấp mặc định là F9 và luôn bắt buộc để đảm bảo an toàn.</value></data>
+  <data name="Settings.Hotkeys.MandatoryBadge" xml:space="preserve"><value>Bắt buộc</value></data>
+  <data name="Settings.Persistence.LoadError" xml:space="preserve"><value>Không thể tải cài đặt đã lưu. Đang dùng mặc định cho phiên này và giữ nguyên tệp hiện có.</value></data>
+  <data name="Settings.Persistence.SaveError" xml:space="preserve"><value>Không thể lưu thay đổi cài đặt. Phiên hiện tại vẫn hoạt động, nhưng thay đổi có thể không được lưu sau khi đóng.</value></data>
+  <data name="Settings.Reset.Title" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Settings.Reset.Description" xml:space="preserve"><value>Khôi phục giao diện Sáng, ngôn ngữ Tiếng Anh và phím tắt mặc định. Các macro đã lưu và cơ sở dữ liệu sẽ không bị ảnh hưởng.</value></data>
+  <data name="Settings.Reset.Button" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Chỉ tùy chọn ứng dụng và phím tắt toàn cục sẽ được đặt lại về mặc định (Sáng, Tiếng Anh, = và F9). Tiếp tục?</value></data>
+  <data name="Settings.Reset.ConfirmButton" xml:space="preserve"><value>Xác nhận đặt lại</value></data>
+  <data name="Settings.Reset.CancelButton" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Settings.Reset.Success" xml:space="preserve"><value>Đã khôi phục cài đặt ứng dụng về mặc định.</value></data>
+  <data name="Settings.Reset.PartialHotkeyError" xml:space="preserve"><value>Quá trình đặt lại chưa hoàn tất vì không thể đăng ký một hoặc nhiều phím tắt mặc định. Các phím tắt đang hoạt động đã được giữ lại khi có thể.</value></data>
+  <data name="Settings.Reset.CriticalEmergencyError" xml:space="preserve"><value>Nghiêm trọng: Không thể đăng ký Dừng khẩn cấp mặc định (F9) và không thể khôi phục phím tắt Dừng khẩn cấp trước đó. Hãy gán lại Dừng khẩn cấp ngay.</value></data>
+  <data name="Settings.Reset.SaveError" xml:space="preserve"><value>Đã đặt lại cài đặt cho phiên này, nhưng không thể lưu xuống đĩa.</value></data>
+  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Tạo, chuyển đổi, đổi tên, nhân bản và quản lý các hồ sơ tự động hóa.</value></data>
+  <data name="Profiles.Summary.ActiveLabel" xml:space="preserve"><value>Hồ sơ đang dùng</value></data>
+  <data name="Profiles.Summary.DefaultLabel" xml:space="preserve"><value>Hồ sơ mặc định</value></data>
+  <data name="Profiles.Create.SectionTitle" xml:space="preserve"><value>Tạo hồ sơ mới</value></data>
+  <data name="Profiles.Create.NameLabel" xml:space="preserve"><value>Tên hồ sơ</value></data>
+  <data name="Profiles.Create.Button" xml:space="preserve"><value>Tạo hồ sơ</value></data>
+  <data name="Profiles.List.SectionTitle" xml:space="preserve"><value>Danh sách hồ sơ</value></data>
+  <data name="Profiles.Badge.Active" xml:space="preserve"><value>Đang dùng</value></data>
+  <data name="Profiles.Badge.Default" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="Profiles.Meta.Created" xml:space="preserve"><value>Đã tạo: {0}</value></data>
+  <data name="Profiles.Meta.Updated" xml:space="preserve"><value>Cập nhật: {0}</value></data>
+  <data name="Profiles.Action.Activate" xml:space="preserve"><value>Chuyển sang</value></data>
+  <data name="Profiles.Action.SetDefault" xml:space="preserve"><value>Đặt mặc định</value></data>
+  <data name="Profiles.Action.Duplicate" xml:space="preserve"><value>Nhân bản</value></data>
+  <data name="Profiles.Action.Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Profiles.Action.SaveRename" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Profiles.Action.Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Profiles.Action.Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Profiles.Delete.ConfirmPrompt" xml:space="preserve"><value>Xóa hồ sơ "{0}"? Thao tác này sẽ xóa tệp hồ sơ khỏi đĩa và không thể hoàn tác.</value></data>
+  <data name="Profiles.Delete.ConfirmButton" xml:space="preserve"><value>Xác nhận xóa</value></data>
+  <data name="Profiles.Status.Created" xml:space="preserve"><value>Đã tạo và kích hoạt hồ sơ "{0}".</value></data>
+  <data name="Profiles.Status.Switched" xml:space="preserve"><value>Đã chuyển sang hồ sơ "{0}".</value></data>
+  <data name="Profiles.Status.Duplicated" xml:space="preserve"><value>Đã nhân bản thành hồ sơ "{0}".</value></data>
+  <data name="Profiles.Status.Renamed" xml:space="preserve"><value>Đã đổi tên hồ sơ thành "{0}".</value></data>
+  <data name="Profiles.Status.Deleted" xml:space="preserve"><value>Đã xóa hồ sơ "{0}".</value></data>
+  <data name="Profiles.Status.DefaultUpdated" xml:space="preserve"><value>Đã đặt hồ sơ mặc định là "{0}".</value></data>
+  <data name="Profiles.Error.Busy" xml:space="preserve"><value>Không thể thay đổi hoặc xóa hồ sơ khi tự động hóa, ghi thao tác, chọn tọa độ hoặc phím/chuột đang được giữ.</value></data>
+  <data name="Profiles.Error.Validation" xml:space="preserve"><value>Tên hồ sơ phải dài từ 1 đến 80 ký tự.</value></data>
+  <data name="Profiles.Error.NotFound" xml:space="preserve"><value>Không tìm thấy hồ sơ đã chọn.</value></data>
+  <data name="Profiles.Error.CannotDeleteLast" xml:space="preserve"><value>Không thể xóa hồ sơ cuối cùng còn lại.</value></data>
+  <data name="Profiles.Error.PersistenceFailed" xml:space="preserve"><value>Không thể lưu hoặc cập nhật tệp hồ sơ trên đĩa.</value></data>
+  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Cài đặt ở Trang chính hoặc Nâng cao đang có giá trị không hợp lệ. Hãy sửa trước khi chuyển hồ sơ.</value></data>
+  <data name="Profiles.Error.HydrationFailed" xml:space="preserve"><value>Không thể áp dụng hồ sơ đã chọn lên giao diện. Đã khôi phục cài đặt trước đó.</value></data>
+  <data name="Sidebar.ActiveProfile" xml:space="preserve"><value>Hồ sơ đang dùng</value></data>
+</root>

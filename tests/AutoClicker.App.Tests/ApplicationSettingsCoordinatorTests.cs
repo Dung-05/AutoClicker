@@ -335,7 +335,7 @@ public sealed class ApplicationSettingsCoordinatorTests : IDisposable
         coordinator.Initialize();
         coordinator.Initialize();
 
-        Assert.Equal(2, registrar.Registered.Count);
+        Assert.Equal(6, registrar.Registered.Count);
         Assert.Contains(F9, registrar.Registered.Values);
     }
 

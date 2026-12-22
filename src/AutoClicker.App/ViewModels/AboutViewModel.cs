@@ -158,7 +158,7 @@ public sealed class AboutViewModel : ObservableObject
             return plusIndex > 0 ? info[..plusIndex] : info;
         }
 
-        return assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        return assembly.GetName().Version?.ToString(3) ?? "1.1.0";
     }
 
     private static string? FindDocument(string baseDirectory, string fileName)

@@ -8,13 +8,17 @@ public sealed class HotkeyModelTests
     private const int A = 0x41;
 
     [Fact]
-    public void Defaults_AreEqualsKeyAndF9_AndNothingElse()
+    public void Defaults_AreExpectedForAllActions()
     {
         var emergency = HotkeyDefaults.For(HotkeyAction.EmergencyStop);
         Assert.Equal(new HotkeyBinding(HotkeyModifiers.None, HotkeyDefaults.VkOemPlus), HotkeyDefaults.For(HotkeyAction.StartStop));
         Assert.Equal(new HotkeyBinding(HotkeyModifiers.None, HotkeyDefaults.VkF9), emergency);
         Assert.NotEqual(new HotkeyBinding(HotkeyModifiers.None, HotkeyDefaults.VkF12), emergency);
         Assert.Null(HotkeyDefaults.For(HotkeyAction.PauseResume));
+        Assert.Equal(new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkP), HotkeyDefaults.For(HotkeyAction.MacroPlaybackStartStop));
+        Assert.Equal(new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkSpace), HotkeyDefaults.For(HotkeyAction.MacroPlaybackPauseResume));
+        Assert.Equal(new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkR), HotkeyDefaults.For(HotkeyAction.MacroRecordingToggle));
+        Assert.Equal(new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkO), HotkeyDefaults.For(HotkeyAction.OverlayShowHide));
     }
 
     [Fact]

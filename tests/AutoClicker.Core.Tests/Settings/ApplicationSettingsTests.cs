@@ -130,4 +130,112 @@ public sealed class ApplicationSettingsTests
 
         Assert.Throws<SettingsFormatException>(() => SettingsSerializer.Serialize(unsafeSettings));
     }
+
+    [Fact]
+    public void Deserialize_LegacySettingsWithConflictingUserBinding_PreservesUserBindingAndUnbindsNewDefault()
+    {
+        const string json = """
+        {
+          "Theme": "Dark",
+          "Hotkeys": {
+            "StartStop": {
+              "Binding": {
+                "Modifiers": "Control, Alt",
+                "VirtualKey": 80
+              },
+              "Enabled": true
+            }
+          }
+        }
+        """;
+
+        var restored = SettingsSerializer.Deserialize(json);
+
+        var expectedUserBinding = new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkP);
+        Assert.Equal(expectedUserBinding, restored.Hotkeys[HotkeyAction.StartStop].Binding);
+        Assert.Null(restored.Hotkeys[HotkeyAction.MacroPlaybackStartStop].Binding);
+        Assert.Equal(HotkeyDefaults.For(HotkeyAction.MacroRecordingToggle), restored.Hotkeys[HotkeyAction.MacroRecordingToggle].Binding);
+        Assert.Equal(F9, restored.Hotkeys[HotkeyAction.EmergencyStop].Binding);
+    }
+
+    [Fact]
+    public void Deserialize_ExplicitDuplicateBindings_ThrowsSettingsFormatException()
+    {
+        const string json = """
+        {
+          "Hotkeys": {
+            "StartStop": {
+              "Binding": { "Modifiers": "Control", "VirtualKey": 116 },
+              "Enabled": true
+            },
+            "MacroRecordingToggle": {
+              "Binding": { "Modifiers": "Control", "VirtualKey": 116 },
+              "Enabled": true
+            }
+          }
+        }
+        """;
+
+        Assert.Throws<SettingsFormatException>(() => SettingsSerializer.Deserialize(json));
+    }
+
+    [Fact]
+    public void CreateDefault_IncludesExpectedOverlayDefaults()
+    {
+        var settings = ApplicationSettings.CreateDefault();
+
+        Assert.True(settings.Overlay.Enabled);
+        Assert.False(settings.Overlay.StartHidden);
+        Assert.True(settings.Overlay.AlwaysOnTop);
+        Assert.Equal(0.92, settings.Overlay.Opacity, 3);
+        Assert.False(settings.Overlay.MiniMode);
+        Assert.True(settings.Overlay.RememberPosition);
+        Assert.Null(settings.Overlay.Left);
+        Assert.Null(settings.Overlay.Top);
+    }
+
+    [Fact]
+    public void Deserialize_NullOverlay_RecoversWithDefaults()
+    {
+        const string json = """{ "Theme": "Dark", "Overlay": null }""";
+
+        var restored = SettingsSerializer.Deserialize(json);
+
+        Assert.Equal(AppTheme.Dark, restored.Theme);
+        Assert.NotNull(restored.Overlay);
+        Assert.True(restored.Overlay.Enabled);
+        Assert.True(restored.Overlay.AlwaysOnTop);
+    }
+
+    [Fact]
+    public void NormalizeAndValidate_ClampsOutOfRangeOpacity_AndPreservesNegativeCoordinates()
+    {
+        var settings = new ApplicationSettings
+        {
+            Overlay = new OverlaySettings
+            {
+                Opacity = 0.05,
+                Left = -1200,
+                Top = -200
+            }
+        }.NormalizeAndValidate();
+
+        Assert.Equal(OverlaySettings.MinOpacity, settings.Overlay.Opacity);
+        Assert.Equal(-1200, settings.Overlay.Left);
+        Assert.Equal(-200, settings.Overlay.Top);
+
+        var highOpacity = (settings with { Overlay = settings.Overlay with { Opacity = 2.5 } }).NormalizeAndValidate();
+        Assert.Equal(OverlaySettings.MaxOpacity, highOpacity.Overlay.Opacity);
+    }
+
+    [Fact]
+    public void Deserialize_NonFiniteOverlayOpacity_ThrowsSettingsFormatException()
+    {
+        var invalid = new ApplicationSettings
+        {
+            Overlay = new OverlaySettings { Opacity = double.NaN }
+        };
+
+        Assert.Throws<SettingsFormatException>(() => invalid.NormalizeAndValidate());
+    }
 }

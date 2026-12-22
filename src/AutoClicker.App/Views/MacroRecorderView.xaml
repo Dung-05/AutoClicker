@@ -35,7 +35,7 @@
                         <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding MessageIsError}" Value="True">
-                                <Setter Property="Foreground" Value="#E5484D" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -63,7 +63,7 @@
                 </WrapPanel>
 
                 <Border Margin="0,0,0,10" Padding="12" CornerRadius="8" BorderThickness="1"
-                        BorderBrush="#E5484D" Background="{DynamicResource Brush.SurfaceAlt}"
+                        BorderBrush="{DynamicResource Brush.Error}" Background="{DynamicResource Brush.SurfaceAlt}"
                         Visibility="{Binding ShowKeyboardWarning, Converter={StaticResource BoolToVisibility}}"
                         AutomationProperties.AutomationId="KeyboardWarning">
                     <StackPanel>
@@ -84,14 +84,28 @@
                 </StackPanel>
 
                 <WrapPanel>
-                    <Button Style="{StaticResource PrimaryToolButton}" Content="{Binding [Macro.Start]}"
-                            Command="{Binding StartRecordingCommand}" AutomationProperties.AutomationId="StartRecordingButton" />
+                    <Button Style="{StaticResource PrimaryToolButton}"
+                            Command="{Binding StartRecordingCommand}" AutomationProperties.AutomationId="StartRecordingButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Start]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Opacity="0.85" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding RecordHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasRecordHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
                     <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Pause]}"
                             Command="{Binding PauseRecordingCommand}" AutomationProperties.AutomationId="PauseRecordingButton" />
                     <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Resume]}"
                             Command="{Binding ResumeRecordingCommand}" AutomationProperties.AutomationId="ResumeRecordingButton" />
-                    <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Stop]}"
-                            Command="{Binding StopRecordingCommand}" AutomationProperties.AutomationId="StopRecordingButton" />
+                    <Button Style="{StaticResource ToolButton}"
+                            Command="{Binding StopRecordingCommand}" AutomationProperties.AutomationId="StopRecordingButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Stop]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding RecordHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasRecordHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
                 </WrapPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
@@ -138,23 +152,48 @@
                                  Text="{Binding SpeedText, UpdateSourceTrigger=PropertyChanged}"
                                  AutomationProperties.AutomationId="MacroSpeedBox" />
                     </StackPanel>
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,0,18"
-                              Content="{Binding [Macro.StepMode]}" IsChecked="{Binding StepMode, Mode=TwoWay}"
-                              AutomationProperties.AutomationId="StepModeCheck" />
                 </WrapPanel>
                 <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding [Macro.SpeedNote]}"
                            Foreground="{DynamicResource Brush.TextSecondary}" />
                 <WrapPanel>
-                    <Button Style="{StaticResource PrimaryToolButton}" Content="{Binding [Macro.Play]}"
-                            Command="{Binding PlayCommand}" AutomationProperties.AutomationId="PlayMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Pause]}"
-                            Command="{Binding PausePlaybackCommand}" AutomationProperties.AutomationId="PausePlaybackButton" />
-                    <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Resume]}"
-                            Command="{Binding ResumePlaybackCommand}" AutomationProperties.AutomationId="ResumePlaybackButton" />
+                    <Button Style="{StaticResource PrimaryToolButton}"
+                            Command="{Binding PlayCommand}" AutomationProperties.AutomationId="PlayMacroButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Play]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Opacity="0.85" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding PlayStopHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasPlayStopHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource ToolButton}"
+                            Command="{Binding PausePlaybackCommand}" AutomationProperties.AutomationId="PausePlaybackButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Pause]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding PauseResumeHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasPauseResumeHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource ToolButton}"
+                            Command="{Binding ResumePlaybackCommand}" AutomationProperties.AutomationId="ResumePlaybackButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Resume]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding PauseResumeHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasPauseResumeHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
                     <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Step]}"
                             Command="{Binding StepCommand}" AutomationProperties.AutomationId="StepPlaybackButton" />
-                    <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Stop]}"
-                            Command="{Binding StopPlaybackCommand}" AutomationProperties.AutomationId="StopPlaybackButton" />
+                    <Button Style="{StaticResource ToolButton}"
+                            Command="{Binding StopPlaybackCommand}" AutomationProperties.AutomationId="StopPlaybackButton">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding [Macro.Stop]}" VerticalAlignment="Center" />
+                            <TextBlock Margin="6,0,0,0" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding PlayStopHotkeyText, StringFormat=({0})}"
+                                       Visibility="{Binding HasPlayStopHotkey, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </Button>
                 </WrapPanel>
             </StackPanel>
         </Border>
@@ -385,7 +424,7 @@
                               Content="Win" IsChecked="{Binding Timeline.ModWin, Mode=TwoWay}" />
                 </WrapPanel>
 
-                <TextBlock Foreground="#E5484D" TextWrapping="Wrap"
+                <TextBlock Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap"
                            Text="{Binding Timeline.FormError}"
                            Visibility="{Binding Timeline.HasFormError, Converter={StaticResource BoolToVisibility}}" />
             </StackPanel>

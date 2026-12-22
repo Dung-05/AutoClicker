@@ -2,7 +2,12 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
-        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AutoClicker.App;component/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -91,17 +96,20 @@
                                FontSize="16"
                                FontWeight="SemiBold" />
                     <WrapPanel Margin="0,12,0,0">
-                        <Button Margin="0,0,10,8"
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,10,8"
                                 Padding="14,8"
                                 Content="{Binding OpenLicenseText}"
                                 Command="{Binding OpenLicenseCommand}"
                                 AutomationProperties.AutomationId="AboutOpenLicenseButton" />
-                        <Button Margin="0,0,10,8"
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,10,8"
                                 Padding="14,8"
                                 Content="{Binding OpenChangelogText}"
                                 Command="{Binding OpenChangelogCommand}"
                                 AutomationProperties.AutomationId="AboutOpenChangelogButton" />
-                        <Button Margin="0,0,10,8"
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,10,8"
                                 Padding="14,8"
                                 Content="{Binding OpenThirdPartyNoticesText}"
                                 Command="{Binding OpenThirdPartyNoticesCommand}"
@@ -115,7 +123,7 @@
                                Visibility="{Binding ShowDocumentsUnavailable, Converter={StaticResource BoolToVisibility}}" />
                     <TextBlock Margin="0,6,0,0"
                                Text="{Binding StatusMessage}"
-                               Foreground="{DynamicResource Brush.Danger}"
+                               Foreground="{DynamicResource Brush.Error}"
                                TextWrapping="Wrap"
                                Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>

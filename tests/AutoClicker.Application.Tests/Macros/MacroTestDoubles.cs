@@ -97,12 +97,19 @@ internal sealed class DelegateFilter(Func<RawInputEvent, bool> predicate) : IRec
     public bool ShouldIgnore(RawInputEvent input) => predicate(input);
 }
 
-internal sealed class FakeHotkeyManagerForFilter(int virtualKey) : AutoClicker.Application.Hotkeys.IHotkeyManager
+internal sealed class FakeHotkeyManagerForFilter : AutoClicker.Application.Hotkeys.IHotkeyManager
 {
-    public IReadOnlyList<AutoClicker.Application.Hotkeys.HotkeyEntry> Entries { get; } =
-    [
-        new(AutoClicker.Core.Hotkeys.HotkeyAction.EmergencyStop, new AutoClicker.Core.Hotkeys.HotkeyBinding(AutoClicker.Core.Hotkeys.HotkeyModifiers.None, virtualKey), true, default)
-    ];
+    public FakeHotkeyManagerForFilter(int virtualKey)
+        : this([new(AutoClicker.Core.Hotkeys.HotkeyAction.EmergencyStop, new AutoClicker.Core.Hotkeys.HotkeyBinding(AutoClicker.Core.Hotkeys.HotkeyModifiers.None, virtualKey), true, AutoClicker.Application.Hotkeys.HotkeyStatus.Registered)])
+    {
+    }
+
+    public FakeHotkeyManagerForFilter(IReadOnlyList<AutoClicker.Application.Hotkeys.HotkeyEntry> entries)
+    {
+        Entries = entries;
+    }
+
+    public IReadOnlyList<AutoClicker.Application.Hotkeys.HotkeyEntry> Entries { get; }
 
 #pragma warning disable CS0067
     public event EventHandler? Changed;

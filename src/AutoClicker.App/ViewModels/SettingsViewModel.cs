@@ -3,6 +3,7 @@ using System.Windows.Input;
 using AutoClicker.App.Services;
 using AutoClicker.Application.Localization;
 using AutoClicker.Core.Enums;
+using AutoClicker.Core.Settings;
 
 namespace AutoClicker.App.ViewModels;
 
@@ -62,6 +63,7 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         _themeService.ThemeChanged += OnThemeChanged;
         _localization.LanguageChanged += OnLanguageChanged;
         _coordinator.PersistenceFailed += OnPersistenceFailed;
+        _coordinator.OverlaySettingsChanged += OnOverlaySettingsChanged;
 
         RequestResetCommand = new RelayCommand(RequestReset, () => !_isResetting);
         CancelResetCommand = new RelayCommand(CancelReset, () => !_isResetting);
@@ -153,6 +155,85 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         private set => SetProperty(ref _isResetStatusError, value);
     }
 
+    public bool OverlayEnabled
+    {
+        get => _coordinator.CurrentSettings.Overlay.Enabled;
+        set
+        {
+            if (value != _coordinator.CurrentSettings.Overlay.Enabled)
+            {
+                _coordinator.UpdateOverlay(o => o with { Enabled = value });
+            }
+        }
+    }
+
+    public bool OverlayStartHidden
+    {
+        get => _coordinator.CurrentSettings.Overlay.StartHidden;
+        set
+        {
+            if (value != _coordinator.CurrentSettings.Overlay.StartHidden)
+            {
+                _coordinator.UpdateOverlay(o => o with { StartHidden = value });
+            }
+        }
+    }
+
+    public bool OverlayAlwaysOnTop
+    {
+        get => _coordinator.CurrentSettings.Overlay.AlwaysOnTop;
+        set
+        {
+            if (value != _coordinator.CurrentSettings.Overlay.AlwaysOnTop)
+            {
+                _coordinator.UpdateOverlay(o => o with { AlwaysOnTop = value });
+            }
+        }
+    }
+
+    public double OverlayOpacity
+    {
+        get => _coordinator.CurrentSettings.Overlay.Opacity;
+        set
+        {
+            var clamped = Math.Clamp(value, OverlaySettings.MinOpacity, OverlaySettings.MaxOpacity);
+            if (!clamped.Equals(_coordinator.CurrentSettings.Overlay.Opacity))
+            {
+                _coordinator.UpdateOverlay(o => o with { Opacity = clamped });
+            }
+        }
+    }
+
+    public double OverlayMinOpacity => OverlaySettings.MinOpacity;
+
+    public double OverlayMaxOpacity => OverlaySettings.MaxOpacity;
+
+    public string OverlayOpacityText => $"{Math.Round(OverlayOpacity * 100):0}%";
+
+    public bool OverlayMiniMode
+    {
+        get => _coordinator.CurrentSettings.Overlay.MiniMode;
+        set
+        {
+            if (value != _coordinator.CurrentSettings.Overlay.MiniMode)
+            {
+                _coordinator.UpdateOverlay(o => o with { MiniMode = value });
+            }
+        }
+    }
+
+    public bool OverlayRememberPosition
+    {
+        get => _coordinator.CurrentSettings.Overlay.RememberPosition;
+        set
+        {
+            if (value != _coordinator.CurrentSettings.Overlay.RememberPosition)
+            {
+                _coordinator.UpdateOverlay(o => o with { RememberPosition = value });
+            }
+        }
+    }
+
     public void Dispose()
     {
         if (_disposed)
@@ -164,6 +245,7 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         _themeService.ThemeChanged -= OnThemeChanged;
         _localization.LanguageChanged -= OnLanguageChanged;
         _coordinator.PersistenceFailed -= OnPersistenceFailed;
+        _coordinator.OverlaySettingsChanged -= OnOverlaySettingsChanged;
         Hotkeys.CancelCapture();
     }
 
@@ -303,6 +385,39 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         ResetStatusKind.SaveError => _localization.GetString("Settings.Reset.SaveError"),
         _ => string.Empty
     };
+
+    private void OnOverlaySettingsChanged(object? sender, EventArgs e)
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        void Refresh()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            OnPropertyChanged(nameof(OverlayEnabled));
+            OnPropertyChanged(nameof(OverlayStartHidden));
+            OnPropertyChanged(nameof(OverlayAlwaysOnTop));
+            OnPropertyChanged(nameof(OverlayOpacity));
+            OnPropertyChanged(nameof(OverlayOpacityText));
+            OnPropertyChanged(nameof(OverlayMiniMode));
+            OnPropertyChanged(nameof(OverlayRememberPosition));
+        }
+
+        if (_context is not null)
+        {
+            _context.Post(_ => Refresh(), null);
+        }
+        else
+        {
+            Refresh();
+        }
+    }
 
     private void OnPersistenceFailed(object? sender, SettingsPersistenceErrorEventArgs e)
     {

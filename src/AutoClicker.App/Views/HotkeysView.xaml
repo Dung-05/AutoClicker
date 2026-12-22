@@ -45,7 +45,7 @@
                                                 <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsFailed}" Value="True">
-                                                        <Setter Property="Foreground" Value="#E5484D" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding IsActive}" Value="True">
                                                         <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
@@ -71,7 +71,7 @@
                                        AutomationProperties.AutomationId="{Binding Action, StringFormat=HotkeyMessage_{0}}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="#E5484D" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsWarning}" Value="True">
                                                 <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />

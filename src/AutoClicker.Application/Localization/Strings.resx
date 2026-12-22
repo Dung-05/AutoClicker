@@ -12,14 +12,14 @@
   <data name="Page.Phase" xml:space="preserve"><value>Planned for Phase {0}</value></data>
   <data name="Page.Foundation.Title" xml:space="preserve"><value>Planned feature</value></data>
   <data name="Page.Foundation.Description" xml:space="preserve"><value>This section is not implemented in version 1.0.0 and does not send input or run automation.</value></data>
-  <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Auto Click</value></data>
   <data name="Nav.Advanced" xml:space="preserve"><value>Advanced</value></data>
   <data name="Nav.MacroRecorder" xml:space="preserve"><value>Macro Recorder</value></data>
   <data name="Nav.Hotkeys" xml:space="preserve"><value>Hotkeys</value></data>
   <data name="Nav.Profiles" xml:space="preserve"><value>Profiles</value></data>
   <data name="Nav.Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Nav.About" xml:space="preserve"><value>About</value></data>
-  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Configure and run the auto clicker.</value></data>
+  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Choose mouse button, click interval, repeat count, and target position, then press Start or your global hotkey.</value></data>
   <data name="Dashboard.Status" xml:space="preserve"><value>Status</value></data>
   <data name="Dashboard.Start" xml:space="preserve"><value>Start</value></data>
   <data name="Dashboard.Pause" xml:space="preserve"><value>Pause</value></data>
@@ -31,15 +31,16 @@
   <data name="Dashboard.Interval" xml:space="preserve"><value>Click interval</value></data>
   <data name="Dashboard.EffectiveInterval" xml:space="preserve"><value>Effective interval: {0}</value></data>
   <data name="Dashboard.ClickCount" xml:space="preserve"><value>Number of clicks</value></data>
-  <data name="Dashboard.Infinite" xml:space="preserve"><value>Repeat until stopped</value></data>
+  <data name="Dashboard.Infinite" xml:space="preserve"><value>Repeat until stopped (runs continuously until you press Stop or F9)</value></data>
   <data name="Dashboard.Position" xml:space="preserve"><value>Click position</value></data>
-  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Click wherever the cursor is</value></data>
+  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Follow cursor (clicks wherever your mouse pointer is)</value></data>
   <data name="Dashboard.X" xml:space="preserve"><value>X</value></data>
   <data name="Dashboard.Y" xml:space="preserve"><value>Y</value></data>
   <data name="Dashboard.PickPosition" xml:space="preserve"><value>Pick on screen</value></data>
   <data name="Dashboard.CursorNow" xml:space="preserve"><value>Cursor: {0}, {1}</value></data>
   <data name="Dashboard.Statistics" xml:space="preserve"><value>Statistics</value></data>
-  <data name="Dashboard.Safety" xml:space="preserve"><value>Clicks are real mouse input. Press Stop to end a run, or use the global hotkeys (F9 is the emergency stop).</value></data>
+  <data name="Dashboard.Safety" xml:space="preserve"><value>Clicks send real mouse input to your screen. Press Stop or F9 at any time to stop immediately.</value></data>
+  <data name="Dashboard.FocusInvalidField" xml:space="preserve"><value>Focus field</value></data>
   <data name="Dashboard.RunError" xml:space="preserve"><value>The run stopped because of an error: {0}</value></data>
   <data name="State.Idle" xml:space="preserve"><value>Idle</value></data>
   <data name="State.Waiting" xml:space="preserve"><value>Waiting</value></data>
@@ -194,9 +195,60 @@
   <data name="Hotkeys.Action.StartStop" xml:space="preserve"><value>Start / Stop Auto Click</value></data>
   <data name="Hotkeys.Action.PauseResume" xml:space="preserve"><value>Pause / Resume</value></data>
   <data name="Hotkeys.Action.EmergencyStop" xml:space="preserve"><value>Emergency Stop</value></data>
-  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Starts the Dashboard auto click, or stops the running session (Dashboard or Advanced).</value></data>
+  <data name="Hotkeys.Action.MacroPlaybackStartStop" xml:space="preserve"><value>Start / Stop Macro Playback</value></data>
+  <data name="Hotkeys.Action.MacroPlaybackPauseResume" xml:space="preserve"><value>Pause / Resume Macro Playback</value></data>
+  <data name="Hotkeys.Action.MacroRecordingToggle" xml:space="preserve"><value>Start / Stop Macro Recording</value></data>
+  <data name="Hotkeys.Action.OverlayShowHide" xml:space="preserve"><value>Show / Hide Overlay</value></data>
+  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Starts Auto Click, or stops the active Auto Click session.</value></data>
   <data name="Hotkeys.Hint.PauseResume" xml:space="preserve"><value>Pauses the running session, or resumes a paused one. Held mouse buttons stay held while paused.</value></data>
   <data name="Hotkeys.Hint.EmergencyStop" xml:space="preserve"><value>Stops all automation and releases every held input. Always enabled and cannot be cleared.</value></data>
+  <data name="Hotkeys.Hint.MacroPlaybackStartStop" xml:space="preserve"><value>Starts playing the selected macro, or stops the active macro playback.</value></data>
+  <data name="Hotkeys.Hint.MacroPlaybackPauseResume" xml:space="preserve"><value>Pauses active macro playback, or resumes paused macro playback.</value></data>
+  <data name="Hotkeys.Hint.MacroRecordingToggle" xml:space="preserve"><value>Starts macro recording, or stops and keeps the current recording.</value></data>
+  <data name="Hotkeys.Hint.OverlayShowHide" xml:space="preserve"><value>Shows or hides the compact floating Overlay widget.</value></data>
+  <data name="Overlay.Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="Overlay.Tooltip.Pin" xml:space="preserve"><value>Always on Top</value></data>
+  <data name="Overlay.Tooltip.Hide" xml:space="preserve"><value>Hide Overlay</value></data>
+  <data name="Overlay.Tooltip.MiniMode" xml:space="preserve"><value>Switch to Mini Mode</value></data>
+  <data name="Overlay.Tooltip.RestoreNormal" xml:space="preserve"><value>Restore Normal Mode</value></data>
+  <data name="Overlay.Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Settings.Section.Overlay" xml:space="preserve"><value>Floating Overlay</value></data>
+  <data name="Settings.Section.OverlayHint" xml:space="preserve"><value>Customize the compact floating Overlay widget visibility, opacity, and position behavior.</value></data>
+  <data name="Settings.Overlay.Enabled" xml:space="preserve"><value>Enable floating Overlay on startup</value></data>
+  <data name="Settings.Overlay.StartHidden" xml:space="preserve"><value>Start Overlay hidden (show via hotkey or System Tray)</value></data>
+  <data name="Settings.Overlay.AlwaysOnTop" xml:space="preserve"><value>Keep Overlay Always on Top</value></data>
+  <data name="Settings.Overlay.MiniMode" xml:space="preserve"><value>Use compact Mini Mode</value></data>
+  <data name="Settings.Overlay.RememberPosition" xml:space="preserve"><value>Remember Overlay screen position</value></data>
+  <data name="Overlay.Status.Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Overlay.Status.Clicking" xml:space="preserve"><value>Clicking</value></data>
+  <data name="Overlay.Status.Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Overlay.Status.Recording" xml:space="preserve"><value>Recording</value></data>
+  <data name="Overlay.Status.RecordingPaused" xml:space="preserve"><value>Recording Paused</value></data>
+  <data name="Overlay.Status.PlayingMacro" xml:space="preserve"><value>Playing Macro</value></data>
+  <data name="Overlay.Status.PlaybackPaused" xml:space="preserve"><value>Playback Paused</value></data>
+  <data name="Overlay.Status.Stopping" xml:space="preserve"><value>Stopping...</value></data>
+  <data name="Overlay.Mode.AutoClicker" xml:space="preserve"><value>Auto Clicker</value></data>
+  <data name="Overlay.Mode.Macro" xml:space="preserve"><value>Macro</value></data>
+  <data name="Overlay.Action.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Overlay.Action.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Overlay.Action.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Overlay.Action.Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Overlay.Action.Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Overlay.Action.Record" xml:space="preserve"><value>Record</value></data>
+  <data name="Overlay.Action.StopRecord" xml:space="preserve"><value>Stop Rec</value></data>
+  <data name="Overlay.Action.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Overlay.Action.Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="Overlay.Recording.Unsaved" xml:space="preserve"><value>Unsaved recording ({0} actions)</value></data>
+  <data name="Overlay.Hint.EmergencyStop" xml:space="preserve"><value>Press F9 at any time for Emergency Stop.</value></data>
+  <data name="Tray.ShowMainWindow" xml:space="preserve"><value>Show Main Window</value></data>
+  <data name="Tray.ShowOverlay" xml:space="preserve"><value>Show Overlay</value></data>
+  <data name="Tray.HideOverlay" xml:space="preserve"><value>Hide Overlay</value></data>
+  <data name="Tray.StartResume" xml:space="preserve"><value>Start / Resume</value></data>
+  <data name="Tray.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Tray.StopAutomation" xml:space="preserve"><value>Stop Automation</value></data>
+  <data name="Tray.StartRecording" xml:space="preserve"><value>Start Recording</value></data>
+  <data name="Tray.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Exit AutoClicker</value></data>
   <data name="Hotkeys.Unassigned" xml:space="preserve"><value>Not assigned</value></data>
   <data name="Hotkeys.Status.Registered" xml:space="preserve"><value>Active</value></data>
   <data name="Hotkeys.Status.Unassigned" xml:space="preserve"><value>Not assigned</value></data>

@@ -165,12 +165,36 @@ public sealed class MacroPlayer(
     {
         lock (_sync)
         {
-            if (_state != AutomationState.Paused || !_stepMode || _stepSignal is null)
+            if (_state != AutomationState.Paused)
             {
                 return false;
             }
 
-            return _stepSignal.TrySetResult();
+            if (_stepMode)
+            {
+                if (_stepSignal is null)
+                {
+                    return false;
+                }
+
+                var signaled = _stepSignal.TrySetResult();
+                _stepSignal = null;
+                return signaled;
+            }
+
+            if (_paused)
+            {
+                _stepMode = true;
+                _rebase = true;
+                _pauseOffset += clock.Elapsed - _pausedAt;
+                _paused = false;
+                var resume = _resumeSignal;
+                _resumeSignal = null;
+                resume?.TrySetResult();
+                return true;
+            }
+
+            return false;
         }
     }
 
@@ -274,6 +298,11 @@ public sealed class MacroPlayer(
         Task signal;
         lock (_sync)
         {
+            if (!_stepMode || _state != AutomationState.Paused)
+            {
+                return;
+            }
+
             _stepSignal = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             signal = _stepSignal.Task;
         }
@@ -353,6 +382,11 @@ public sealed class MacroPlayer(
             CancellationTokenSource? delay = null;
             lock (_sync)
             {
+                if (_stepMode)
+                {
+                    return;
+                }
+
                 if (_paused)
                 {
                     gate = _resumeSignal?.Task;

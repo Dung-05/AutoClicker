@@ -159,6 +159,7 @@ public sealed class MacroRecorder : IMacroRecorder, IDisposable
 
         // Outside the lock: removing the hook waits for the hook thread, whose callback takes the lock.
         SafeUninstall();
+        FlushFilters(writeToChannel: true);
         Raise();
         return true;
     }
@@ -242,6 +243,7 @@ public sealed class MacroRecorder : IMacroRecorder, IDisposable
 
         SafeUninstall();
         _hook.InputReceived -= OnInput;
+        FlushFilters(writeToChannel: keep);
         channel?.Writer.TryComplete();
         try
         {
@@ -300,12 +302,22 @@ public sealed class MacroRecorder : IMacroRecorder, IDisposable
             return;
         }
 
+        var batch = new List<RawInputEvent>(2) { input };
+        var next = new List<RawInputEvent>(2);
         foreach (var filter in _filters)
         {
-            if (filter.ShouldIgnore(input))
+            next.Clear();
+            foreach (var item in batch)
+            {
+                filter.Filter(item, next);
+            }
+
+            if (next.Count == 0)
             {
                 return;
             }
+
+            (batch, next) = (next, batch);
         }
 
         lock (_sync)
@@ -315,7 +327,61 @@ public sealed class MacroRecorder : IMacroRecorder, IDisposable
                 return;
             }
 
-            channel.Writer.TryWrite(new QueuedInput(input, input.Timestamp - _pausedTotal - _startedAt));
+            foreach (var item in batch)
+            {
+                channel.Writer.TryWrite(new QueuedInput(item, item.Timestamp - _pausedTotal - _startedAt));
+            }
+        }
+    }
+
+    private void FlushFilters(bool writeToChannel)
+    {
+        if (_filters.Count == 0)
+        {
+            return;
+        }
+
+        var batch = new List<RawInputEvent>();
+        var next = new List<RawInputEvent>();
+        for (var i = 0; i < _filters.Count; i++)
+        {
+            var flushed = new List<RawInputEvent>();
+            _filters[i].Flush(flushed);
+            if (flushed.Count == 0)
+            {
+                continue;
+            }
+
+            for (var j = i + 1; j < _filters.Count; j++)
+            {
+                next.Clear();
+                foreach (var item in flushed)
+                {
+                    _filters[j].Filter(item, next);
+                }
+
+                (flushed, next) = (next, flushed);
+            }
+
+            batch.AddRange(flushed);
+        }
+
+        if (!writeToChannel || batch.Count == 0)
+        {
+            return;
+        }
+
+        lock (_sync)
+        {
+            if (_channel is not { } channel)
+            {
+                return;
+            }
+
+            foreach (var item in batch)
+            {
+                channel.Writer.TryWrite(new QueuedInput(item, item.Timestamp - _pausedTotal - _startedAt));
+            }
         }
     }
 

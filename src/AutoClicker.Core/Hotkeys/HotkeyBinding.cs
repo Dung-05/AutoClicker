@@ -16,7 +16,11 @@ public enum HotkeyAction
 {
     StartStop,
     PauseResume,
-    EmergencyStop
+    EmergencyStop,
+    MacroPlaybackStartStop,
+    MacroPlaybackPauseResume,
+    MacroRecordingToggle,
+    OverlayShowHide
 }
 
 /// <summary>A hotkey as a set of modifiers plus one Windows virtual-key code.</summary>
@@ -27,6 +31,10 @@ public readonly record struct HotkeyBinding(HotkeyModifiers Modifiers, int Virtu
 
 public static class HotkeyDefaults
 {
+    public const int VkSpace = 0x20;
+    public const int VkO = 0x4F;
+    public const int VkP = 0x50;
+    public const int VkR = 0x52;
     public const int VkOemPlus = 0xBB;
     public const int VkF9 = 0x78;
     public const int VkF12 = 0x7B;
@@ -35,6 +43,10 @@ public static class HotkeyDefaults
     {
         HotkeyAction.StartStop => new HotkeyBinding(HotkeyModifiers.None, VkOemPlus),
         HotkeyAction.EmergencyStop => new HotkeyBinding(HotkeyModifiers.None, VkF9),
+        HotkeyAction.MacroPlaybackStartStop => new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, VkP),
+        HotkeyAction.MacroPlaybackPauseResume => new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, VkSpace),
+        HotkeyAction.MacroRecordingToggle => new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, VkR),
+        HotkeyAction.OverlayShowHide => new HotkeyBinding(HotkeyModifiers.Control | HotkeyModifiers.Alt, VkO),
         _ => null
     };
 

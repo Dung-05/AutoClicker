@@ -51,6 +51,16 @@ public interface IInputHook : IDisposable
 public interface IRecordingFilter
 {
     bool ShouldIgnore(RawInputEvent input);
+
+    void Filter(RawInputEvent input, List<RawInputEvent> output)
+    {
+        if (!ShouldIgnore(input))
+        {
+            output.Add(input);
+        }
+    }
+
+    void Flush(List<RawInputEvent> output) { }
 }
 
 public enum RecordingState

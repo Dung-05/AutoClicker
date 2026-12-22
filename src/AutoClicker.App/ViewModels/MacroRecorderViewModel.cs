@@ -3,9 +3,11 @@ using System.Globalization;
 using System.Windows.Input;
 using AutoClicker.App.Services;
 using AutoClicker.Application.Automation;
+using AutoClicker.Application.Hotkeys;
 using AutoClicker.Application.Localization;
 using AutoClicker.Application.Macros;
 using AutoClicker.Core.Automation;
+using AutoClicker.Core.Hotkeys;
 using AutoClicker.Core.Macros;
 
 namespace AutoClicker.App.ViewModels;
@@ -46,6 +48,7 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
     private readonly ILocalizationService _localization;
     private readonly SynchronizationContext? _context;
     private readonly Timer _poll;
+    private IHotkeyManager? _hotkeys;
     private readonly object _pollSync = new();
     private bool _polling;
     private int _disposed;
@@ -123,7 +126,7 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
         PausePlaybackCommand = new RelayCommand(() => _player.Pause(), () => _player.State == AutomationState.Running);
         ResumePlaybackCommand = new RelayCommand(() => _player.Resume(), () => _player.State == AutomationState.Paused);
         StopPlaybackCommand = new RelayCommand(() => _player.Stop(), () => IsPlaybackActive);
-        StepCommand = new RelayCommand(() => _player.Step(), () => _player.IsStepMode && _player.State == AutomationState.Paused);
+        StepCommand = new RelayCommand(() => _player.Step(), () => _player.State == AutomationState.Paused);
 
         _recorder.StateChanged += OnRecorderChanged;
         _player.StateChanged += OnPlayerChanged;
@@ -297,6 +300,28 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
 
     public bool IsPlaybackActive => _player.State is AutomationState.Running or AutomationState.Paused;
 
+    public bool HasUnsavedRecording => _latest is not null && !IsRecordingActive && !IsPlaybackActive;
+
+    public string RecordHotkeyText => FormatHotkey(HotkeyAction.MacroRecordingToggle);
+    public bool HasRecordHotkey => !string.IsNullOrEmpty(RecordHotkeyText);
+    public string PlayStopHotkeyText => FormatHotkey(HotkeyAction.MacroPlaybackStartStop);
+    public bool HasPlayStopHotkey => !string.IsNullOrEmpty(PlayStopHotkeyText);
+    public string PauseResumeHotkeyText => FormatHotkey(HotkeyAction.MacroPlaybackPauseResume);
+    public bool HasPauseResumeHotkey => !string.IsNullOrEmpty(PauseResumeHotkeyText);
+
+    internal void AttachHotkeys(IHotkeyManager hotkeys)
+    {
+        ArgumentNullException.ThrowIfNull(hotkeys);
+        if (_hotkeys is not null)
+        {
+            _hotkeys.Changed -= OnHotkeysChanged;
+        }
+
+        _hotkeys = hotkeys;
+        _hotkeys.Changed += OnHotkeysChanged;
+        RaiseHotkeyProperties();
+    }
+
     public bool CanStartRecording =>
         _recorder.State == RecordingState.Idle
         && !IsPlaybackActive
@@ -372,6 +397,10 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
         _player.StateChanged -= OnPlayerChanged;
         _store.Changed -= OnStoreChanged;
         _localization.LanguageChanged -= OnLanguageChanged;
+        if (_hotkeys is not null)
+        {
+            _hotkeys.Changed -= OnHotkeysChanged;
+        }
 
         lock (_pollSync)
         {
@@ -381,6 +410,25 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
         }
 
         (_recorder as IDisposable)?.Dispose();
+    }
+
+    public void DiscardLatestRecording()
+    {
+        if (!HasUnsavedRecording)
+        {
+            return;
+        }
+
+        _latest = null;
+        if (Timeline.MacroId is null && Timeline.IsDirty)
+        {
+            Timeline.LoadNew(new MacroDocument { Name = string.Empty }, dirty: false);
+        }
+
+        Message = string.Empty;
+        MessageIsError = false;
+        RebuildMacros();
+        RaiseAll();
     }
 
     /// <summary>Re-reads recorder and player state; also called by the poll timer while a session is active.</summary>
@@ -675,6 +723,31 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
         RaiseAll();
     }
 
+    private string FormatHotkey(HotkeyAction action)
+    {
+        if (_hotkeys is null)
+        {
+            return string.Empty;
+        }
+
+        var entry = _hotkeys.Get(action);
+        return entry.IsEnabled && entry.Binding is { } binding
+            ? binding.ToString()
+            : string.Empty;
+    }
+
+    private void OnHotkeysChanged(object? sender, EventArgs e) => Post(RaiseHotkeyProperties);
+
+    private void RaiseHotkeyProperties()
+    {
+        OnPropertyChanged(nameof(RecordHotkeyText));
+        OnPropertyChanged(nameof(HasRecordHotkey));
+        OnPropertyChanged(nameof(PlayStopHotkeyText));
+        OnPropertyChanged(nameof(HasPlayStopHotkey));
+        OnPropertyChanged(nameof(PauseResumeHotkeyText));
+        OnPropertyChanged(nameof(HasPauseResumeHotkey));
+    }
+
     private void Post(Action action)
     {
         if (Volatile.Read(ref _disposed) != 0)
@@ -702,6 +775,7 @@ public sealed class MacroRecorderViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(IsRecordingActive));
         OnPropertyChanged(nameof(IsPlaybackActive));
+        OnPropertyChanged(nameof(HasUnsavedRecording));
         OnPropertyChanged(nameof(IsBusy));
         OnPropertyChanged(nameof(CanEditMovement));
         OnPropertyChanged(nameof(CanEditOptions));

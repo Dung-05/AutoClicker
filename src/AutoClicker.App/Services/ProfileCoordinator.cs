@@ -45,6 +45,7 @@ public sealed class ProfileCoordinator : IDisposable
     private readonly ApplicationSettingsCoordinator _settingsCoordinator;
     private readonly TimeProvider _time;
     private readonly ILogger<ProfileCoordinator> _logger;
+    private readonly SynchronizationContext? _uiContext;
     private readonly object _sync = new();
     private readonly object _saveSync = new();
     private readonly SemaphoreSlim _lifecycleGate = new(1, 1);
@@ -70,7 +71,8 @@ public sealed class ProfileCoordinator : IDisposable
         AdvancedViewModel advanced,
         ApplicationSettingsCoordinator settingsCoordinator,
         ILogger<ProfileCoordinator> logger,
-        TimeProvider? time = null)
+        TimeProvider? time = null,
+        SynchronizationContext? uiContext = null)
     {
         _store = store ?? throw new ArgumentNullException(nameof(store));
         _gate = gate ?? throw new ArgumentNullException(nameof(gate));
@@ -80,6 +82,7 @@ public sealed class ProfileCoordinator : IDisposable
         _settingsCoordinator = settingsCoordinator ?? throw new ArgumentNullException(nameof(settingsCoordinator));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _time = time ?? TimeProvider.System;
+        _uiContext = uiContext;
     }
 
     public event EventHandler? ProfilesChanged;
@@ -348,6 +351,8 @@ public sealed class ProfileCoordinator : IDisposable
                 {
                     _store.SaveProfile(capturedCurrent!);
                 }
+
+                MarkCurrentVersionFlushed();
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ProfileFormatException)
             {
@@ -371,7 +376,7 @@ public sealed class ProfileCoordinator : IDisposable
                 return ProfileOperationResult.Fail(ProfileOperationStatus.NotFound);
             }
 
-            return ActivateTargetProfileCore(capturedCurrent!, targetProfile, defaultId);
+            return await ActivateTargetProfileCoreAsync(capturedCurrent!, targetProfile, defaultId).ConfigureAwait(false);
         }
         finally
         {
@@ -438,6 +443,8 @@ public sealed class ProfileCoordinator : IDisposable
                     _store.SaveProfile(capturedCurrent!);
                     _store.SaveProfile(created);
                 }
+
+                MarkCurrentVersionFlushed();
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ProfileFormatException)
             {
@@ -445,7 +452,7 @@ public sealed class ProfileCoordinator : IDisposable
                 return ProfileOperationResult.Fail(ProfileOperationStatus.PersistenceFailed, ex);
             }
 
-            var result = ActivateTargetProfileCore(capturedCurrent!, created, defaultId);
+            var result = await ActivateTargetProfileCoreAsync(capturedCurrent!, created, defaultId).ConfigureAwait(false);
             if (!result.Succeeded)
             {
                 try
@@ -681,12 +688,12 @@ public sealed class ProfileCoordinator : IDisposable
                 {
                     try
                     {
-                        HydrateViewModels(nextActiveProfile);
+                        await HydrateViewModelsAsync(nextActiveProfile).ConfigureAwait(false);
                         viewModelsHydrated = true;
                     }
                     catch (Exception ex)
                     {
-                        TryRollbackHydration(previous, ex, out var combined);
+                        var combined = await TryRollbackHydrationAsync(previous, ex).ConfigureAwait(false);
                         ReportFailure(combined);
                         return ProfileOperationResult.Fail(ProfileOperationStatus.HydrationFailed, combined);
                     }
@@ -702,7 +709,7 @@ public sealed class ProfileCoordinator : IDisposable
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ProfileFormatException)
                     {
-                        TryRollbackHydration(previous, ex, out var combined);
+                        var combined = await TryRollbackHydrationAsync(previous, ex).ConfigureAwait(false);
                         ReportFailure(combined);
                         return ProfileOperationResult.Fail(ProfileOperationStatus.PersistenceFailed, combined);
                     }
@@ -713,7 +720,7 @@ public sealed class ProfileCoordinator : IDisposable
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                     {
-                        var combined = RollbackDeleteFailure(ex, activeId, defaultId, indexUpdated, viewModelsHydrated ? previous : null);
+                        var combined = await RollbackDeleteFailureAsync(ex, activeId, defaultId, indexUpdated, viewModelsHydrated ? previous : null).ConfigureAwait(false);
                         ReportFailure(combined);
                         return ProfileOperationResult.Fail(ProfileOperationStatus.PersistenceFailed, combined);
                     }
@@ -752,7 +759,7 @@ public sealed class ProfileCoordinator : IDisposable
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    var combined = RollbackDeleteFailure(ex, activeId, defaultId, indexUpdated, null);
+                    var combined = await RollbackDeleteFailureAsync(ex, activeId, defaultId, indexUpdated, null).ConfigureAwait(false);
                     ReportFailure(combined);
                     return ProfileOperationResult.Fail(ProfileOperationStatus.PersistenceFailed, combined);
                 }
@@ -1027,7 +1034,7 @@ public sealed class ProfileCoordinator : IDisposable
         }
     }
 
-    private ProfileOperationResult ActivateTargetProfileCore(
+    private async Task<ProfileOperationResult> ActivateTargetProfileCoreAsync(
         AutomationProfile capturedCurrent,
         AutomationProfile targetProfile,
         Guid defaultId)
@@ -1041,11 +1048,11 @@ public sealed class ProfileCoordinator : IDisposable
         {
             try
             {
-                HydrateViewModels(targetProfile);
+                await HydrateViewModelsAsync(targetProfile).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
-                TryRollbackHydration(capturedCurrent, ex, out var combined);
+                var combined = await TryRollbackHydrationAsync(capturedCurrent, ex).ConfigureAwait(false);
                 ReportFailure(combined);
                 return ProfileOperationResult.Fail(ProfileOperationStatus.HydrationFailed, combined);
             }
@@ -1060,7 +1067,7 @@ public sealed class ProfileCoordinator : IDisposable
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ProfileFormatException)
             {
-                TryRollbackHydration(capturedCurrent, ex, out var combined);
+                var combined = await TryRollbackHydrationAsync(capturedCurrent, ex).ConfigureAwait(false);
                 ReportFailure(combined);
                 return ProfileOperationResult.Fail(ProfileOperationStatus.PersistenceFailed, combined);
             }
@@ -1072,6 +1079,8 @@ public sealed class ProfileCoordinator : IDisposable
                 _currentProfile = targetProfile;
                 _activeProfileId = targetProfile.Id;
                 _lastError = null;
+                _flushException = null;
+                _savedVersion = _desiredVersion;
             }
         }
         finally
@@ -1086,7 +1095,7 @@ public sealed class ProfileCoordinator : IDisposable
         return ProfileOperationResult.Ok(targetProfile);
     }
 
-    private Exception RollbackDeleteFailure(
+    private async Task<Exception> RollbackDeleteFailureAsync(
         Exception primaryException,
         Guid previousActiveId,
         Guid previousDefaultId,
@@ -1116,7 +1125,7 @@ public sealed class ProfileCoordinator : IDisposable
         {
             try
             {
-                HydrateViewModels(previousHydration);
+                await HydrateViewModelsAsync(previousHydration).ConfigureAwait(false);
             }
             catch (Exception hydrationRollbackEx)
             {
@@ -1181,17 +1190,53 @@ public sealed class ProfileCoordinator : IDisposable
         _advanced.ApplyProfileSettings(profile.Advanced);
     }
 
-    private void TryRollbackHydration(AutomationProfile previous, Exception primaryException, out Exception combined)
+    private Task HydrateViewModelsAsync(AutomationProfile profile) =>
+        RunOnUiContextAsync(() => HydrateViewModels(profile));
+
+    private async Task<Exception> TryRollbackHydrationAsync(AutomationProfile previous, Exception primaryException)
     {
         try
         {
-            HydrateViewModels(previous);
-            combined = primaryException;
+            await HydrateViewModelsAsync(previous).ConfigureAwait(false);
+            return primaryException;
         }
         catch (Exception rollbackEx)
         {
             _logger.LogError(rollbackEx, "Rollback of ViewModel hydration to profile '{ProfileId}' also failed.", previous.Id);
-            combined = new AggregateException("Profile transition failed and rollback also failed.", primaryException, rollbackEx);
+            return new AggregateException("Profile transition failed and rollback also failed.", primaryException, rollbackEx);
+        }
+    }
+
+    private Task RunOnUiContextAsync(Action action)
+    {
+        if (_uiContext is null || SynchronizationContext.Current == _uiContext)
+        {
+            action();
+            return Task.CompletedTask;
+        }
+
+        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _uiContext.Post(_ =>
+        {
+            try
+            {
+                action();
+                tcs.SetResult();
+            }
+            catch (Exception ex)
+            {
+                tcs.SetException(ex);
+            }
+        }, null);
+        return tcs.Task;
+    }
+
+    private void MarkCurrentVersionFlushed()
+    {
+        lock (_sync)
+        {
+            _savedVersion = _desiredVersion;
+            _flushException = null;
         }
     }
 

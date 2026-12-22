@@ -199,4 +199,33 @@ public sealed class AutomationSessionGateTests
         using var finalLease = gate.TryReserveTransition();
         Assert.NotNull(finalLease);
     }
+
+    [Fact]
+    public void TryAcquire_DeniedWhileRecording_AndAllowedAfterRelease()
+    {
+        var gate = new AutomationSessionGate();
+
+        using (var recording = gate.TryBeginRecording())
+        {
+            Assert.NotNull(recording);
+            Assert.False(gate.TryAcquire());
+        }
+
+        Assert.True(gate.TryAcquire());
+        gate.Release();
+    }
+
+    [Fact]
+    public void TryBeginRecording_DeniedWhileSessionActive_AndAllowedAfterRelease()
+    {
+        var gate = new AutomationSessionGate();
+
+        Assert.True(gate.TryAcquire());
+        Assert.Null(gate.TryBeginRecording());
+
+        gate.Release();
+
+        using var recording = gate.TryBeginRecording();
+        Assert.NotNull(recording);
+    }
 }

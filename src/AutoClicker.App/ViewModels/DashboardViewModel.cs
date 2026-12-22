@@ -1,13 +1,27 @@
 using System.Globalization;
 using System.Windows.Input;
 using AutoClicker.Application.Automation;
+using AutoClicker.Application.Hotkeys;
 using AutoClicker.Application.Localization;
 using AutoClicker.Core.Automation;
 using AutoClicker.Core.Enums;
+using AutoClicker.Core.Hotkeys;
 using AutoClicker.Core.Profiles;
 using MouseButton = AutoClicker.Core.Automation.MouseButton;
 
 namespace AutoClicker.App.ViewModels;
+
+public enum DashboardField
+{
+    None,
+    Hours,
+    Minutes,
+    Seconds,
+    Milliseconds,
+    ClickCount,
+    PositionX,
+    PositionY
+}
 
 public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, IDisposable
 {
@@ -20,6 +34,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     private readonly ILocalizationService _localization;
     private readonly SynchronizationContext? _context;
     private readonly IAutomationSessionGate? _gate;
+    private IHotkeyManager? _hotkeys;
     private readonly Timer? _timer;
     private readonly RelayCommand _startCommand;
     private readonly RelayCommand _pauseCommand;
@@ -47,6 +62,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     private string _cursorText = string.Empty;
     private ClickStatistics _statistics = ClickStatistics.Empty;
     private ClickSettingsParseResult _parse;
+    private DashboardField _invalidField;
 
     public DashboardViewModel(
         IAutoClickEngine engine,
@@ -56,7 +72,8 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
         ILocalizationService localization,
         SynchronizationContext? context = null,
         TimeSpan? refreshInterval = null,
-        IAutomationSessionGate? gate = null)
+        IAutomationSessionGate? gate = null,
+        IHotkeyManager? hotkeys = null)
     {
         _gate = gate;
         _engine = engine;
@@ -84,6 +101,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
         _resumeCommand = new RelayCommand(() => _engine.Resume(), () => _state == AutomationState.Paused);
         _stopCommand = new RelayCommand(() => _engine.Stop(), () => IsSessionActive);
         _pickPositionCommand = new RelayCommand(() => _ = PickPositionAsync(), () => !IsSessionActive && !_isPicking);
+        FocusInvalidFieldCommand = new RelayCommand(RequestFocusInvalidField, () => InvalidField != DashboardField.None);
 
         _engine.StateChanged += OnEngineStateChanged;
         _localization.LanguageChanged += OnLanguageChanged;
@@ -91,6 +109,13 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
         {
             _gate.BusyChanged += OnGateChanged;
         }
+
+        if (hotkeys is not null)
+        {
+            AttachHotkeys(hotkeys);
+        }
+
+        _invalidField = ResolveInvalidField(_parse);
 
         RefreshCursor();
 
@@ -116,6 +141,42 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     public ICommand StopCommand => _stopCommand;
 
     public ICommand PickPositionCommand => _pickPositionCommand;
+
+    public ICommand FocusInvalidFieldCommand { get; }
+
+    public event EventHandler<DashboardField>? FocusInvalidFieldRequested;
+
+    public DashboardField InvalidField
+    {
+        get => _invalidField;
+        private set
+        {
+            if (SetProperty(ref _invalidField, value))
+            {
+                OnPropertyChanged(nameof(IsHoursInvalid));
+                OnPropertyChanged(nameof(IsMinutesInvalid));
+                OnPropertyChanged(nameof(IsSecondsInvalid));
+                OnPropertyChanged(nameof(IsMillisecondsInvalid));
+                OnPropertyChanged(nameof(IsClickCountInvalid));
+                OnPropertyChanged(nameof(IsPositionXInvalid));
+                OnPropertyChanged(nameof(IsPositionYInvalid));
+                (FocusInvalidFieldCommand as RelayCommand)?.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public bool IsHoursInvalid => _invalidField == DashboardField.Hours;
+    public bool IsMinutesInvalid => _invalidField == DashboardField.Minutes;
+    public bool IsSecondsInvalid => _invalidField == DashboardField.Seconds;
+    public bool IsMillisecondsInvalid => _invalidField == DashboardField.Milliseconds;
+    public bool IsClickCountInvalid => _invalidField == DashboardField.ClickCount;
+    public bool IsPositionXInvalid => _invalidField == DashboardField.PositionX;
+    public bool IsPositionYInvalid => _invalidField == DashboardField.PositionY;
+
+    public string StartHotkeyText => FormatHotkey(HotkeyAction.StartStop);
+    public bool HasStartHotkey => !string.IsNullOrEmpty(StartHotkeyText);
+    public string PauseResumeHotkeyText => FormatHotkey(HotkeyAction.PauseResume);
+    public bool HasPauseResumeHotkey => !string.IsNullOrEmpty(PauseResumeHotkeyText);
 
     /// <summary>Localized text by resource key, so views can bind with <c>{Binding [Dashboard.Start]}</c>.</summary>
     public string this[string key] => _localization.GetString(key);
@@ -229,7 +290,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     public string EffectiveIntervalText => string.Format(
         Culture,
         _localization.GetString("Dashboard.EffectiveInterval"),
-        _parse.Interval is { } interval ? FormatDuration(interval, includeMilliseconds: true) : "â€”");
+        _parse.Interval is { } interval ? FormatDuration(interval, includeMilliseconds: true) : "—");
 
     public string ErrorText => string.Join(Environment.NewLine, _parse.Errors.Select(Describe));
 
@@ -258,6 +319,24 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     private CultureInfo Culture => CultureInfo.GetCultureInfo(
         _localization.CurrentLanguage == AppLanguage.Vietnamese ? "vi-VN" : "en-US");
 
+    internal void AttachHotkeys(IHotkeyManager hotkeys)
+    {
+        ArgumentNullException.ThrowIfNull(hotkeys);
+        if (_disposed)
+        {
+            return;
+        }
+
+        if (_hotkeys is not null)
+        {
+            _hotkeys.Changed -= OnHotkeysChanged;
+        }
+
+        _hotkeys = hotkeys;
+        _hotkeys.Changed += OnHotkeysChanged;
+        RaiseHotkeyProperties();
+    }
+
     public void Dispose()
     {
         if (_disposed)
@@ -273,6 +352,19 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
         {
             _gate.BusyChanged -= OnGateChanged;
         }
+
+        if (_hotkeys is not null)
+        {
+            _hotkeys.Changed -= OnHotkeysChanged;
+        }
+    }
+
+    public void RequestFocusInvalidField()
+    {
+        if (InvalidField != DashboardField.None)
+        {
+            FocusInvalidFieldRequested?.Invoke(this, InvalidField);
+        }
     }
 
     private void Start() => TryStart();
@@ -282,6 +374,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     {
         if (_parse.Settings is not { } settings)
         {
+            RequestFocusInvalidField();
             return StartResult.InvalidSettings;
         }
 
@@ -425,12 +518,88 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     private void Revalidate()
     {
         _parse = Parse();
+        InvalidField = ResolveInvalidField(_parse);
         OnPropertyChanged(nameof(EffectiveIntervalText));
         OnPropertyChanged(nameof(ErrorText));
         OnPropertyChanged(nameof(WarningText));
         OnPropertyChanged(nameof(HasError));
         OnPropertyChanged(nameof(HasWarning));
         NotifyCommandState();
+    }
+
+    private DashboardField ResolveInvalidField(ClickSettingsParseResult parse)
+    {
+        var firstError = parse.Errors.FirstOrDefault();
+        if (firstError is null)
+        {
+            return DashboardField.None;
+        }
+
+        var code = firstError.Code;
+        switch (code)
+        {
+            case "IntervalInvalid":
+            case "IntervalNegative":
+                if (!IsNonNegativeInt(_hours)) return DashboardField.Hours;
+                if (!IsNonNegativeInt(_minutes)) return DashboardField.Minutes;
+                if (!IsNonNegativeInt(_seconds)) return DashboardField.Seconds;
+                return DashboardField.Milliseconds;
+
+            case "IntervalTooSmall":
+                return DashboardField.Milliseconds;
+
+            case "IntervalTooLarge":
+                return DashboardField.Hours;
+
+            case "CountInvalid":
+            case "CountRange":
+                return DashboardField.ClickCount;
+
+            case "CoordinateInvalid":
+            case "CoordinateOffScreen":
+                if (!int.TryParse(_positionX.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+                {
+                    return DashboardField.PositionX;
+                }
+
+                return !int.TryParse(_positionY.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out _)
+                    ? DashboardField.PositionY
+                    : DashboardField.PositionX;
+
+            default:
+                return DashboardField.None;
+        }
+    }
+
+    private static bool IsNonNegativeInt(string value) =>
+        int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) && parsed >= 0;
+
+    private string FormatHotkey(HotkeyAction action)
+    {
+        if (_hotkeys is null)
+        {
+            return string.Empty;
+        }
+
+        var entry = _hotkeys.Get(action);
+        return entry.IsEnabled && entry.Binding is { } binding
+            ? binding.ToString()
+            : string.Empty;
+    }
+
+    private void OnHotkeysChanged(object? sender, EventArgs e) => Post(RaiseHotkeyProperties);
+
+    private void RaiseHotkeyProperties()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        OnPropertyChanged(nameof(StartHotkeyText));
+        OnPropertyChanged(nameof(HasStartHotkey));
+        OnPropertyChanged(nameof(PauseResumeHotkeyText));
+        OnPropertyChanged(nameof(HasPauseResumeHotkey));
     }
 
     private string Describe(ValidationIssue issue) => _localization.GetString($"Validation.{issue.Code}");

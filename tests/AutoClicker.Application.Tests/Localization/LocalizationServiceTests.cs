@@ -12,11 +12,12 @@ public sealed class LocalizationServiceTests
         var changeCount = 0;
         service.LanguageChanged += (_, _) => changeCount++;
 
-        var englishTitle = service.GetString("Nav.Dashboard");
+        var englishTitle = service.GetString("Nav.Hotkeys");
         service.SetLanguage(AppLanguage.Vietnamese);
 
-        Assert.Equal("Dashboard", englishTitle);
-        Assert.Equal("Tổng quan", service.GetString("Nav.Dashboard"));
+        Assert.Equal("Hotkeys", englishTitle);
+        Assert.Equal("Phím tắt", service.GetString("Nav.Hotkeys"));
+        Assert.Equal("Auto Click", service.GetString("Nav.Dashboard"));
         Assert.Equal(AppLanguage.Vietnamese, service.CurrentLanguage);
         Assert.Equal(1, changeCount);
     }

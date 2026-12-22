@@ -229,6 +229,42 @@ public sealed class MacroRecorderViewModelTests
         vm.Dispose();
     }
 
+    [Fact]
+    public async Task StepCommand_IsEnabledWheneverPlaybackIsPaused_EvenWithoutStepModePreselected()
+    {
+        var hook = new Hook();
+        var clock = new Clock();
+        var store = new InMemoryMacroStore();
+        var localization = new LocalizationService();
+        var player = new MacroPlayer(new Mouse(), new Keys(), clock, new AutomationSessionGate(), NullLogger<MacroPlayer>.Instance);
+        var recorder = new MacroRecorder(hook, clock, [], NullLogger<MacroRecorder>.Instance);
+        using var vm = new MacroRecorderViewModel(recorder, player, store, localization);
+
+        store.Create(new Core.Macros.MacroDocument
+        {
+            Name = "TwoMoves",
+            Actions =
+            [
+                new Core.Macros.MacroAction { Type = Core.Macros.MacroActionType.MouseMove, Position = new Core.Automation.ScreenPoint(1, 1) },
+                new Core.Macros.MacroAction { Type = Core.Macros.MacroActionType.MouseMove, Position = new Core.Automation.ScreenPoint(2, 2), DelayBefore = TimeSpan.FromSeconds(5) }
+            ]
+        });
+
+        Assert.False(vm.StepMode);
+        Assert.False(vm.StepCommand.CanExecute(null));
+
+        vm.PlayCommand.Execute(null);
+        await Task.Delay(30);
+        vm.PausePlaybackCommand.Execute(null);
+
+        Assert.Equal(Core.Automation.AutomationState.Paused, player.State);
+        Assert.True(vm.StepCommand.CanExecute(null));
+
+        vm.StopPlaybackCommand.Execute(null);
+        await Task.Delay(30);
+        Assert.False(vm.StepCommand.CanExecute(null));
+    }
+
     private sealed class QueuedSynchronizationContext : SynchronizationContext
     {
         private readonly Queue<(SendOrPostCallback Callback, object? State)> _queue = new();

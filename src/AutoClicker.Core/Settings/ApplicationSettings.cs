@@ -6,6 +6,50 @@ namespace AutoClicker.Core.Settings;
 /// <summary>Represents a single persisted hotkey configuration entry.</summary>
 public sealed record HotkeySetting(HotkeyBinding? Binding, bool Enabled = true);
 
+/// <summary>Persisted presentation preferences for the compact floating Overlay window.</summary>
+public sealed record OverlaySettings
+{
+    public const double MinOpacity = 0.35;
+    public const double MaxOpacity = 1.0;
+
+    public bool Enabled { get; init; } = true;
+
+    public bool StartHidden { get; init; } = false;
+
+    public bool AlwaysOnTop { get; init; } = true;
+
+    public double Opacity { get; init; } = 0.92;
+
+    public bool MiniMode { get; init; } = false;
+
+    public bool RememberPosition { get; init; } = true;
+
+    public double? Left { get; init; }
+
+    public double? Top { get; init; }
+
+    public OverlaySettings NormalizeAndValidate()
+    {
+        if (double.IsNaN(Opacity) || double.IsInfinity(Opacity))
+        {
+            throw new SettingsFormatException("Overlay opacity must be a finite number.");
+        }
+
+        if (Left is { } left && (double.IsNaN(left) || double.IsInfinity(left)))
+        {
+            throw new SettingsFormatException("Overlay Left coordinate must be a finite number.");
+        }
+
+        if (Top is { } top && (double.IsNaN(top) || double.IsInfinity(top)))
+        {
+            throw new SettingsFormatException("Overlay Top coordinate must be a finite number.");
+        }
+
+        var clampedOpacity = Math.Clamp(Opacity, MinOpacity, MaxOpacity);
+        return clampedOpacity.Equals(Opacity) ? this : this with { Opacity = clampedOpacity };
+    }
+}
+
 /// <summary>Canonical application settings model for theme, language, and global hotkeys.</summary>
 public sealed record ApplicationSettings
 {
@@ -18,6 +62,8 @@ public sealed record ApplicationSettings
     public AppLanguage Language { get; init; } = AppLanguage.English;
 
     public IReadOnlyDictionary<HotkeyAction, HotkeySetting> Hotkeys { get; init; } = CreateDefaultHotkeys();
+
+    public OverlaySettings Overlay { get; init; } = new();
 
     public static ApplicationSettings CreateDefault() => new();
 
@@ -69,11 +115,27 @@ public sealed record ApplicationSettings
             }
         }
 
+        var explicitBindings = new HashSet<HotkeyBinding>();
+        foreach (var setting in normalizedHotkeys.Values)
+        {
+            if (setting.Binding is { } explicitBinding)
+            {
+                explicitBindings.Add(explicitBinding);
+            }
+        }
+
         foreach (var action in Enum.GetValues<HotkeyAction>())
         {
             if (!normalizedHotkeys.ContainsKey(action))
             {
-                normalizedHotkeys[action] = new HotkeySetting(HotkeyDefaults.For(action), Enabled: true);
+                var defaultBinding = HotkeyDefaults.For(action);
+                if (defaultBinding is { } binding && HotkeyDefaults.CanBeDisabled(action) && explicitBindings.Contains(binding))
+                {
+                    // Preserve existing user bindings when a newly introduced action's default collides with one.
+                    defaultBinding = null;
+                }
+
+                normalizedHotkeys[action] = new HotkeySetting(defaultBinding, Enabled: true);
             }
         }
 
@@ -108,6 +170,8 @@ public sealed record ApplicationSettings
             }
         }
 
-        return this with { Hotkeys = normalizedHotkeys };
+        var normalizedOverlay = (Overlay ?? new OverlaySettings()).NormalizeAndValidate();
+
+        return this with { Hotkeys = normalizedHotkeys, Overlay = normalizedOverlay };
     }
 }

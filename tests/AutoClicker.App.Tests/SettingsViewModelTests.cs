@@ -17,6 +17,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AutoClicker.App.Tests;
 
+[Collection("WpfApplication")]
 public sealed class SettingsViewModelTests : IDisposable
 {
     private static readonly HotkeyBinding CtrlF5 = new(HotkeyModifiers.Control, 0x74);

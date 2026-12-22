@@ -40,7 +40,7 @@ public sealed class HotkeyManagerTests
     {
         using var f = new Fixture();
 
-        Assert.Equal(2, f.Registrar.Registered.Count);
+        Assert.Equal(6, f.Registrar.Registered.Count);
         Assert.Equal(HotkeyStatus.Registered, f.Manager.Get(HotkeyAction.StartStop).Status);
         Assert.Equal(HotkeyStatus.Registered, f.Manager.Get(HotkeyAction.EmergencyStop).Status);
         Assert.Equal(HotkeyStatus.Unassigned, f.Manager.Get(HotkeyAction.PauseResume).Status);
@@ -155,7 +155,7 @@ public sealed class HotkeyManagerTests
 
         Assert.DoesNotContain(CtrlF5, f.Registrar.Registered.Values);
         Assert.Contains(CtrlAltF6, f.Registrar.Registered.Values);
-        Assert.Equal(3, f.Registrar.Registered.Count);
+        Assert.Equal(7, f.Registrar.Registered.Count);
     }
 
     [Fact]
@@ -266,7 +266,7 @@ public sealed class HotkeyManagerTests
         Assert.Equal(Equals_, f.Manager.Get(HotkeyAction.StartStop).Binding);
         Assert.True(f.Manager.Get(HotkeyAction.StartStop).IsEnabled);
         Assert.Null(f.Manager.Get(HotkeyAction.PauseResume).Binding);
-        Assert.Equal(2, f.Registrar.Registered.Count);
+        Assert.Equal(6, f.Registrar.Registered.Count);
     }
 
     [Fact]
@@ -436,6 +436,35 @@ public sealed class HotkeyManagerTests
         Assert.Equal(HotkeyRegistrationFailure.Unavailable, emergency.Failure);
         Assert.DoesNotContain(F8, registrar.Registered.Values);
         Assert.DoesNotContain(F9, registrar.Registered.Values);
+    }
+
+    [Fact]
+    public void CustomActionHandler_DispatchesNewHotkeyActions()
+    {
+        var dispatched = new List<HotkeyAction>();
+        var registrar = new FakeHotkeyRegistrar();
+        var controller = new FakeAutomationController();
+        using var manager = new HotkeyManager(
+            registrar,
+            controller,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<HotkeyManager>.Instance,
+            customActionHandler: dispatched.Add);
+
+        manager.Initialize();
+
+        Assert.True(registrar.Press(HotkeyDefaults.For(HotkeyAction.MacroPlaybackStartStop)!.Value));
+        Assert.True(registrar.Press(HotkeyDefaults.For(HotkeyAction.MacroPlaybackPauseResume)!.Value));
+        Assert.True(registrar.Press(HotkeyDefaults.For(HotkeyAction.MacroRecordingToggle)!.Value));
+        Assert.True(registrar.Press(HotkeyDefaults.For(HotkeyAction.OverlayShowHide)!.Value));
+
+        Assert.Equal(
+            [
+                HotkeyAction.MacroPlaybackStartStop,
+                HotkeyAction.MacroPlaybackPauseResume,
+                HotkeyAction.MacroRecordingToggle,
+                HotkeyAction.OverlayShowHide
+            ],
+            dispatched);
     }
 
     private sealed class StagedFailureRegistrar(HotkeyBinding f9, bool failF9AfterProbe, bool failRollbackToF8) : IHotkeyRegistrar

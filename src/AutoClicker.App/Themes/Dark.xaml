@@ -6,6 +6,9 @@
     <SolidColorBrush x:Key="Brush.TextPrimary" Color="#FFF0F2F7" />
     <SolidColorBrush x:Key="Brush.TextSecondary" Color="#FFADB6C8" />
     <SolidColorBrush x:Key="Brush.Accent" Color="#FF8090FF" />
+    <SolidColorBrush x:Key="Brush.AccentForeground" Color="#FF0F1320" />
+    <SolidColorBrush x:Key="Brush.Error" Color="#FFFF6B6B" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="#FFFFB74D" />
     <SolidColorBrush x:Key="Brush.Border" Color="#FF343D50" />
     <SolidColorBrush x:Key="Brush.InputBackground" Color="#FF232A3A" />
     <SolidColorBrush x:Key="Brush.InputBorder" Color="#FF485269" />

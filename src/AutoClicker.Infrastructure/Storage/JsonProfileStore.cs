@@ -150,13 +150,26 @@ public sealed class JsonProfileStore : IProfileStore
 
     private void WriteAtomically(string destinationPath, string tempPrefix, string json)
     {
+        const int maxCommitAttempts = 3;
         EnsureProfilesDirectory();
 
         var tempPath = Path.Combine(ProfilesDirectory, $"{tempPrefix}.{Guid.NewGuid():N}.tmp");
         try
         {
             _writeTempFile(tempPath, json);
-            _commitTempFile(tempPath, destinationPath);
+
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    _commitTempFile(tempPath, destinationPath);
+                    break;
+                }
+                catch (IOException) when (attempt < maxCommitAttempts)
+                {
+                    Thread.Sleep(25 * attempt);
+                }
+            }
         }
         finally
         {

@@ -457,7 +457,14 @@ public sealed class ProfilesViewModel : ObservableObject, IDisposable
 
         if (!HasStatusMessage || !IsStatusError)
         {
-            SetStatus("Profiles.Error.PersistenceFailed", isError: true);
+            var primary = e is AggregateException agg && agg.InnerExceptions.Count > 0 ? agg.InnerExceptions[0] : e;
+            var key = primary switch
+            {
+                Core.Profiles.ProfileFormatException => "Profiles.Error.Validation",
+                NotSupportedException or InvalidOperationException => "Profiles.Error.HydrationFailed",
+                _ => "Profiles.Error.PersistenceFailed"
+            };
+            SetStatus(key, isError: true);
         }
     });
 

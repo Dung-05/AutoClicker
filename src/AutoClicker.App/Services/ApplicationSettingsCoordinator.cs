@@ -67,6 +67,8 @@ public sealed class ApplicationSettingsCoordinator : IDisposable
 
     public event EventHandler<SettingsPersistenceErrorEventArgs>? PersistenceFailed;
 
+    public event EventHandler? OverlaySettingsChanged;
+
     public ApplicationSettings CurrentSettings
     {
         get { lock (_sync) { return _current; } }
@@ -149,6 +151,28 @@ public sealed class ApplicationSettingsCoordinator : IDisposable
         }
     }
 
+    public void UpdateOverlay(Func<OverlaySettings, OverlaySettings> updater)
+    {
+        ArgumentNullException.ThrowIfNull(updater);
+        var changed = false;
+        UpdateAndScheduleSave(current =>
+        {
+            var nextOverlay = updater(current.Overlay).NormalizeAndValidate();
+            if (nextOverlay == current.Overlay)
+            {
+                return current;
+            }
+
+            changed = true;
+            return current with { Overlay = nextOverlay };
+        });
+
+        if (changed)
+        {
+            OverlaySettingsChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
     public Task<SettingsResetResult> ResetDefaultsAsync()
     {
         Task<SettingsResetResult>? existing;
@@ -224,6 +248,7 @@ public sealed class ApplicationSettingsCoordinator : IDisposable
         }
 
         await FlushAsync().ConfigureAwait(false);
+        OverlaySettingsChanged?.Invoke(this, EventArgs.Empty);
 
         lock (_sync)
         {

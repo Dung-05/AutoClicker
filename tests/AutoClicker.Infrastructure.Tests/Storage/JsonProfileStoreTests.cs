@@ -197,4 +197,31 @@ public sealed class JsonProfileStoreTests : IDisposable
         Assert.Equal(previousContent, File.ReadAllText(initialStore.IndexPath, Encoding.UTF8));
         Assert.Empty(Directory.GetFiles(initialStore.ProfilesDirectory, "*.tmp"));
     }
+
+    [Fact]
+    public void SaveProfile_TransientIOException_RetriesUpToThreeTimesAndSucceeds()
+    {
+        var dataDir = Path.Combine(_tempDir, "transient-retry");
+        var attempts = 0;
+        var store = new JsonProfileStore(
+            new TestPathProvider(dataDir),
+            (tempPath, json) => File.WriteAllText(tempPath, json, Encoding.UTF8),
+            (tempPath, destPath) =>
+            {
+                attempts++;
+                if (attempts < 3)
+                {
+                    throw new IOException("Simulated transient file lock.");
+                }
+
+                File.Move(tempPath, destPath, overwrite: true);
+            });
+
+        var profile = AutomationProfile.CreateDefault("Retry", FixedNow);
+        store.SaveProfile(profile);
+
+        Assert.Equal(3, attempts);
+        Assert.NotNull(store.LoadProfile(profile.Id));
+        Assert.Empty(Directory.GetFiles(store.ProfilesDirectory, "*.tmp"));
+    }
 }

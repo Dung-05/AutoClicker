@@ -416,4 +416,110 @@ public sealed class MacroRecorderTests
         Assert.False(filter.ShouldIgnore(new RawInputEvent(RawInputKind.KeyDown, TimeSpan.Zero, VirtualKey: VkA)));
         Assert.False(filter.ShouldIgnore(new RawInputEvent(RawInputKind.MouseDown, TimeSpan.Zero, VirtualKey: HotkeyDefaults.VkF12)));
     }
+
+    [Fact]
+    public void Hotkey_filter_suppresses_entire_chord_and_preserves_ordinary_shortcuts()
+    {
+        const int vkLCtrl = 0xA2;
+        const int vkLAlt = 0xA4;
+        const int vkRAlt = 0xA5;
+        const int vkLShift = 0xA0;
+        const int vkC = 0x43;
+        const int vkX = 0x58;
+
+        var entries = new AutoClicker.Application.Hotkeys.HotkeyEntry[]
+        {
+            new(HotkeyAction.MacroPlaybackStartStop, new(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkP), true, AutoClicker.Application.Hotkeys.HotkeyStatus.Registered),
+            new(HotkeyAction.MacroPlaybackPauseResume, new(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkSpace), true, AutoClicker.Application.Hotkeys.HotkeyStatus.Registered),
+            new(HotkeyAction.MacroRecordingToggle, new(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkR), true, AutoClicker.Application.Hotkeys.HotkeyStatus.Registered),
+            new(HotkeyAction.OverlayShowHide, new(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkO), false, AutoClicker.Application.Hotkeys.HotkeyStatus.Disabled)
+        };
+        var manager = new FakeHotkeyManagerForFilter(entries);
+        var filter = new HotkeyRecordingFilter(() => manager);
+        using var recorder = Create(filter);
+
+        recorder.Start(Keyboard());
+
+        // 1. Registered chord: Ctrl Down -> Alt Down -> P Down -> P Up -> Alt Up -> Ctrl Up (must be 100% suppressed)
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: HotkeyDefaults.VkP));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: HotkeyDefaults.VkP));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+
+        // 2. Registered chord with reverse modifier release order & right-alt: LCtrl Down -> RAlt Down -> R Down -> LCtrl Up -> RAlt Up -> R Up
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkRAlt));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: HotkeyDefaults.VkR));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkRAlt));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: HotkeyDefaults.VkR));
+
+        // 3. Ordinary Ctrl+C (must flush Ctrl Down and record all 4 events in order)
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkC));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkC));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+
+        // 4. Ordinary Shift+P and plain P (must record all events)
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLShift));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: HotkeyDefaults.VkP));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: HotkeyDefaults.VkP));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLShift));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: HotkeyDefaults.VkP));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: HotkeyDefaults.VkP));
+
+        // 5. Unregistered Ctrl+Alt+X (must flush Ctrl+Alt and record all 6 events)
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkX));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkX));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+
+        // 6. Disabled hotkey Ctrl+Alt+O (must record all 6 events because entry.IsEnabled is false)
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: HotkeyDefaults.VkO));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: HotkeyDefaults.VkO));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLAlt));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+
+        var actions = recorder.Stop()!.Actions;
+
+        // Expected: Ctrl+C (4) + Shift+P (4) + P (2) + Ctrl+Alt+X (6) + Ctrl+Alt+O (6) = 22 actions; 0 from suppressed chords
+        Assert.Equal(22, actions.Count);
+        Assert.Equal([vkLCtrl, vkC, vkC, vkLCtrl], actions.Take(4).Select(a => a.VirtualKey!.Value));
+        Assert.Equal([vkLShift, HotkeyDefaults.VkP, HotkeyDefaults.VkP, vkLShift], actions.Skip(4).Take(4).Select(a => a.VirtualKey!.Value));
+        Assert.Equal([HotkeyDefaults.VkP, HotkeyDefaults.VkP], actions.Skip(8).Take(2).Select(a => a.VirtualKey!.Value));
+        Assert.Equal([vkLCtrl, vkLAlt, vkX, vkX, vkLAlt, vkLCtrl], actions.Skip(10).Take(6).Select(a => a.VirtualKey!.Value));
+        Assert.Equal([vkLCtrl, vkLAlt, HotkeyDefaults.VkO, HotkeyDefaults.VkO, vkLAlt, vkLCtrl], actions.Skip(16).Take(6).Select(a => a.VirtualKey!.Value));
+    }
+
+    [Fact]
+    public void Hotkey_filter_flushes_pending_modifier_before_mouse_click()
+    {
+        const int vkLCtrl = 0xA2;
+        var entries = new AutoClicker.Application.Hotkeys.HotkeyEntry[]
+        {
+            new(HotkeyAction.MacroPlaybackStartStop, new(HotkeyModifiers.Control | HotkeyModifiers.Alt, HotkeyDefaults.VkP), true, AutoClicker.Application.Hotkeys.HotkeyStatus.Registered)
+        };
+        var filter = new HotkeyRecordingFilter(() => new FakeHotkeyManagerForFilter(entries));
+        using var recorder = Create(filter);
+
+        recorder.Start(new RecordingOptions { RecordMouse = true, RecordMovement = false, RecordKeyboard = true, KeyboardAcknowledged = true });
+        _hook.Raise(Ev(RawInputKind.KeyDown, vk: vkLCtrl));
+        _hook.Raise(new RawInputEvent(RawInputKind.MouseDown, TimeSpan.FromMilliseconds(20), new ScreenPoint(10, 20), MouseButton.Left));
+        _hook.Raise(new RawInputEvent(RawInputKind.MouseUp, TimeSpan.FromMilliseconds(30), new ScreenPoint(10, 20), MouseButton.Left));
+        _hook.Raise(Ev(RawInputKind.KeyUp, vk: vkLCtrl));
+
+        var actions = recorder.Stop()!.Actions;
+        Assert.Equal(3, actions.Count);
+        Assert.Equal(MacroActionType.KeyDown, actions[0].Type);
+        Assert.Equal(vkLCtrl, actions[0].VirtualKey);
+        Assert.Equal(MacroActionType.MouseClick, actions[1].Type);
+        Assert.Equal(MacroActionType.KeyUp, actions[2].Type);
+        Assert.Equal(vkLCtrl, actions[2].VirtualKey);
+    }
 }

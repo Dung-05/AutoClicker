@@ -77,7 +77,7 @@ public sealed class AutomationSessionGate : IAutomationSessionGate
     {
         lock (_lock)
         {
-            if (_busy || _blocks > 0)
+            if (_busy || _blocks > 0 || _recordingCount > 0)
             {
                 return false;
             }
@@ -119,7 +119,7 @@ public sealed class AutomationSessionGate : IAutomationSessionGate
     {
         lock (_lock)
         {
-            if (_blocks > 0)
+            if (_blocks > 0 || _busy)
             {
                 return null;
             }

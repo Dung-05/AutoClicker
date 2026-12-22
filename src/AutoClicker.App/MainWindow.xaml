@@ -152,7 +152,7 @@
                         <TextBlock Margin="4,6,4,0"
                                    Text="{Binding ProfileSwitchError}"
                                    FontSize="11"
-                                   Foreground="#E5484D"
+                                   Foreground="{DynamicResource Brush.Error}"
                                    TextWrapping="Wrap"
                                    Visibility="{Binding HasProfileSwitchError, Converter={StaticResource BoolToVisibility}}"
                                    AutomationProperties.AutomationId="SidebarProfileErrorText" />

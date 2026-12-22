@@ -66,10 +66,12 @@ public sealed class MainWindowViewModel : ObservableObject, IDisposable
         _selectedLanguage = localization.CurrentLanguage;
 
         NavigationItems = new ObservableCollection<NavigationItemViewModel>(
-            PageCatalog.All.Select(definition => new NavigationItemViewModel(
-                definition,
-                localization.GetString(definition.TitleResourceKey),
-                () => Navigate(definition))));
+            PageCatalog.All
+                .Where(definition => definition.Id != ApplicationPage.Advanced)
+                .Select(definition => new NavigationItemViewModel(
+                    definition,
+                    localization.GetString(definition.TitleResourceKey),
+                    () => Navigate(definition))));
 
         ThemeOptions =
         [
@@ -215,6 +217,8 @@ public sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     public void ShowHotkeys() => Navigate(PageCatalog.All.First(page => page.Id == ApplicationPage.Hotkeys));
 
+    public void ShowSettings() => Navigate(PageCatalog.All.First(page => page.Id == ApplicationPage.Settings));
+
     private void Navigate(PageDefinition definition)
     {
         foreach (var item in NavigationItems)
@@ -352,10 +356,21 @@ public sealed class MainWindowViewModel : ObservableObject, IDisposable
 
         if (_profileErrorKey is null)
         {
-            _profileErrorKey = "Profiles.Error.PersistenceFailed";
+            _profileErrorKey = MapExceptionErrorKey(e);
             ProfileSwitchError = _localization.GetString(_profileErrorKey);
         }
     });
+
+    private static string MapExceptionErrorKey(Exception ex)
+    {
+        var primary = ex is AggregateException agg && agg.InnerExceptions.Count > 0 ? agg.InnerExceptions[0] : ex;
+        return primary switch
+        {
+            Core.Profiles.ProfileFormatException => "Profiles.Error.Validation",
+            NotSupportedException or InvalidOperationException => "Profiles.Error.HydrationFailed",
+            _ => "Profiles.Error.PersistenceFailed"
+        };
+    }
 
     private void RefreshSidebarProfiles()
     {

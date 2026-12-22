@@ -146,7 +146,7 @@
 
                     <Border Margin="0,0,0,12" Padding="12,8"
                             Background="{DynamicResource Brush.InputBackground}"
-                            BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                            BorderBrush="{DynamicResource Brush.Error}" BorderThickness="2,1,1,1"
                             Visibility="{Binding HasFormError, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="{Binding FormError}" TextWrapping="Wrap"
                                    AutomationProperties.AutomationId="StepFormError" />
@@ -210,22 +210,22 @@
                        AutomationProperties.AutomationId="AdvCountdownText" />
         </Border>
         <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
-                BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                BorderBrush="{DynamicResource Brush.Error}" BorderThickness="2,1,1,1"
                 Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
             <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvErrorText" />
         </Border>
         <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
-                BorderBrush="#E5484D" BorderThickness="2,1,1,1"
+                BorderBrush="{DynamicResource Brush.Error}" BorderThickness="2,1,1,1"
                 Visibility="{Binding HasSessionError, Converter={StaticResource BoolToVisibility}}">
             <TextBlock Text="{Binding SessionErrorText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvSessionErrorText" />
         </Border>
         <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
-                BorderBrush="#F5A524" BorderThickness="2,1,1,1"
+                BorderBrush="{DynamicResource Brush.Warning}" BorderThickness="2,1,1,1"
                 Visibility="{Binding HasWarning, Converter={StaticResource BoolToVisibility}}">
             <TextBlock Text="{Binding WarningText}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvWarningText" />
         </Border>
         <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}" Padding="14,10"
-                BorderBrush="#F5A524" BorderThickness="2,1,1,1"
+                BorderBrush="{DynamicResource Brush.Warning}" BorderThickness="2,1,1,1"
                 Visibility="{Binding IsOtherSessionActive, Converter={StaticResource BoolToVisibility}}">
             <TextBlock Text="{Binding [Adv.OtherSession]}" TextWrapping="Wrap" AutomationProperties.AutomationId="AdvOtherSessionText" />
         </Border>

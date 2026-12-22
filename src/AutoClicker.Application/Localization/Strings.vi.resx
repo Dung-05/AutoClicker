@@ -12,14 +12,14 @@
   <data name="Page.Phase" xml:space="preserve"><value>Dự kiến ở Giai đoạn {0}</value></data>
   <data name="Page.Foundation.Title" xml:space="preserve"><value>Tính năng dự kiến</value></data>
   <data name="Page.Foundation.Description" xml:space="preserve"><value>Mục này chưa được triển khai trong phiên bản 1.0.0 và không gửi đầu vào hay chạy tự động hóa.</value></data>
-  <data name="Nav.Dashboard" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Auto Click</value></data>
   <data name="Nav.Advanced" xml:space="preserve"><value>Nâng cao</value></data>
   <data name="Nav.MacroRecorder" xml:space="preserve"><value>Ghi macro</value></data>
   <data name="Nav.Hotkeys" xml:space="preserve"><value>Phím tắt</value></data>
   <data name="Nav.Profiles" xml:space="preserve"><value>Hồ sơ</value></data>
   <data name="Nav.Settings" xml:space="preserve"><value>Cài đặt</value></data>
   <data name="Nav.About" xml:space="preserve"><value>Giới thiệu</value></data>
-  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Cấu hình và chạy trình tự động nhấp chuột.</value></data>
+  <data name="Page.Dashboard.Description" xml:space="preserve"><value>Chọn nút chuột, khoảng thời gian, số lần lặp và vị trí nhấp, sau đó nhấn Bắt đầu hoặc phím tắt toàn cục.</value></data>
   <data name="Dashboard.Status" xml:space="preserve"><value>Trạng thái</value></data>
   <data name="Dashboard.Start" xml:space="preserve"><value>Bắt đầu</value></data>
   <data name="Dashboard.Pause" xml:space="preserve"><value>Tạm dừng</value></data>
@@ -31,15 +31,16 @@
   <data name="Dashboard.Interval" xml:space="preserve"><value>Khoảng thời gian giữa các lần nhấp</value></data>
   <data name="Dashboard.EffectiveInterval" xml:space="preserve"><value>Khoảng thời gian thực tế: {0}</value></data>
   <data name="Dashboard.ClickCount" xml:space="preserve"><value>Số lần nhấp</value></data>
-  <data name="Dashboard.Infinite" xml:space="preserve"><value>Lặp lại đến khi dừng</value></data>
+  <data name="Dashboard.Infinite" xml:space="preserve"><value>Lặp lại đến khi dừng (chạy liên tục cho đến khi bạn nhấn Dừng hoặc F9)</value></data>
   <data name="Dashboard.Position" xml:space="preserve"><value>Vị trí nhấp</value></data>
-  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Nhấp tại nơi con trỏ đang đứng</value></data>
+  <data name="Dashboard.FollowCursor" xml:space="preserve"><value>Theo con trỏ chuột (nhấp tại vị trí con trỏ hiện tại)</value></data>
   <data name="Dashboard.X" xml:space="preserve"><value>X</value></data>
   <data name="Dashboard.Y" xml:space="preserve"><value>Y</value></data>
   <data name="Dashboard.PickPosition" xml:space="preserve"><value>Chọn trên màn hình</value></data>
   <data name="Dashboard.CursorNow" xml:space="preserve"><value>Con trỏ: {0}, {1}</value></data>
   <data name="Dashboard.Statistics" xml:space="preserve"><value>Thống kê</value></data>
-  <data name="Dashboard.Safety" xml:space="preserve"><value>Các lần nhấp là thao tác chuột thật. Nhấn Dừng để kết thúc, hoặc dùng phím tắt toàn cục (F9 là dừng khẩn cấp).</value></data>
+  <data name="Dashboard.Safety" xml:space="preserve"><value>Mỗi lần nhấp gửi thao tác chuột thật lên màn hình. Nhấn Dừng hoặc F9 bất kỳ lúc nào để dừng ngay lập tức.</value></data>
+  <data name="Dashboard.FocusInvalidField" xml:space="preserve"><value>Đến ô lỗi</value></data>
   <data name="Dashboard.RunError" xml:space="preserve"><value>Lần chạy đã dừng do lỗi: {0}</value></data>
   <data name="State.Idle" xml:space="preserve"><value>Nhàn rỗi</value></data>
   <data name="State.Waiting" xml:space="preserve"><value>Đang chờ</value></data>
@@ -194,9 +195,60 @@
   <data name="Hotkeys.Action.StartStop" xml:space="preserve"><value>Bắt đầu / Dừng Auto Click</value></data>
   <data name="Hotkeys.Action.PauseResume" xml:space="preserve"><value>Tạm dừng / Tiếp tục</value></data>
   <data name="Hotkeys.Action.EmergencyStop" xml:space="preserve"><value>Dừng khẩn cấp</value></data>
-  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Bắt đầu Auto Click ở Bảng điều khiển, hoặc dừng phiên đang chạy (Bảng điều khiển hoặc Nâng cao).</value></data>
+  <data name="Hotkeys.Action.MacroPlaybackStartStop" xml:space="preserve"><value>Bắt đầu / Dừng phát Macro</value></data>
+  <data name="Hotkeys.Action.MacroPlaybackPauseResume" xml:space="preserve"><value>Tạm dừng / Tiếp tục phát Macro</value></data>
+  <data name="Hotkeys.Action.MacroRecordingToggle" xml:space="preserve"><value>Bắt đầu / Dừng ghi Macro</value></data>
+  <data name="Hotkeys.Action.OverlayShowHide" xml:space="preserve"><value>Hiện / Ẩn Overlay</value></data>
+  <data name="Hotkeys.Hint.StartStop" xml:space="preserve"><value>Bắt đầu Auto Click, hoặc dừng phiên Auto Click đang chạy.</value></data>
   <data name="Hotkeys.Hint.PauseResume" xml:space="preserve"><value>Tạm dừng phiên đang chạy, hoặc tiếp tục phiên đã tạm dừng. Nút chuột đang giữ vẫn được giữ khi tạm dừng.</value></data>
   <data name="Hotkeys.Hint.EmergencyStop" xml:space="preserve"><value>Dừng toàn bộ tự động hóa và nhả mọi thao tác đang giữ. Luôn được bật và không thể xóa.</value></data>
+  <data name="Hotkeys.Hint.MacroPlaybackStartStop" xml:space="preserve"><value>Bắt đầu phát macro đang chọn, hoặc dừng phiên phát macro hiện tại.</value></data>
+  <data name="Hotkeys.Hint.MacroPlaybackPauseResume" xml:space="preserve"><value>Tạm dừng phát macro đang chạy, hoặc tiếp tục phát macro đã tạm dừng.</value></data>
+  <data name="Hotkeys.Hint.MacroRecordingToggle" xml:space="preserve"><value>Bắt đầu ghi macro, hoặc dừng và giữ lại bản ghi hiện tại.</value></data>
+  <data name="Hotkeys.Hint.OverlayShowHide" xml:space="preserve"><value>Hiện hoặc ẩn cửa sổ Overlay nổi gọn nhẹ.</value></data>
+  <data name="Overlay.Pin" xml:space="preserve"><value>Ghim</value></data>
+  <data name="Overlay.Tooltip.Pin" xml:space="preserve"><value>Luôn hiển thị trên cùng</value></data>
+  <data name="Overlay.Tooltip.Hide" xml:space="preserve"><value>Ẩn Overlay</value></data>
+  <data name="Overlay.Tooltip.MiniMode" xml:space="preserve"><value>Chuyển sang chế độ thu gọn</value></data>
+  <data name="Overlay.Tooltip.RestoreNormal" xml:space="preserve"><value>Khôi phục chế độ bình thường</value></data>
+  <data name="Overlay.Opacity" xml:space="preserve"><value>Độ mờ</value></data>
+  <data name="Settings.Section.Overlay" xml:space="preserve"><value>Overlay nổi</value></data>
+  <data name="Settings.Section.OverlayHint" xml:space="preserve"><value>Tùy chỉnh hiển thị, độ mờ và ghi nhớ vị trí của cửa sổ Overlay gọn nhẹ.</value></data>
+  <data name="Settings.Overlay.Enabled" xml:space="preserve"><value>Bật Overlay nổi khi khởi động</value></data>
+  <data name="Settings.Overlay.StartHidden" xml:space="preserve"><value>Khởi động ở trạng thái ẩn (mở bằng phím tắt hoặc Khay hệ thống)</value></data>
+  <data name="Settings.Overlay.AlwaysOnTop" xml:space="preserve"><value>Luôn giữ Overlay trên cùng</value></data>
+  <data name="Settings.Overlay.MiniMode" xml:space="preserve"><value>Sử dụng chế độ thu gọn (Mini Mode)</value></data>
+  <data name="Settings.Overlay.RememberPosition" xml:space="preserve"><value>Ghi nhớ vị trí Overlay trên màn hình</value></data>
+  <data name="Overlay.Status.Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Overlay.Status.Clicking" xml:space="preserve"><value>Đang click</value></data>
+  <data name="Overlay.Status.Paused" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Overlay.Status.Recording" xml:space="preserve"><value>Đang ghi</value></data>
+  <data name="Overlay.Status.RecordingPaused" xml:space="preserve"><value>Tạm dừng ghi</value></data>
+  <data name="Overlay.Status.PlayingMacro" xml:space="preserve"><value>Đang phát Macro</value></data>
+  <data name="Overlay.Status.PlaybackPaused" xml:space="preserve"><value>Tạm dừng phát</value></data>
+  <data name="Overlay.Status.Stopping" xml:space="preserve"><value>Đang dừng...</value></data>
+  <data name="Overlay.Mode.AutoClicker" xml:space="preserve"><value>Auto Clicker</value></data>
+  <data name="Overlay.Mode.Macro" xml:space="preserve"><value>Macro</value></data>
+  <data name="Overlay.Action.Start" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="Overlay.Action.Pause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Overlay.Action.Resume" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="Overlay.Action.Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Overlay.Action.Play" xml:space="preserve"><value>Phát</value></data>
+  <data name="Overlay.Action.Record" xml:space="preserve"><value>Ghi</value></data>
+  <data name="Overlay.Action.StopRecord" xml:space="preserve"><value>Dừng ghi</value></data>
+  <data name="Overlay.Action.Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Overlay.Action.Discard" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="Overlay.Recording.Unsaved" xml:space="preserve"><value>Bản ghi chưa lưu ({0} thao tác)</value></data>
+  <data name="Overlay.Hint.EmergencyStop" xml:space="preserve"><value>Nhấn F9 bất kỳ lúc nào để Dừng khẩn cấp.</value></data>
+  <data name="Tray.ShowMainWindow" xml:space="preserve"><value>Hiện cửa sổ chính</value></data>
+  <data name="Tray.ShowOverlay" xml:space="preserve"><value>Hiện Overlay</value></data>
+  <data name="Tray.HideOverlay" xml:space="preserve"><value>Ẩn Overlay</value></data>
+  <data name="Tray.StartResume" xml:space="preserve"><value>Bắt đầu / Tiếp tục</value></data>
+  <data name="Tray.Pause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Tray.StopAutomation" xml:space="preserve"><value>Dừng tự động hóa</value></data>
+  <data name="Tray.StartRecording" xml:space="preserve"><value>Bắt đầu ghi Macro</value></data>
+  <data name="Tray.Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Thoát AutoClicker</value></data>
   <data name="Hotkeys.Unassigned" xml:space="preserve"><value>Chưa gán</value></data>
   <data name="Hotkeys.Status.Registered" xml:space="preserve"><value>Đang hoạt động</value></data>
   <data name="Hotkeys.Status.Unassigned" xml:space="preserve"><value>Chưa gán</value></data>

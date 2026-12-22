@@ -21,6 +21,7 @@ public sealed class HotkeyManager : IHotkeyManager
     private readonly IAutomationController _controller;
     private readonly ILogger<HotkeyManager> _logger;
     private readonly SynchronizationContext? _uiContext;
+    private readonly Action<HotkeyAction>? _customActionHandler;
     private readonly object _sync = new();
     private readonly Slot[] _slots;
     private readonly int[] _armed = new int[Actions.Length];
@@ -32,12 +33,14 @@ public sealed class HotkeyManager : IHotkeyManager
         IHotkeyRegistrar registrar,
         IAutomationController controller,
         ILogger<HotkeyManager> logger,
-        SynchronizationContext? uiContext = null)
+        SynchronizationContext? uiContext = null,
+        Action<HotkeyAction>? customActionHandler = null)
     {
         _registrar = registrar;
         _controller = controller;
         _logger = logger;
         _uiContext = uiContext;
+        _customActionHandler = customActionHandler;
         _slots = Actions.Select(action => new Slot(action)).ToArray();
         _registrar.HotkeyPressed += OnHotkeyPressed;
     }
@@ -478,6 +481,10 @@ public sealed class HotkeyManager : IHotkeyManager
             else if (action == HotkeyAction.PauseResume)
             {
                 _controller.TogglePauseResume();
+            }
+            else
+            {
+                _customActionHandler?.Invoke(action);
             }
         }
         catch (Exception exception)

@@ -2,6 +2,29 @@
 
 All notable changes to **AutoClicker** will be documented in this file.
 
+## [1.1.0] — Overlay, Background Tray Mode, Extended Hotkeys & UX Improvements
+
+Portable Self-Contained x64 release on .NET 10 / WPF (`net10.0-windows`) for Windows 10/11 x64.
+
+### Added
+- **Compact Floating Overlay Widget:** Borderless theme-aware floating control panel supporting both **Auto Clicker** and **Macro** (Playback, Quick Macro Selector via `ListSummaries()`, and Recording with explicit Save/Discard completion flow), Always on Top (`Pin`), compact **Mini Mode**, live **Opacity** control (`0.35–1.0`), `StartHidden` / `Enabled` startup preferences, and remembered screen coordinates with multi-monitor / off-screen position recovery.
+- **System Tray & Background Mode:** Single notification-area icon with localized English/Vietnamese context menu (`Show Main Window`, `Show/Hide Overlay`, `Start / Resume`, `Pause`, `Stop Automation`, `Start Recording`, `Settings`, `Exit AutoClicker`), `MainWindow` close-to-hide behavior, background global hotkey execution, and idempotent shutdown with held-input release backstop.
+- **Extended Global Hotkeys & Chord Suppression:** Added configurable global shortcuts for Macro Playback Start/Stop (`Ctrl + Alt + P`), Macro Playback Pause/Resume (`Ctrl + Alt + Space`), Macro Recording Toggle (`Ctrl + Alt + R`), and Overlay Show/Hide (`Ctrl + Alt + O`), conflict-safe legacy `settings.json` migration, dynamic shortcut badges/tooltips on action controls, and stateful `HotkeyRecordingFilter` suppression so active hotkey chords (including modifiers) do not leak into recorded macros.
+- **On-Demand Macro `Next step` Stepping:** Enabled single-action stepping (`Next step`) whenever macro playback is paused—including sessions started in continuous playback—with Resume back to continuous playback.
+- **Persistent Profiles & Application Settings:** Atomic JSON persistence for `settings.json` and per-profile configurations under `profiles\`, with bounded transient I/O retry and UI-thread-safe ViewModel hydration.
+
+### Changed
+- Renamed the primary user-facing `Dashboard` / `Tổng quan` navigation page to **Auto Click**, moved live **Statistics** above Click Settings, added invalid-field border highlighting with automatic scroll/focus/selection, and clarified English/Vietnamese control descriptions.
+- Removed the duplicated Global Hotkeys editor from `Settings` (retaining the dedicated `Hotkeys` page) and hid `Advanced` from user-facing sidebar navigation while preserving profile JSON backward compatibility.
+- Improved Dark and Light theme contrast with semantic `Brush.AccentForeground`, `Brush.Error`, `Brush.Warning`, shared button styles on `About` and `OverlayWindow`, and distinct pressed states.
+- Updated centralized version metadata to `1.1.0` in `Directory.Build.props`.
+
+### Fixed
+- Fixed `AutomationSessionGate` mutual exclusion so macro recording and automation/playback sessions cannot overlap concurrently.
+- Fixed shutdown timeout edge case by adding a deterministic `IHeldInputReleaser.ReleaseAll()` backstop if `EmergencyStopAsync()` times out during application exit.
+- Fixed `ProfileCoordinator` background-thread ViewModel hydration crash, stale flush-error state, and error-status mapping during profile switches.
+- Fixed startup Dependency Injection cycle between `DashboardViewModel` and `IHotkeyManager`, removed a duplicate `Floating Overlay` section in `SettingsView`, and fixed `Effective interval: —` em-dash encoding when interval input is invalid.
+
 ## [1.0.0] — Initial Public Release
 
 Initial open-source Portable Self-Contained x64 release built from completed Phases 1–3 on .NET 10 / WPF (`net10.0-windows`) for Windows 10/11 x64.

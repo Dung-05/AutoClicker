@@ -434,16 +434,16 @@
   <data name="Settings.Persistence.LoadError" xml:space="preserve"><value>Không thể tải cài đặt đã lưu. Đang dùng mặc định cho phiên này và giữ nguyên tệp hiện có.</value></data>
   <data name="Settings.Persistence.SaveError" xml:space="preserve"><value>Không thể lưu thay đổi cài đặt. Phiên hiện tại vẫn hoạt động, nhưng thay đổi có thể không được lưu sau khi đóng.</value></data>
   <data name="Settings.Reset.Title" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="Settings.Reset.Description" xml:space="preserve"><value>Khôi phục giao diện Sáng, ngôn ngữ Tiếng Anh và phím tắt mặc định. Các macro đã lưu và cơ sở dữ liệu sẽ không bị ảnh hưởng.</value></data>
+  <data name="Settings.Reset.Description" xml:space="preserve"><value>Khôi phục giao diện Sáng, ngôn ngữ Tiếng Anh, cài đặt Overlay mặc định và các phím tắt toàn cục mặc định. Các hồ sơ Auto Click, macro đã lưu và cơ sở dữ liệu sẽ không bị ảnh hưởng.</value></data>
   <data name="Settings.Reset.Button" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Chỉ tùy chọn ứng dụng và phím tắt toàn cục sẽ được đặt lại về mặc định (Sáng, Tiếng Anh, = và F9). Tiếp tục?</value></data>
+  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Chỉ các tùy chọn ứng dụng (giao diện Sáng, ngôn ngữ Tiếng Anh, cài đặt Overlay) và phím tắt toàn cục mặc định sẽ được đặt lại. Các hồ sơ Auto Click, macro đã lưu và cơ sở dữ liệu sẽ không bị xóa. Tiếp tục?</value></data>
   <data name="Settings.Reset.ConfirmButton" xml:space="preserve"><value>Xác nhận đặt lại</value></data>
   <data name="Settings.Reset.CancelButton" xml:space="preserve"><value>Hủy</value></data>
   <data name="Settings.Reset.Success" xml:space="preserve"><value>Đã khôi phục cài đặt ứng dụng về mặc định.</value></data>
   <data name="Settings.Reset.PartialHotkeyError" xml:space="preserve"><value>Quá trình đặt lại chưa hoàn tất vì không thể đăng ký một hoặc nhiều phím tắt mặc định. Các phím tắt đang hoạt động đã được giữ lại khi có thể.</value></data>
   <data name="Settings.Reset.CriticalEmergencyError" xml:space="preserve"><value>Nghiêm trọng: Không thể đăng ký Dừng khẩn cấp mặc định (F9) và không thể khôi phục phím tắt Dừng khẩn cấp trước đó. Hãy gán lại Dừng khẩn cấp ngay.</value></data>
   <data name="Settings.Reset.SaveError" xml:space="preserve"><value>Đã đặt lại cài đặt cho phiên này, nhưng không thể lưu xuống đĩa.</value></data>
-  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Tạo, chuyển đổi, đổi tên, nhân bản và quản lý các hồ sơ tự động hóa.</value></data>
+  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Quản lý nhiều bộ cấu hình khác nhau dành cho tính năng Auto Click. Bạn có thể tạo, tùy chỉnh và chuyển đổi giữa các hồ sơ mà không cần thiết lập lại các thông số click mỗi lần sử dụng.</value></data>
   <data name="Profiles.Summary.ActiveLabel" xml:space="preserve"><value>Hồ sơ đang dùng</value></data>
   <data name="Profiles.Summary.DefaultLabel" xml:space="preserve"><value>Hồ sơ mặc định</value></data>
   <data name="Profiles.Create.SectionTitle" xml:space="preserve"><value>Tạo hồ sơ mới</value></data>
@@ -474,7 +474,7 @@
   <data name="Profiles.Error.NotFound" xml:space="preserve"><value>Không tìm thấy hồ sơ đã chọn.</value></data>
   <data name="Profiles.Error.CannotDeleteLast" xml:space="preserve"><value>Không thể xóa hồ sơ cuối cùng còn lại.</value></data>
   <data name="Profiles.Error.PersistenceFailed" xml:space="preserve"><value>Không thể lưu hoặc cập nhật tệp hồ sơ trên đĩa.</value></data>
-  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Cài đặt ở Trang chính hoặc Nâng cao đang có giá trị không hợp lệ. Hãy sửa trước khi chuyển hồ sơ.</value></data>
+  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Cài đặt Auto Click hiện tại đang có giá trị không hợp lệ. Hãy sửa trước khi chuyển hồ sơ.</value></data>
   <data name="Profiles.Error.HydrationFailed" xml:space="preserve"><value>Không thể áp dụng hồ sơ đã chọn lên giao diện. Đã khôi phục cài đặt trước đó.</value></data>
   <data name="Sidebar.ActiveProfile" xml:space="preserve"><value>Hồ sơ đang dùng</value></data>
 </root>

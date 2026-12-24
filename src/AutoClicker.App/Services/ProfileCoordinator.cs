@@ -487,6 +487,7 @@ public sealed class ProfileCoordinator : IDisposable
             ThrowIfDisposed();
 
             AutomationProfile? source;
+            string[] existingNames;
             try
             {
                 lock (_sync)
@@ -494,6 +495,7 @@ public sealed class ProfileCoordinator : IDisposable
                     source = sourceProfileId == _activeProfileId
                         ? _currentProfile
                         : _profiles.FirstOrDefault(p => p.Id == sourceProfileId);
+                    existingNames = _profiles.Select(p => p.Name).ToArray();
                 }
 
                 source ??= _store.LoadProfile(sourceProfileId);
@@ -509,7 +511,7 @@ public sealed class ProfileCoordinator : IDisposable
                 return ProfileOperationResult.Fail(ProfileOperationStatus.NotFound);
             }
 
-            var duplicateName = newName ?? BuildCopyName(source.Name);
+            var duplicateName = newName ?? BuildCopyName(source.Name, existingNames);
             var now = _time.GetUtcNow();
             AutomationProfile copy;
             try
@@ -1264,17 +1266,31 @@ public sealed class ProfileCoordinator : IDisposable
         OperationFailed?.Invoke(this, ex);
     }
 
-    private static string BuildCopyName(string baseName)
+    internal static string BuildCopyName(string baseName, IEnumerable<string>? existingNames = null)
     {
-        const string suffix = " (Copy)";
-        var maxBase = AutomationProfile.MaxNameLength - suffix.Length;
-        var trimmed = baseName.Trim();
-        if (trimmed.Length > maxBase)
-        {
-            trimmed = trimmed[..maxBase].TrimEnd();
-        }
+        var taken = new HashSet<string>(
+            (existingNames ?? Array.Empty<string>()).Select(n => n.Trim()),
+            StringComparer.OrdinalIgnoreCase);
 
-        return $"{trimmed}{suffix}";
+        var trimmed = (baseName ?? string.Empty).Trim();
+
+        for (var copyNumber = 1; ; copyNumber++)
+        {
+            var suffix = copyNumber == 1 ? " (Copy)" : $" (Copy {copyNumber})";
+            var maxBase = AutomationProfile.MaxNameLength - suffix.Length;
+            var prefix = trimmed.Length > maxBase
+                ? trimmed[..Math.Max(0, maxBase)].TrimEnd()
+                : trimmed;
+
+            var candidate = prefix.Length == 0
+                ? suffix.TrimStart()
+                : $"{prefix}{suffix}";
+
+            if (!taken.Contains(candidate))
+            {
+                return candidate;
+            }
+        }
     }
 }
 

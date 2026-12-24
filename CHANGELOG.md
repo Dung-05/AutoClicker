@@ -2,6 +2,19 @@
 
 All notable changes to **AutoClicker** will be documented in this file.
 
+## [1.1.1] — Profile UX, Localization & Duplicate Naming Improvements
+
+Maintenance release focused on Profile UX clarity, localization accuracy, and collision-safe profile duplication.
+
+### Changed
+- **Profile UX & Localization Clarity:** Clarified the Profiles page subtitle (`Profiles.Page.Subtitle`) in English and Vietnamese (using consistent Vietnamese *"hồ sơ"* terminology) to explain that Profiles manage reusable Auto Click configurations.
+- **Profile Validation Wording:** Updated `Profiles.Error.InvalidInput` in English and Vietnamese to refer to current Auto Click settings instead of obsolete Dashboard/Advanced labels.
+- **Settings Reset Wording:** Clarified `Settings.Reset.Description` and `Settings.Reset.ConfirmPrompt` in English and Vietnamese to explicitly state that Reset to Defaults restores Light theme, English language, default Overlay settings, and default global hotkeys while leaving saved Auto Click profiles, macros, and databases unaffected.
+
+### Fixed
+- **Sequential Collision-Safe Duplicate Profile Naming:** Improved `ProfileCoordinator.BuildCopyName` (Option A) so duplicating a profile generates sequential, case-insensitively unique names (`Default (Copy)`, `Default (Copy 2)`, `Default (Copy 3)`, ...) while preserving existing profile IDs/settings and respecting the 80-character maximum name length (including multi-digit suffixes).
+- **Duplicate Naming Test Coverage:** Added focused unit tests in `ProfileCoordinatorTests` covering sequential numbering, case-insensitive collisions, Option A copy-suffix sources, manual copy names, 80-character multi-digit truncation (`(Copy 10)` -> `(Copy 11)`), and on-disk persistence verification.
+
 ## [1.1.0] — Overlay, Background Tray Mode, Extended Hotkeys & UX Improvements
 
 Portable Self-Contained x64 release on .NET 10 / WPF (`net10.0-windows`) for Windows 10/11 x64.

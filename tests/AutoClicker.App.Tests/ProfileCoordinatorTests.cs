@@ -825,4 +825,133 @@ public sealed class ProfileCoordinatorTests : IDisposable
         // Dispose after failed shutdown flush completes cleanly without throwing
         coordinator.Dispose();
     }
+
+    [Fact]
+    public async Task DuplicateProfile_SequentialAndCaseInsensitive_IncrementsCopySuffixAndPreservesData()
+    {
+        var (coordinator, store, _, _, dashboard, advanced, settings, hotkeys, _) = CreateHarness(Path.Combine(_tempDir, "dup-seq"));
+        using var _ = coordinator;
+        using var __ = dashboard;
+        using var ___ = advanced;
+        using var ____ = settings;
+        using var _____ = hotkeys;
+
+        coordinator.Initialize();
+        var defaultId = coordinator.ActiveProfileId;
+        dashboard.Milliseconds = "275";
+        dashboard.SelectedButton = MouseButton.Right;
+        await coordinator.FlushAsync();
+
+        var originalBefore = store.LoadProfile(defaultId)!;
+
+        // First three sequential duplicates: (Copy), (Copy 2), (Copy 3)
+        var copy1 = coordinator.DuplicateProfile(defaultId);
+        var copy2 = coordinator.DuplicateProfile(defaultId);
+        var copy3 = coordinator.DuplicateProfile(defaultId);
+
+        Assert.True(copy1.Succeeded);
+        Assert.True(copy2.Succeeded);
+        Assert.True(copy3.Succeeded);
+        Assert.Equal("Default (Copy)", copy1.Profile!.Name);
+        Assert.Equal("Default (Copy 2)", copy2.Profile!.Name);
+        Assert.Equal("Default (Copy 3)", copy3.Profile!.Name);
+
+        // Case-insensitive collision detection skips existing differently-cased copy name
+        var seededUpper = await coordinator.CreateProfileAsync("DEFAULT (COPY 4)");
+        Assert.True(seededUpper.Succeeded);
+        await coordinator.SwitchProfileAsync(defaultId);
+
+        var copy5 = coordinator.DuplicateProfile(defaultId);
+        Assert.True(copy5.Succeeded);
+        Assert.Equal("Default (Copy 5)", copy5.Profile!.Name);
+
+        // Existing IDs and copied Basic/Advanced data remain intact and distinct
+        var distinctIds = new[] { defaultId, copy1.Profile.Id, copy2.Profile.Id, copy3.Profile.Id, copy5.Profile.Id }.Distinct().Count();
+        Assert.Equal(5, distinctIds);
+        Assert.Equal(originalBefore.Basic, copy1.Profile.Basic);
+        Assert.Equal(originalBefore.Advanced, copy1.Profile.Advanced);
+        Assert.Equal(originalBefore.Basic, store.LoadProfile(defaultId)!.Basic);
+        Assert.Equal("Default", store.LoadProfile(defaultId)!.Name);
+    }
+
+    [Fact]
+    public async Task DuplicateProfile_SourceWithCopySuffix_FollowsOptionAAndManualNameStillWorks()
+    {
+        var (coordinator, _, _, _, dashboard, advanced, settings, hotkeys, _) = CreateHarness(Path.Combine(_tempDir, "dup-option-a"));
+        using var _ = coordinator;
+        using var __ = dashboard;
+        using var ___ = advanced;
+        using var ____ = settings;
+        using var _____ = hotkeys;
+
+        coordinator.Initialize();
+        var defaultId = coordinator.ActiveProfileId;
+
+        var firstCopy = coordinator.DuplicateProfile(defaultId);
+        Assert.True(firstCopy.Succeeded);
+        Assert.Equal("Default (Copy)", firstCopy.Profile!.Name);
+
+        // Option A: duplicating "Default (Copy)" appends " (Copy)", then " (Copy 2)" on collision
+        var copyOfCopy1 = coordinator.DuplicateProfile(firstCopy.Profile.Id);
+        var copyOfCopy2 = coordinator.DuplicateProfile(firstCopy.Profile.Id);
+
+        Assert.True(copyOfCopy1.Succeeded);
+        Assert.True(copyOfCopy2.Succeeded);
+        Assert.Equal("Default (Copy) (Copy)", copyOfCopy1.Profile!.Name);
+        Assert.Equal("Default (Copy) (Copy 2)", copyOfCopy2.Profile!.Name);
+        Assert.Equal("Default (Copy)", coordinator.Profiles.Single(p => p.Id == firstCopy.Profile.Id).Name);
+
+        // Existing manual newName behavior remains unchanged
+        var manual = coordinator.DuplicateProfile(defaultId, "Custom Copy Name");
+        Assert.True(manual.Succeeded);
+        Assert.Equal("Custom Copy Name", manual.Profile!.Name);
+    }
+
+    [Fact]
+    public async Task DuplicateProfile_LongNameAndMultiDigitSuffix_StaysWithinMaxLengthAndValid()
+    {
+        var (coordinator, store, _, _, dashboard, advanced, settings, hotkeys, _) = CreateHarness(Path.Combine(_tempDir, "dup-long-multi"));
+        using var _ = coordinator;
+        using var __ = dashboard;
+        using var ___ = advanced;
+        using var ____ = settings;
+        using var _____ = hotkeys;
+
+        coordinator.Initialize();
+        var longName = new string('A', AutomationProfile.MaxNameLength);
+        var created = await coordinator.CreateProfileAsync(longName);
+        Assert.True(created.Succeeded);
+
+        // Create 11 duplicates to exercise single-digit, "(Copy 10)", and collision with "(Copy 10)" -> "(Copy 11)"
+        var names = new List<string>();
+        for (var i = 0; i < 11; i++)
+        {
+            var dup = coordinator.DuplicateProfile(created.Profile!.Id);
+            Assert.True(dup.Succeeded);
+            Assert.InRange(dup.Profile!.Name.Length, 1, AutomationProfile.MaxNameLength);
+            var validated = dup.Profile.NormalizeAndValidate();
+            Assert.Equal(dup.Profile.Name, validated.Name);
+
+            var persisted = store.LoadProfile(dup.Profile.Id);
+            Assert.NotNull(persisted);
+            Assert.Equal(dup.Profile.Name, persisted!.Name);
+            Assert.InRange(persisted.Name.Length, 1, AutomationProfile.MaxNameLength);
+
+            names.Add(dup.Profile.Name);
+        }
+
+        Assert.Equal(11, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.EndsWith(" (Copy)", names[0], StringComparison.Ordinal);
+        Assert.EndsWith(" (Copy 2)", names[1], StringComparison.Ordinal);
+        Assert.EndsWith(" (Copy 10)", names[9], StringComparison.Ordinal);
+        Assert.EndsWith(" (Copy 11)", names[10], StringComparison.Ordinal);
+
+        // Truncation + TrimEnd with interior spaces never produces empty or double-spaced invalid candidates
+        var spacedBase = "X" + new string(' ', 75) + "Y";
+        var builtFromSpaced = ProfileCoordinator.BuildCopyName(spacedBase, [spacedBase]);
+        Assert.Equal("X (Copy)", builtFromSpaced);
+
+        var builtFromWhitespace = ProfileCoordinator.BuildCopyName("   ", ["(Copy)"]);
+        Assert.Equal("(Copy 2)", builtFromWhitespace);
+    }
 }

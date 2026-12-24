@@ -434,16 +434,16 @@
   <data name="Settings.Persistence.LoadError" xml:space="preserve"><value>Could not load saved settings. Session defaults are active and the existing file was left unchanged.</value></data>
   <data name="Settings.Persistence.SaveError" xml:space="preserve"><value>Could not save settings changes. Your current session remains active, but changes may not persist after closing.</value></data>
   <data name="Settings.Reset.Title" xml:space="preserve"><value>Reset to Defaults</value></data>
-  <data name="Settings.Reset.Description" xml:space="preserve"><value>Restore Light theme, English language, and default global hotkeys. Saved macros and databases are not affected.</value></data>
+  <data name="Settings.Reset.Description" xml:space="preserve"><value>Restore Light theme, English language, default Overlay settings, and default global hotkeys. Saved Auto Click profiles, macros, and databases are not affected.</value></data>
   <data name="Settings.Reset.Button" xml:space="preserve"><value>Reset to Defaults</value></data>
-  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Only application preferences and global hotkeys will be reset to defaults (Light, English, =, and F9). Continue?</value></data>
+  <data name="Settings.Reset.ConfirmPrompt" xml:space="preserve"><value>Only application preferences (Light theme, English language, Overlay settings) and default global hotkeys will be reset. Saved Auto Click profiles, macros, and databases will not be deleted. Continue?</value></data>
   <data name="Settings.Reset.ConfirmButton" xml:space="preserve"><value>Confirm Reset</value></data>
   <data name="Settings.Reset.CancelButton" xml:space="preserve"><value>Cancel</value></data>
   <data name="Settings.Reset.Success" xml:space="preserve"><value>Application settings were reset to defaults.</value></data>
   <data name="Settings.Reset.PartialHotkeyError" xml:space="preserve"><value>Settings reset was incomplete because one or more default hotkeys could not be registered. Existing active shortcuts were preserved where possible.</value></data>
   <data name="Settings.Reset.CriticalEmergencyError" xml:space="preserve"><value>Critical: Default Emergency Stop (F9) could not be registered and the previous Emergency Stop shortcut could not be restored. Rebind Emergency Stop immediately.</value></data>
   <data name="Settings.Reset.SaveError" xml:space="preserve"><value>Settings were reset for this session, but could not be saved to disk.</value></data>
-  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Create, switch, rename, duplicate, and manage automation profiles.</value></data>
+  <data name="Profiles.Page.Subtitle" xml:space="preserve"><value>Manage different configurations for Auto Click. Create, customize and switch between profiles without having to reconfigure your click settings each time.</value></data>
   <data name="Profiles.Summary.ActiveLabel" xml:space="preserve"><value>Active Profile</value></data>
   <data name="Profiles.Summary.DefaultLabel" xml:space="preserve"><value>Default Profile</value></data>
   <data name="Profiles.Create.SectionTitle" xml:space="preserve"><value>Create Profile</value></data>
@@ -474,7 +474,7 @@
   <data name="Profiles.Error.NotFound" xml:space="preserve"><value>The selected profile could not be found.</value></data>
   <data name="Profiles.Error.CannotDeleteLast" xml:space="preserve"><value>The last remaining profile cannot be deleted.</value></data>
   <data name="Profiles.Error.PersistenceFailed" xml:space="preserve"><value>Could not save or update profile files on disk.</value></data>
-  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Current Dashboard or Advanced settings contain invalid values. Fix them before switching profiles.</value></data>
+  <data name="Profiles.Error.InvalidInput" xml:space="preserve"><value>Current Auto Click settings contain invalid values. Fix them before switching profiles.</value></data>
   <data name="Profiles.Error.HydrationFailed" xml:space="preserve"><value>Could not apply the selected profile to the UI. Previous settings were restored.</value></data>
   <data name="Sidebar.ActiveProfile" xml:space="preserve"><value>Active Profile</value></data>
 </root>

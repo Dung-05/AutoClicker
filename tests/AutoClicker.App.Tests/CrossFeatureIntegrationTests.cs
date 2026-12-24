@@ -307,7 +307,7 @@ public sealed class CrossFeatureIntegrationTests : IDisposable
             host1.Dashboard.Milliseconds = "350";
             host1.Dashboard.SelectedButton = MouseButton.Right;
             host1.Dashboard.ClickCountText = "42";
-            host1.Dashboard.IsInfinite = true;
+            host1.Dashboard.IsInfinite = false;
             host1.Advanced.SelectedRepeat = RepeatMode.Count;
             host1.Advanced.RepeatCountText = "7";
             host1.Advanced.SequenceEditor.LoadSteps([
@@ -321,7 +321,7 @@ public sealed class CrossFeatureIntegrationTests : IDisposable
             Assert.Equal("100", host1.Dashboard.Milliseconds);
             Assert.Equal(MouseButton.Left, host1.Dashboard.SelectedButton);
             Assert.Equal("10", host1.Dashboard.ClickCountText);
-            Assert.False(host1.Dashboard.IsInfinite);
+            Assert.True(host1.Dashboard.IsInfinite);
             Assert.Equal(RepeatMode.Once, host1.Advanced.SelectedRepeat);
             Assert.Empty(host1.Advanced.SequenceEditor.Steps);
             Assert.Equal(savesBeforeSwitch + 1, host1.ProfileStore.SaveProfileCalls);
@@ -331,7 +331,7 @@ public sealed class CrossFeatureIntegrationTests : IDisposable
             Assert.Equal("350", host1.Dashboard.Milliseconds);
             Assert.Equal(MouseButton.Right, host1.Dashboard.SelectedButton);
             Assert.Equal("42", host1.Dashboard.ClickCountText);
-            Assert.True(host1.Dashboard.IsInfinite);
+            Assert.False(host1.Dashboard.IsInfinite);
             Assert.Equal(RepeatMode.Count, host1.Advanced.SelectedRepeat);
             Assert.Equal("7", host1.Advanced.RepeatCountText);
             Assert.Single(host1.Advanced.SequenceEditor.Steps);
@@ -350,7 +350,7 @@ public sealed class CrossFeatureIntegrationTests : IDisposable
         Assert.Equal("350", host2.Dashboard.Milliseconds);
         Assert.Equal(MouseButton.Right, host2.Dashboard.SelectedButton);
         Assert.Equal("42", host2.Dashboard.ClickCountText);
-        Assert.True(host2.Dashboard.IsInfinite);
+        Assert.False(host2.Dashboard.IsInfinite);
         Assert.Equal(RepeatMode.Count, host2.Advanced.SelectedRepeat);
         Assert.Equal("7", host2.Advanced.RepeatCountText);
         Assert.Single(host2.Advanced.SequenceEditor.Steps);

@@ -74,11 +74,26 @@ public sealed class DashboardViewModelTests
     }
 
     [Fact]
+    public void FreshViewModel_DefaultsRepeatUntilStoppedToTrue()
+    {
+        var (vm, engine, _) = Create();
+
+        Assert.True(vm.IsInfinite);
+        Assert.False(vm.IsCountEditable);
+
+        vm.StartCommand.Execute(null);
+
+        Assert.NotNull(engine.Started);
+        Assert.Null(engine.Started!.ClickCount);
+    }
+
+    [Fact]
     public void Start_UsesEnteredSettings()
     {
         var (vm, engine, _) = Create();
         vm.Seconds = "2";
         vm.Milliseconds = "500";
+        vm.IsInfinite = false;
         vm.ClickCountText = "7";
         vm.SelectedButton = MouseButton.Right;
         vm.SelectedClickType = ClickType.Double;

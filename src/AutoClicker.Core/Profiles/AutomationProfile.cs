@@ -22,7 +22,7 @@ public sealed record BasicClickProfileSettings
 
     public int ClickCount { get; init; } = 10;
 
-    public bool IsInfinite { get; init; }
+    public bool IsInfinite { get; init; } = true;
 
     public ClickPositionMode PositionMode { get; init; } = ClickPositionMode.CurrentCursor;
 

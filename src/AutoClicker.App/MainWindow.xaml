@@ -11,6 +11,10 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource Brush.WindowBackground}">
     <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AutoClicker.App;component/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
             <views:DashboardView />
         </DataTemplate>
@@ -68,6 +72,7 @@
                 </Border>
             </StackPanel>
         </DataTemplate>
+        </ResourceDictionary>
     </Window.Resources>
 
     <Grid>
@@ -194,10 +199,14 @@
                     AutomationProperties.AutomationId="EmergencyWarningBanner">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
-                        <Button Margin="0,0,8,0" Padding="12,5" Content="{Binding Notifications[Banner.Retry]}"
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,8,0" Padding="12,5" FontSize="13"
+                                Content="{Binding Notifications[Banner.Retry]}"
                                 Command="{Binding Notifications.RetryEmergencyCommand}"
                                 AutomationProperties.AutomationId="EmergencyRetryButton" />
-                        <Button Padding="12,5" Content="{Binding Notifications[Banner.ChooseKey]}"
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="12,5" FontSize="13"
+                                Content="{Binding Notifications[Banner.ChooseKey]}"
                                 Command="{Binding Notifications.ChooseKeyCommand}"
                                 AutomationProperties.AutomationId="EmergencyChooseKeyButton" />
                     </StackPanel>
@@ -210,7 +219,9 @@
                     Visibility="{Binding MacroRecorder.IsIndicatorVisible, Converter={StaticResource BoolToVisibility}}"
                     AutomationProperties.AutomationId="RecordingIndicator">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Margin="12,0,0,0" Padding="12,5"
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="12,0,0,0" Padding="12,5" FontSize="13"
                             Content="{Binding MacroRecorder[Macro.Stop]}"
                             Command="{Binding MacroRecorder.StopRecordingCommand}"
                             AutomationProperties.AutomationId="IndicatorStopButton" />
@@ -224,10 +235,14 @@
                     Visibility="{Binding Notifications.HasNotice, Converter={StaticResource BoolToVisibility}}"
                     AutomationProperties.AutomationId="NoticeBanner">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Margin="12,0,0,0" Padding="12,5"
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="12,0,0,0" Padding="12,5" FontSize="13"
                             Content="{Binding Notifications[Banner.Dismiss]}"
-                            Command="{Binding Notifications.DismissCommand}" />
-                    <TextBlock Text="{Binding Notifications.NoticeText}" Foreground="White"
+                            Command="{Binding Notifications.DismissCommand}"
+                            AutomationProperties.AutomationId="NoticeDismissButton" />
+                    <TextBlock Text="{Binding Notifications.NoticeText}"
+                               Foreground="{DynamicResource Brush.AccentForeground}"
                                FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"
                                AutomationProperties.AutomationId="NoticeText" />
                 </DockPanel>

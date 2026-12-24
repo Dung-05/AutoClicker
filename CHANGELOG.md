@@ -2,6 +2,21 @@
 
 All notable changes to **AutoClicker** will be documented in this file.
 
+## [1.1.12] — UI Polish, Theme-Aware ToolTips & Default Settings
+
+UI polish release addressing Dark Mode readability, global ToolTip theming and wrapping, Auto Click defaults, and Settings clarity.
+
+### Changed
+- **Default `Repeat until stopped` Enabled:** Fresh and newly created default Auto Click configurations now enable `Repeat until stopped` (`IsInfinite = true`) by default while preserving existing saved user preferences (including profiles saved with `isInfinite: false`).
+- **Auto Click Subtitle Typography:** Standardized the Auto Click page subtitle using shared `PageSubtitleStyle` (`FontSize="15"`) to match Settings, Profiles, Hotkeys, Macro Recorder, and About.
+- **Mini Mode Clarification:** Added localized English and Vietnamese explanatory hint text and tooltip (`Settings.Overlay.MiniModeHint`) beneath `Use compact Mini Mode` describing how Mini Mode collapses the floating Overlay into a compact control strip.
+- **Settings Subtitle Correction:** Updated `Settings.Page.Subtitle` in English and Vietnamese to describe appearance, language, and Floating Overlay preferences without referencing removed global hotkey settings.
+
+### Fixed
+- **Dark Mode Notification Banner Contrast:** Styled all notification banner action buttons (`EmergencyRetryButton`, `EmergencyChooseKeyButton`, `IndicatorStopButton`, `NoticeDismissButton`) with the shared theme-aware `SecondaryButtonStyle` and bound `NoticeText` to `Brush.AccentForeground` for clear contrast in Light and Dark themes.
+- **Global Theme-Aware ToolTips & Wrapping:** Added an application-wide implicit `ToolTip` style (`Styles/ToolTip.xaml`) using `DynamicResource` theme brushes (`Brush.PopupBackground`, `Brush.TextPrimary`, `Brush.Border`), `Padding="10,6"`, `MaxWidth="340"`, and text wrapping so tooltips remain readable in Dark Mode and wrap cleanly without horizontal overflow.
+- **Regression Coverage:** Added `UiPolishRegressionTests` and updated default-profile tests covering theme contrast, ToolTip wrapping and runtime theme switching, default `Repeat until stopped` persistence, typography, and EN/VI localization parity.
+
 ## [1.1.1] — Profile UX, Localization & Duplicate Naming Improvements
 
 Maintenance release focused on Profile UX clarity, localization accuracy, and collision-safe profile duplication.

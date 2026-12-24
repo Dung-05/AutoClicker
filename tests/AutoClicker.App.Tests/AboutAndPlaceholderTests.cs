@@ -17,7 +17,7 @@ public sealed class AboutAndPlaceholderTests
         var vm = new AboutViewModel(localization, AppContext.BaseDirectory, _ => true);
 
         Assert.Equal("AutoClicker", vm.ProductName);
-        Assert.Equal("1.1.1", vm.Version);
+        Assert.Equal("1.1.12", vm.Version);
         Assert.Equal("Cao Thanh Dũng", vm.Developer);
         Assert.Equal("Copyright (c) 2026 Cao Thanh Dũng", vm.Copyright);
         Assert.Equal("MIT License", vm.LicenseValue);

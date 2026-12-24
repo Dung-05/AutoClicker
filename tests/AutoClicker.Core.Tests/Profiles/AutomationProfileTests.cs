@@ -22,7 +22,7 @@ public sealed class AutomationProfileTests
         Assert.Equal(ClickType.Single, profile.Basic.ClickType);
         Assert.Equal(TimeSpan.FromMilliseconds(100), profile.Basic.Interval);
         Assert.Equal(10, profile.Basic.ClickCount);
-        Assert.False(profile.Basic.IsInfinite);
+        Assert.True(profile.Basic.IsInfinite);
         Assert.Equal(ClickPositionMode.CurrentCursor, profile.Basic.PositionMode);
         Assert.Equal(new ScreenPoint(0, 0), profile.Basic.FixedPosition);
         Assert.True(profile.Basic.FollowCursor);

@@ -49,7 +49,7 @@ public sealed class DashboardViewModel : ObservableObject, IDashboardStarter, ID
     private string _clickCountText = "10";
     private string _positionX = "0";
     private string _positionY = "0";
-    private bool _isInfinite;
+    private bool _isInfinite = true;
     private bool _followCursor = true;
     private MouseButton _selectedButton = MouseButton.Left;
     private ClickType _selectedClickType = ClickType.Single;

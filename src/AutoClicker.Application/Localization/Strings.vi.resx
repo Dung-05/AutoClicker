@@ -218,6 +218,7 @@
   <data name="Settings.Overlay.StartHidden" xml:space="preserve"><value>Khởi động ở trạng thái ẩn (mở bằng phím tắt hoặc Khay hệ thống)</value></data>
   <data name="Settings.Overlay.AlwaysOnTop" xml:space="preserve"><value>Luôn giữ Overlay trên cùng</value></data>
   <data name="Settings.Overlay.MiniMode" xml:space="preserve"><value>Sử dụng chế độ thu gọn (Mini Mode)</value></data>
+  <data name="Settings.Overlay.MiniModeHint" xml:space="preserve"><value>Thu gọn cửa sổ Overlay nổi thành thanh điều khiển nhỏ gọn hiển thị trạng thái trực tiếp và các nút Bắt đầu, Tạm dừng, Dừng nhanh mà không chiếm nhiều diện tích màn hình.</value></data>
   <data name="Settings.Overlay.RememberPosition" xml:space="preserve"><value>Ghi nhớ vị trí Overlay trên màn hình</value></data>
   <data name="Overlay.Status.Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
   <data name="Overlay.Status.Clicking" xml:space="preserve"><value>Đang click</value></data>
@@ -423,7 +424,7 @@
   <data name="About.OpenThirdPartyNotices" xml:space="preserve"><value>Mở THIRD_PARTY_NOTICES.md</value></data>
   <data name="About.DocumentsUnavailable" xml:space="preserve"><value>Không tìm thấy một số tài liệu phát hành trong thư mục ứng dụng.</value></data>
   <data name="About.OpenFailed" xml:space="preserve"><value>Không thể mở {0}.</value></data>
-  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Quản lý giao diện, ngôn ngữ và phím tắt toàn cục.</value></data>
+  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Tùy chỉnh giao diện, ngôn ngữ và cài đặt Overlay nổi.</value></data>
   <data name="Settings.Section.Appearance" xml:space="preserve"><value>Giao diện</value></data>
   <data name="Settings.Section.AppearanceHint" xml:space="preserve"><value>Chọn chế độ Sáng hoặc Tối cho cửa sổ ứng dụng.</value></data>
   <data name="Settings.Section.Language" xml:space="preserve"><value>Ngôn ngữ</value></data>

@@ -218,6 +218,7 @@
   <data name="Settings.Overlay.StartHidden" xml:space="preserve"><value>Start Overlay hidden (show via hotkey or System Tray)</value></data>
   <data name="Settings.Overlay.AlwaysOnTop" xml:space="preserve"><value>Keep Overlay Always on Top</value></data>
   <data name="Settings.Overlay.MiniMode" xml:space="preserve"><value>Use compact Mini Mode</value></data>
+  <data name="Settings.Overlay.MiniModeHint" xml:space="preserve"><value>Collapse the floating Overlay into a compact control strip showing live status and quick Start, Pause, and Stop controls while using less screen space.</value></data>
   <data name="Settings.Overlay.RememberPosition" xml:space="preserve"><value>Remember Overlay screen position</value></data>
   <data name="Overlay.Status.Ready" xml:space="preserve"><value>Ready</value></data>
   <data name="Overlay.Status.Clicking" xml:space="preserve"><value>Clicking</value></data>
@@ -423,7 +424,7 @@
   <data name="About.OpenThirdPartyNotices" xml:space="preserve"><value>Open THIRD_PARTY_NOTICES.md</value></data>
   <data name="About.DocumentsUnavailable" xml:space="preserve"><value>Some local release documents were not found in the application directory.</value></data>
   <data name="About.OpenFailed" xml:space="preserve"><value>Could not open {0}.</value></data>
-  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Manage appearance, language, and global hotkey preferences.</value></data>
+  <data name="Settings.Page.Subtitle" xml:space="preserve"><value>Customize appearance, language, and Floating Overlay preferences.</value></data>
   <data name="Settings.Section.Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Settings.Section.AppearanceHint" xml:space="preserve"><value>Choose Light or Dark mode for the application window.</value></data>
   <data name="Settings.Section.Language" xml:space="preserve"><value>Language</value></data>

@@ -100,8 +100,15 @@
                     <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
                               Margin="0,10,0,0"
                               Content="{Binding [Settings.Overlay.MiniMode]}"
+                              ToolTip="{Binding [Settings.Overlay.MiniModeHint]}"
                               IsChecked="{Binding OverlayMiniMode, Mode=TwoWay}"
                               AutomationProperties.AutomationId="SettingsOverlayMiniModeCheckBox" />
+                    <TextBlock Margin="24,4,0,0"
+                               FontSize="12"
+                               Text="{Binding [Settings.Overlay.MiniModeHint]}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource Brush.TextSecondary}"
+                               AutomationProperties.AutomationId="SettingsOverlayMiniModeHintText" />
                     <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
                               Margin="0,10,0,0"
                               Content="{Binding [Settings.Overlay.RememberPosition]}"

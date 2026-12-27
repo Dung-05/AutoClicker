@@ -103,7 +103,7 @@
                                           ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
                                           TextElement.Foreground="{TemplateBinding Foreground}" />
                         <Border x:Name="FocusRing"
-                                BorderBrush="{DynamicResource Brush.Accent}"
+                                BorderBrush="{DynamicResource Brush.FocusRing}"
                                 BorderThickness="2"
                                 CornerRadius="6"
                                 IsHitTestVisible="False"

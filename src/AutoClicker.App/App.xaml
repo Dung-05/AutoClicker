@@ -4,10 +4,19 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <!-- Canonical merge order: active Theme tokens first, then shared control styles -->
                 <ResourceDictionary Source="Themes/Light.xaml" />
+                <ResourceDictionary Source="Styles/Controls.xaml" />
                 <ResourceDictionary Source="Styles/ComboBox.xaml" />
                 <ResourceDictionary Source="Styles/ToolTip.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Application-level implicit TextBlock style (kept at App scope so view-local
+                 Controls.xaml merges never shadow Button/ContentPresenter TextBlock foregrounds). -->
+            <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -1,10 +1,10 @@
 # AutoClicker
 
-**Version:** `1.1.12` (Portable Self-Contained x64)  
+**Version:** `1.2.0` (Portable Self-Contained x64)  
 **Platform:** Windows 10 / Windows 11 (x64)  
 **Status:** Open-source desktop application built with C#, WPF, and .NET 10.
 
-AutoClicker is a Windows desktop automation utility for timed mouse clicking, multi-step click sequences, global hotkeys, and macro recording, editing, and playback.
+AutoClicker is a Windows desktop automation utility for timed mouse clicking, global hotkeys, reusable click profiles, and macro recording, editing, and playback.
 
 ---
 
@@ -31,16 +31,18 @@ AutoClicker is a Windows desktop automation utility for timed mouse clicking, mu
 - **Profiles & Persistent Settings:**
   - Create, duplicate, rename, delete, set default, and switch Auto Click profiles (storing per-profile click configurations, with sequential collision-safe duplicate naming such as `(Copy)`, `(Copy 2)`, `(Copy 3)`).
   - Application-level preferences (Theme, Language, Overlay settings, and custom Hotkey bindings, with non-disableable Emergency Stop defaulting to `F9`) persist across restarts; **Reset to Defaults** restores these application preferences and default global hotkeys without deleting saved Auto Click profiles, macros, or databases.
-- **Localization & Themes:**
-  - Runtime switching between **English** and **Vietnamese** (`Strings.resx` / `Strings.vi.resx`).
-  - Runtime switching between **Light** and **Dark** themes.
+- **Localization, Themes & Accessibility:**
+  - Consistent semantic design system across all six user-facing pages (`Auto Click`, `Macro Recorder`, `Hotkeys`, `Profiles`, `Settings`, `About`), shared banners, and controls.
+  - Runtime switching between **English** and **Vietnamese** (`Strings.resx` / `Strings.vi.resx`) with text-expansion-safe layouts.
+  - Runtime switching between **Light** and **Dark** themes, plus automatic **Windows High Contrast** detection and live restoration via `SystemParameters.HighContrast` without restarting.
+  - Improved keyboard focus visibility (concentric focus indicators), responsive minimum `860×600` DIP layouts, and native WPF accessibility contracts.
 
 ---
 
 ## Requirements
 
 - **OS:** Windows 10 or Windows 11 (64-bit / x64).
-- **End-User Distribution:** Portable Self-Contained x64 ZIP (`AutoClicker-1.1.12-win-x64.zip`) for Windows 10/11 x64 — no separate .NET Desktop Runtime installation required.
+- **End-User Distribution:** Portable Self-Contained x64 ZIP (`AutoClicker-1.2.0-win-x64.zip`) for Windows 10/11 x64 — no separate .NET Desktop Runtime installation required.
 - **Development Build:** .NET 10 targeting packs / .NET SDK (`net10.0-windows` verified with .NET SDK `11.0.100`).
 
 ---
@@ -49,7 +51,7 @@ AutoClicker is a Windows desktop automation utility for timed mouse clicking, mu
 
 ### Portable Self-Contained x64 (Windows 10/11 x64)
 
-1. Obtain `AutoClicker-1.1.12-win-x64.zip` and verify its SHA-256 checksum against the accompanying `.sha256` file.
+1. Obtain `AutoClicker-1.2.0-win-x64.zip` and verify its SHA-256 checksum against the accompanying `.sha256` file.
 2. Extract the archive to a local folder (includes `AutoClicker.App.exe`, `portable.flag`, `README.md`, `LICENSE`, `CHANGELOG.md`, and `THIRD_PARTY_NOTICES.md`).
 3. Run `AutoClicker.App.exe` (no installer required; the portable package has passed documented functional verification on Windows x64, though the binary is unsigned and may trigger Windows SmartScreen warnings).
 

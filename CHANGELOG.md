@@ -2,6 +2,35 @@
 
 All notable changes to **AutoClicker** will be documented in this file.
 
+## [1.2.0] - 2026-12-28
+
+Major UI/UX redesign release establishing a cohesive semantic design system, Windows High Contrast support, improved keyboard accessibility, and polished native WPF layouts across all six shipped pages while preserving existing automation, hotkey, profile, macro, and settings compatibility.
+
+### Added
+- **Semantic Design System Foundation:** Standardized 28 semantic brush tokens across `Light.xaml`, `Dark.xaml`, and `HighContrast.xaml`, including dedicated recording tokens (`Brush.Recording`, `Brush.RecordingForeground`, `Brush.Banner.RecordingBg`) semantically separated from error states, plus shared `ThemedSliderStyle`, `ThemedProgressBarStyle`, `ThemedListBoxStyle`, `InsetPanelStyle`, and semantic inline callout styles.
+- **Windows High Contrast Support:** Added `Themes/HighContrast.xaml` mapped to `SystemColors` resources and live `SystemParameters.HighContrast` / `StaticPropertyChanged` detection in `ThemeService`, automatically switching into High Contrast and restoring the user's previous Light/Dark theme without restarting.
+- **Regression Test Coverage:** Added `DesignSystemFoundationTests` (28-token parity across Light, Dark, and High Contrast) and `MainShellRedesignTests` (concentric navigation focus-ring structure and primary-button nested `TextBlock` WCAG contrast verification).
+
+### Changed
+- **Main Shell & Navigation Redesign:** Polished `MainWindow.xaml` with a vector brand mark, clean sidebar spacing, single outer `ScrollViewer` (removing nested root `ScrollViewer`s from `ProfilesView`, `SettingsView`, and `AboutView`), consistent `MaxWidth="840"` page framing, and semantic Emergency, Recording, and Notice banners.
+- **Auto Click Page (`DashboardView`):** Added reactive live status pill, clearer control grouping, tabular KPI readouts (`Typography.NumeralAlignment="Tabular"`), and semantic inline validation/warning callouts.
+- **Macro Recorder Page (`MacroRecorderView`):** Organized Recording, Playback, Live Telemetry KPIs, Macro Library, and Timeline Editor with `ThemedProgressBarStyle`, `ThemedListBoxStyle`, reactive Recording/Playback status indicators, and an inset Action Properties well.
+- **Hotkeys Page (`HotkeysView`):** Added monospace shortcut keycap pills, semantic Active/Failed/Disabled status indicators, highlighted inline capture panels, and semantic conflict/warning callouts while keeping all default shortcuts and Emergency Stop protection unchanged.
+- **Profiles Page (`ProfilesView`):** Improved Active/Default summary bar, semantic status/validation callouts, compensated active-card borders, and inset inline rename / error-styled inline delete confirmation panels.
+- **Settings Page (`SettingsView`):** Consolidated Appearance and Language into a single card, subordinated `Start Overlay hidden` under `Enable floating Overlay`, upgraded the opacity slider to `ThemedSliderStyle`, and styled Reset confirmation with semantic warning callouts.
+- **About Page (`AboutView`):** Unified all three peer cards onto `CardStyle` (`Brush.Surface`), standardized headings to `SectionTitleStyle`, and added a vector brand identity header with version pill sourced directly from assembly metadata.
+- **Version Synchronization:** Synchronized centralized version metadata in `Directory.Build.props` to `1.2.0` / `1.2.0.0`.
+
+### Improved
+- **Keyboard Focus & Accessibility:** Added concentric 2-DIP focus rings with surface separation on selected sidebar navigation items (`NavButtonStyle`), restored WCAG 2.1 AA contrast (`>= 4.5:1`) on primary buttons containing nested `TextBlock`s and on the Dark-mode Active profile badge, and tightened `Brush.InputBorder` and `Brush.Warning` contrast ratios.
+- **Responsive Layout Resilience:** Verified English and Vietnamese layouts at both `1120×920` and minimum `860×600` DIP window bounds with zero clipping.
+
+### Fixed
+- **Dashboard Elapsed-Time KPI Clipping (`QA-001`):** Replaced the equal-width 4-column `UniformGrid` in `DashboardView` Statistics with a weighted `Grid` (`1.45*`, `MinWidth="156"` on Elapsed Time) so `00:00:00.000` remains fully visible at `860×600` DIP.
+- **Sidebar Vertical Overflow (`QA-002`):** Optimized sidebar vertical spacing in `MainWindow.xaml` so all six navigation items and all three utility selectors (`Active Profile`, `Appearance`, `Language`) remain visible at `600` DIP window height without triggering a sidebar scrollbar.
+- **Runtime EN → VI CheckBox Label Clipping:** Fixed `SettingsView` overlay checkboxes so longer Vietnamese labels re-measure cleanly without clipping during runtime language switching.
+- **High Contrast Hover Legibility:** Mapped `Brush.ItemHover` in `HighContrast.xaml` to `SystemColors.ControlColorKey` to preserve text contrast on hovered controls.
+
 ## [1.1.12] — UI Polish, Theme-Aware ToolTips & Default Settings
 
 UI polish release addressing Dark Mode readability, global ToolTip theming and wrapping, Auto Click defaults, and Settings clarity.

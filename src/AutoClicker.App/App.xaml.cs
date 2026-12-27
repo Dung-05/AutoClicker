@@ -53,6 +53,7 @@ public partial class App : System.Windows.Application
 
             _host.Start();
             _logger = _host.Services.GetRequiredService<ILogger<App>>();
+            (_host.Services.GetRequiredService<IThemeService>() as ThemeService)?.Initialize();
             _host.Services.GetRequiredService<ApplicationSettingsCoordinator>().Initialize();
             _host.Services.GetRequiredService<DashboardViewModel>().AttachHotkeys(_host.Services.GetRequiredService<IHotkeyManager>());
             _host.Services.GetRequiredService<ProfileCoordinator>().Initialize();
@@ -340,6 +341,15 @@ public partial class App : System.Windows.Application
                 catch (Exception ex)
                 {
                     logger?.LogError(ex, "Failed to dispose HotkeyManager during shutdown.");
+                }
+
+                try
+                {
+                    (services.GetService<IThemeService>() as IDisposable)?.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    logger?.LogError(ex, "Failed to dispose ThemeService during shutdown.");
                 }
             }
 

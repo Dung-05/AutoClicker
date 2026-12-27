@@ -13,36 +13,40 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel MaxWidth="860" HorizontalAlignment="Left" Margin="0,0,12,24">
-            <TextBlock Text="{Binding [Nav.Settings]}" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap" />
-            <TextBlock Margin="0,10,0,0" Text="{Binding [Settings.Page.Subtitle]}" FontSize="15" TextWrapping="Wrap"
-                       Foreground="{DynamicResource Brush.TextSecondary}" />
+    <StackPanel MaxWidth="840" HorizontalAlignment="Left" Margin="0,0,0,12">
+        <!-- Page Header -->
+        <TextBlock Text="{Binding [Nav.Settings]}" Style="{StaticResource PageTitleStyle}" />
+        <TextBlock Margin="0,8,0,0"
+                   Text="{Binding [Settings.Page.Subtitle]}"
+                   Style="{StaticResource PageSubtitleStyle}" />
 
-            <Border Margin="0,18,0,0"
-                    Padding="14"
-                    Background="{DynamicResource Brush.SurfaceAlt}"
-                    BorderBrush="{DynamicResource Brush.Error}"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Visibility="{Binding HasPersistenceError, Converter={StaticResource BoolToVisibility}}"
-                    AutomationProperties.AutomationId="SettingsPersistenceErrorBanner">
-                <TextBlock Text="{Binding PersistenceErrorMessage}"
-                           Foreground="{DynamicResource Brush.Error}"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           AutomationProperties.AutomationId="SettingsPersistenceErrorText" />
-            </Border>
+        <!-- Persistence Error Callout -->
+        <Border Margin="0,16,0,0"
+                Style="{StaticResource InlineErrorCalloutStyle}"
+                Visibility="{Binding HasPersistenceError, Converter={StaticResource BoolToVisibility}}"
+                AutomationProperties.AutomationId="SettingsPersistenceErrorBanner">
+            <TextBlock Text="{Binding PersistenceErrorMessage}"
+                       Foreground="{DynamicResource Brush.Error}"
+                       FontWeight="SemiBold"
+                       TextWrapping="Wrap"
+                       AutomationProperties.AutomationId="SettingsPersistenceErrorText" />
+        </Border>
 
-            <Border Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+        <!-- Card 1: Appearance & Language -->
+        <Border Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <StackPanel>
+                <!-- Appearance Row -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="210" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,16,0">
-                        <TextBlock Text="{Binding [Settings.Section.Appearance]}" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Margin="0,4,0,0" Text="{Binding [Settings.Section.AppearanceHint]}" TextWrapping="Wrap"
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SectionTitleStyle}"
+                                   Text="{Binding [Settings.Section.Appearance]}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Text="{Binding [Settings.Section.AppearanceHint]}"
+                                   TextWrapping="Wrap"
                                    Foreground="{DynamicResource Brush.TextSecondary}" />
                     </StackPanel>
                     <ComboBox Grid.Column="1"
@@ -51,19 +55,26 @@
                               SelectedValuePath="Value"
                               DisplayMemberPath="DisplayName"
                               SelectedValue="{Binding SelectedTheme}"
+                              AutomationProperties.Name="{Binding [Settings.Section.Appearance]}"
                               AutomationProperties.AutomationId="SettingsThemeComboBox" />
                 </Grid>
-            </Border>
 
-            <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                <Border Height="1"
+                        Margin="0,18,0,18"
+                        Background="{DynamicResource Brush.Border}" />
+
+                <!-- Language Row -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="210" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,16,0">
-                        <TextBlock Text="{Binding [Settings.Section.Language]}" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Margin="0,4,0,0" Text="{Binding [Settings.Section.LanguageHint]}" TextWrapping="Wrap"
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SectionTitleStyle}"
+                                   Text="{Binding [Settings.Section.Language]}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Text="{Binding [Settings.Section.LanguageHint]}"
+                                   TextWrapping="Wrap"
                                    Foreground="{DynamicResource Brush.TextSecondary}" />
                     </StackPanel>
                     <ComboBox Grid.Column="1"
@@ -72,135 +83,156 @@
                               SelectedValuePath="Value"
                               DisplayMemberPath="DisplayName"
                               SelectedValue="{Binding SelectedLanguage}"
+                              AutomationProperties.Name="{Binding [Settings.Section.Language]}"
                               AutomationProperties.AutomationId="SettingsLanguageComboBox" />
                 </Grid>
-            </Border>
+            </StackPanel>
+        </Border>
 
-            <TextBlock Margin="0,24,0,0" Text="{Binding [Settings.Section.Overlay]}" FontSize="20" FontWeight="SemiBold" />
-            <TextBlock Margin="0,6,0,0" Text="{Binding [Settings.Section.OverlayHint]}" TextWrapping="Wrap"
-                       Foreground="{DynamicResource Brush.TextSecondary}" />
+        <!-- Card 2: Floating Overlay -->
+        <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}"
+                           Text="{Binding [Settings.Section.Overlay]}" />
+                <TextBlock Margin="0,4,0,16"
+                           Text="{Binding [Settings.Section.OverlayHint]}"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource Brush.TextSecondary}" />
 
-            <Border Style="{StaticResource CardStyle}" Margin="0,14,0,0">
-                <StackPanel>
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
-                              Content="{Binding [Settings.Overlay.Enabled]}"
-                              IsChecked="{Binding OverlayEnabled, Mode=TwoWay}"
-                              AutomationProperties.AutomationId="SettingsOverlayEnabledCheckBox" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
-                              Margin="0,10,0,0"
-                              Content="{Binding [Settings.Overlay.StartHidden]}"
-                              IsChecked="{Binding OverlayStartHidden, Mode=TwoWay}"
-                              IsEnabled="{Binding OverlayEnabled}"
-                              AutomationProperties.AutomationId="SettingsOverlayStartHiddenCheckBox" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
-                              Margin="0,10,0,0"
-                              Content="{Binding [Settings.Overlay.AlwaysOnTop]}"
-                              IsChecked="{Binding OverlayAlwaysOnTop, Mode=TwoWay}"
-                              AutomationProperties.AutomationId="SettingsOverlayAlwaysOnTopCheckBox" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
-                              Margin="0,10,0,0"
-                              Content="{Binding [Settings.Overlay.MiniMode]}"
-                              ToolTip="{Binding [Settings.Overlay.MiniModeHint]}"
-                              IsChecked="{Binding OverlayMiniMode, Mode=TwoWay}"
-                              AutomationProperties.AutomationId="SettingsOverlayMiniModeCheckBox" />
-                    <TextBlock Margin="24,4,0,0"
-                               FontSize="12"
-                               Text="{Binding [Settings.Overlay.MiniModeHint]}"
-                               TextWrapping="Wrap"
-                               Foreground="{DynamicResource Brush.TextSecondary}"
-                               AutomationProperties.AutomationId="SettingsOverlayMiniModeHintText" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
-                              Margin="0,10,0,0"
-                              Content="{Binding [Settings.Overlay.RememberPosition]}"
-                              IsChecked="{Binding OverlayRememberPosition, Mode=TwoWay}"
-                              AutomationProperties.AutomationId="SettingsOverlayRememberPositionCheckBox" />
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
+                          Content="{Binding [Settings.Overlay.Enabled]}"
+                          IsChecked="{Binding OverlayEnabled, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="SettingsOverlayEnabledCheckBox" />
 
-                    <Grid Margin="0,14,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0"
-                                   Margin="0,0,12,0"
-                                   Text="{Binding [Overlay.Opacity]}"
-                                   VerticalAlignment="Center" />
-                        <Slider Grid.Column="1"
-                                Minimum="{Binding OverlayMinOpacity, Mode=OneTime}"
-                                Maximum="{Binding OverlayMaxOpacity, Mode=OneTime}"
-                                Value="{Binding OverlayOpacity, Mode=TwoWay}"
-                                TickFrequency="0.05"
-                                SmallChange="0.05"
-                                LargeChange="0.1"
-                                VerticalAlignment="Center"
-                                AutomationProperties.AutomationId="SettingsOverlayOpacitySlider" />
-                        <TextBlock Grid.Column="2"
-                                   Margin="12,0,0,0"
-                                   MinWidth="40"
-                                   TextAlignment="Right"
-                                   Text="{Binding OverlayOpacityText}"
-                                   VerticalAlignment="Center"
-                                   Foreground="{DynamicResource Brush.TextSecondary}" />
-                    </Grid>
-                </StackPanel>
-            </Border>
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
+                          Margin="26,10,0,0"
+                          Content="{Binding [Settings.Overlay.StartHidden]}"
+                          IsChecked="{Binding OverlayStartHidden, Mode=TwoWay}"
+                          IsEnabled="{Binding OverlayEnabled}"
+                          AutomationProperties.AutomationId="SettingsOverlayStartHiddenCheckBox" />
 
-            <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
-                <StackPanel>
-                    <TextBlock Text="{Binding [Settings.Reset.Title]}" FontSize="17" FontWeight="SemiBold" />
-                    <TextBlock Margin="0,4,0,0" Text="{Binding [Settings.Reset.Description]}" TextWrapping="Wrap"
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
+                          Margin="0,12,0,0"
+                          Content="{Binding [Settings.Overlay.AlwaysOnTop]}"
+                          IsChecked="{Binding OverlayAlwaysOnTop, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="SettingsOverlayAlwaysOnTopCheckBox" />
+
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
+                          Margin="0,12,0,0"
+                          Content="{Binding [Settings.Overlay.MiniMode]}"
+                          ToolTip="{Binding [Settings.Overlay.MiniModeHint]}"
+                          IsChecked="{Binding OverlayMiniMode, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="SettingsOverlayMiniModeCheckBox" />
+                <TextBlock Margin="27,4,0,0"
+                           FontSize="12"
+                           Text="{Binding [Settings.Overlay.MiniModeHint]}"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource Brush.TextSecondary}"
+                           AutomationProperties.AutomationId="SettingsOverlayMiniModeHintText" />
+
+                <CheckBox Style="{StaticResource ThemedCheckBoxStyle}"
+                          Margin="0,12,0,0"
+                          Content="{Binding [Settings.Overlay.RememberPosition]}"
+                          IsChecked="{Binding OverlayRememberPosition, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="SettingsOverlayRememberPositionCheckBox" />
+
+                <Border Height="1"
+                        Margin="0,18,0,16"
+                        Background="{DynamicResource Brush.Border}" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Margin="0,0,14,0"
+                               Text="{Binding [Overlay.Opacity]}"
+                               VerticalAlignment="Center" />
+                    <Slider Grid.Column="1"
+                            Style="{StaticResource ThemedSliderStyle}"
+                            Minimum="{Binding OverlayMinOpacity, Mode=OneTime}"
+                            Maximum="{Binding OverlayMaxOpacity, Mode=OneTime}"
+                            Value="{Binding OverlayOpacity, Mode=TwoWay}"
+                            TickFrequency="0.05"
+                            SmallChange="0.05"
+                            LargeChange="0.1"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding [Overlay.Opacity]}"
+                            AutomationProperties.AutomationId="SettingsOverlayOpacitySlider" />
+                    <TextBlock Grid.Column="2"
+                               Margin="14,0,0,0"
+                               MinWidth="42"
+                               TextAlignment="Right"
+                               FontWeight="SemiBold"
+                               Typography.NumeralAlignment="Tabular"
+                               Text="{Binding OverlayOpacityText}"
+                               VerticalAlignment="Center"
                                Foreground="{DynamicResource Brush.TextSecondary}" />
+                </Grid>
+            </StackPanel>
+        </Border>
 
-                    <Button Style="{StaticResource SecondaryButtonStyle}"
-                            Margin="0,14,0,0"
-                            HorizontalAlignment="Left"
-                            Content="{Binding [Settings.Reset.Button]}"
-                            Command="{Binding RequestResetCommand}"
-                            Visibility="{Binding IsResetConfirmationVisible, Converter={StaticResource InverseBoolToVisibility}}"
-                            AutomationProperties.AutomationId="SettingsResetButton" />
+        <!-- Card 3: Reset to Defaults -->
+        <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitleStyle}"
+                           Text="{Binding [Settings.Reset.Title]}" />
+                <TextBlock Margin="0,4,0,0"
+                           Text="{Binding [Settings.Reset.Description]}"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource Brush.TextSecondary}" />
 
-                    <Border Margin="0,14,0,0"
-                            Padding="14"
-                            Background="{DynamicResource Brush.SurfaceAlt}"
-                            BorderBrush="{DynamicResource Brush.Border}"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Visibility="{Binding IsResetConfirmationVisible, Converter={StaticResource BoolToVisibility}}"
-                            AutomationProperties.AutomationId="SettingsResetConfirmPanel">
-                        <StackPanel>
-                            <TextBlock Text="{Binding [Settings.Reset.ConfirmPrompt]}" TextWrapping="Wrap" />
-                            <WrapPanel Margin="0,12,0,0">
-                                <Button Style="{StaticResource PrimaryButtonStyle}"
-                                        Margin="0,0,8,0"
-                                        Content="{Binding [Settings.Reset.ConfirmButton]}"
-                                        Command="{Binding ConfirmResetCommand}"
-                                        AutomationProperties.AutomationId="SettingsResetConfirmButton" />
-                                <Button Style="{StaticResource SecondaryButtonStyle}"
-                                        Content="{Binding [Settings.Reset.CancelButton]}"
-                                        Command="{Binding CancelResetCommand}"
-                                        AutomationProperties.AutomationId="SettingsResetCancelButton" />
-                            </WrapPanel>
-                        </StackPanel>
-                    </Border>
+                <Button Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Left"
+                        Content="{Binding [Settings.Reset.Button]}"
+                        Command="{Binding RequestResetCommand}"
+                        Visibility="{Binding IsResetConfirmationVisible, Converter={StaticResource InverseBoolToVisibility}}"
+                        AutomationProperties.AutomationId="SettingsResetButton" />
 
-                    <TextBlock Margin="0,12,0,0"
-                               Text="{Binding ResetStatusMessage}"
-                               TextWrapping="Wrap"
-                               Visibility="{Binding HasResetStatus, Converter={StaticResource BoolToVisibility}}"
-                               AutomationProperties.AutomationId="SettingsResetStatusText">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsResetStatusError}" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-    </ScrollViewer>
+                <Border Margin="0,16,0,0"
+                        Style="{StaticResource InlineWarningCalloutStyle}"
+                        Padding="14,12"
+                        Visibility="{Binding IsResetConfirmationVisible, Converter={StaticResource BoolToVisibility}}"
+                        AutomationProperties.AutomationId="SettingsResetConfirmPanel">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [Settings.Reset.ConfirmPrompt]}"
+                                   TextWrapping="Wrap" />
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,0,8,6"
+                                    Content="{Binding [Settings.Reset.ConfirmButton]}"
+                                    Command="{Binding ConfirmResetCommand}"
+                                    AutomationProperties.AutomationId="SettingsResetConfirmButton" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,0,6"
+                                    Content="{Binding [Settings.Reset.CancelButton]}"
+                                    Command="{Binding CancelResetCommand}"
+                                    AutomationProperties.AutomationId="SettingsResetCancelButton" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Margin="0,12,0,0"
+                           FontWeight="SemiBold"
+                           Text="{Binding ResetStatusMessage}"
+                           TextWrapping="Wrap"
+                           Visibility="{Binding HasResetStatus, Converter={StaticResource BoolToVisibility}}"
+                           AutomationProperties.AutomationId="SettingsResetStatusText">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsResetStatusError}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
 </UserControl>

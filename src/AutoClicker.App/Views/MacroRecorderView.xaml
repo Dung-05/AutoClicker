@@ -22,17 +22,98 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel MaxWidth="860" HorizontalAlignment="Left">
-        <TextBlock Text="{Binding [Nav.MacroRecorder]}" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap" />
-        <TextBlock Margin="0,10,0,0" Text="{Binding [Page.MacroRecorder.Description]}" FontSize="15" TextWrapping="Wrap"
-                   Foreground="{DynamicResource Brush.TextSecondary}" />
+    <StackPanel MaxWidth="840" HorizontalAlignment="Left" Margin="0,0,0,12">
+        <!-- Page Header + Reactive Live Status Pill -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock Text="{Binding [Nav.MacroRecorder]}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Margin="0,8,0,0"
+                           Text="{Binding [Page.MacroRecorder.Description]}"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+            <Border Grid.Column="1"
+                    VerticalAlignment="Top"
+                    Margin="0,6,0,0"
+                    Padding="12,6"
+                    CornerRadius="12"
+                    Background="{DynamicResource Brush.SurfaceAlt}"
+                    BorderThickness="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsRecordingActive}" Value="True">
+                                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Recording}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsPlaybackActive}" Value="True">
+                                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{DynamicResource Brush.TextDisabled}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRecordingActive}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource Brush.Recording}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsPlaybackActive}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource Brush.Success}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="{Binding StatusText}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRecordingActive}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Recording}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsPlaybackActive}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </Grid>
 
-        <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0" Visibility="{Binding HasMessage, Converter={StaticResource BoolToVisibility}}">
-            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontWeight="SemiBold"
+        <!-- Semantic Status / Error Callout -->
+        <Border Margin="0,16,0,0"
+                Padding="14,12"
+                Background="{DynamicResource Brush.SurfaceAlt}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Visibility="{Binding HasMessage, Converter={StaticResource BoolToVisibility}}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding MessageIsError}" Value="True">
+                            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Error}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Text="{Binding Message}"
+                       TextWrapping="Wrap"
+                       FontWeight="SemiBold"
                        AutomationProperties.AutomationId="MacroMessage">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding MessageIsError}" Value="True">
                                 <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
@@ -43,27 +124,30 @@
             </TextBlock>
         </Border>
 
-        <!-- Recording -->
-        <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+        <!-- Stage 1: Recording Preparation & Control -->
+        <Border Style="{StaticResource CardStyle}" Margin="0,20,0,0">
             <StackPanel>
                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Macro.Section.Recording]}" />
-                <WrapPanel Margin="0,10,0,0">
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,8"
+
+                <WrapPanel Margin="0,12,0,0">
+                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,10"
                               Content="{Binding [Macro.RecordMouse]}" IsChecked="{Binding RecordMouse, Mode=TwoWay}"
                               IsEnabled="{Binding CanEditOptions}"
                               AutomationProperties.AutomationId="RecordMouseCheck" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,8"
+                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,10"
                               Content="{Binding [Macro.RecordMovement]}" IsChecked="{Binding RecordMovement, Mode=TwoWay}"
                               IsEnabled="{Binding CanEditMovement}"
                               AutomationProperties.AutomationId="RecordMovementCheck" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,8"
+                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" Margin="0,0,20,10"
                               Content="{Binding [Macro.RecordKeyboard]}" IsChecked="{Binding RecordKeyboard, Mode=TwoWay}"
                               IsEnabled="{Binding CanEditOptions}"
                               AutomationProperties.AutomationId="RecordKeyboardCheck" />
                 </WrapPanel>
 
-                <Border Margin="0,0,0,10" Padding="12" CornerRadius="8" BorderThickness="1"
-                        BorderBrush="{DynamicResource Brush.Error}" Background="{DynamicResource Brush.SurfaceAlt}"
+                <!-- Keyboard Privacy Acknowledgement Callout -->
+                <Border Margin="0,2,0,12"
+                        Style="{StaticResource InlineWarningCalloutStyle}"
+                        Padding="14,12"
                         Visibility="{Binding ShowKeyboardWarning, Converter={StaticResource BoolToVisibility}}"
                         AutomationProperties.AutomationId="KeyboardWarning">
                     <StackPanel>
@@ -75,13 +159,15 @@
                     </StackPanel>
                 </Border>
 
-                <StackPanel Margin="0,0,0,10">
+                <StackPanel Margin="0,2,0,0">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.MoveInterval]}" />
                     <TextBox Style="{StaticResource SmallBox}" HorizontalAlignment="Left"
                              Text="{Binding MoveIntervalText, UpdateSourceTrigger=PropertyChanged}"
                              IsEnabled="{Binding CanEditMovement}"
                              AutomationProperties.AutomationId="MoveIntervalBox" />
                 </StackPanel>
+
+                <Border Height="1" Margin="0,16,0,14" Background="{DynamicResource Brush.Border}" />
 
                 <WrapPanel>
                     <Button Style="{StaticResource PrimaryToolButton}"
@@ -108,53 +194,77 @@
                     </Button>
                 </WrapPanel>
 
-                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                    <StackPanel>
+                <Border Height="1" Margin="0,8,0,14" Background="{DynamicResource Brush.Border}" />
+
+                <!-- Quick Save Bar -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Name]}" />
-                        <TextBox Style="{StaticResource InputTextBoxStyle}" Width="240"
+                        <TextBox Style="{StaticResource InputTextBoxStyle}"
                                  Text="{Binding Library.MacroName, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{Binding [Macro.Name]}"
                                  AutomationProperties.AutomationId="MacroNameBox" />
                     </StackPanel>
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom" Margin="12,0,0,0"
-                            Content="{Binding [Macro.Save]}" Command="{Binding Library.SaveMacroCommand}"
+                    <Button Grid.Column="1"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            MinWidth="96"
+                            VerticalAlignment="Bottom"
+                            Content="{Binding [Macro.Save]}"
+                            Command="{Binding Library.SaveMacroCommand}"
                             AutomationProperties.AutomationId="SaveMacroButton" />
-                </StackPanel>
+                </Grid>
             </StackPanel>
         </Border>
 
-        <!-- Playback -->
+        <!-- Stage 2: Playback & Execution Feedback -->
         <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
             <StackPanel>
                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Macro.Section.Playback]}" />
-                <StackPanel Margin="0,10,0,0">
+
+                <StackPanel Margin="0,12,0,0">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Selected]}" />
-                    <ComboBox ItemsSource="{Binding Macros}" SelectedItem="{Binding SelectedMacro, Mode=TwoWay}"
+                    <ComboBox ItemsSource="{Binding Macros}"
+                              SelectedItem="{Binding SelectedMacro, Mode=TwoWay}"
                               DisplayMemberPath="Label"
-                              HorizontalAlignment="Left" MinWidth="320"
+                              HorizontalAlignment="Left"
+                              MinWidth="340"
+                              AutomationProperties.Name="{Binding [Macro.Selected]}"
                               AutomationProperties.AutomationId="MacroSelectCombo" />
                 </StackPanel>
-                <WrapPanel Margin="0,12,0,0">
-                    <StackPanel Margin="0,0,16,12">
+
+                <WrapPanel Margin="0,14,0,0">
+                    <StackPanel Margin="0,0,16,10">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.LoopMode]}" />
                         <ComboBox ItemsSource="{Binding LoopOptions}" SelectedValuePath="Value"
                                   SelectedValue="{Binding LoopMode, Mode=TwoWay}" DisplayMemberPath="DisplayName"
-                                  MinWidth="170" AutomationProperties.AutomationId="LoopModeCombo" />
+                                  MinWidth="170"
+                                  AutomationProperties.Name="{Binding [Macro.LoopMode]}"
+                                  AutomationProperties.AutomationId="LoopModeCombo" />
                     </StackPanel>
-                    <StackPanel Margin="0,0,16,12">
+                    <StackPanel Margin="0,0,16,10">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.RepeatCount]}" />
                         <TextBox Style="{StaticResource SmallBox}" IsEnabled="{Binding IsRepeatCountEnabled}"
                                  Text="{Binding RepeatCountText, UpdateSourceTrigger=PropertyChanged}"
                                  AutomationProperties.AutomationId="MacroRepeatCountBox" />
                     </StackPanel>
-                    <StackPanel Margin="0,0,16,12">
+                    <StackPanel Margin="0,0,16,10">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Speed]}" />
                         <TextBox Style="{StaticResource SmallBox}"
                                  Text="{Binding SpeedText, UpdateSourceTrigger=PropertyChanged}"
                                  AutomationProperties.AutomationId="MacroSpeedBox" />
                     </StackPanel>
                 </WrapPanel>
-                <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding [Macro.SpeedNote]}"
+
+                <TextBlock Margin="0,0,0,14"
+                           FontSize="12"
+                           TextWrapping="Wrap"
+                           Text="{Binding [Macro.SpeedNote]}"
                            Foreground="{DynamicResource Brush.TextSecondary}" />
+
                 <WrapPanel>
                     <Button Style="{StaticResource PrimaryToolButton}"
                             Command="{Binding PlayCommand}" AutomationProperties.AutomationId="PlayMacroButton">
@@ -198,10 +308,71 @@
             </StackPanel>
         </Border>
 
-        <!-- Information -->
+        <!-- Live Execution Telemetry & Progress -->
         <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
             <StackPanel>
                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Macro.Section.Info]}" />
+
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource InsetPanelStyle}" Padding="14,10">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4" Text="{Binding [Macro.Status]}" />
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding StatusText}" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="MacroStatusText">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRecordingActive}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Recording}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsPlaybackActive}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource InsetPanelStyle}" Padding="14,10">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4" Text="{Binding [Macro.Duration]}" />
+                            <TextBlock FontSize="18" FontWeight="SemiBold"
+                                       Typography.NumeralAlignment="Tabular"
+                                       Text="{Binding DurationText}"
+                                       AutomationProperties.AutomationId="MacroDurationText" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4" Style="{StaticResource InsetPanelStyle}" Padding="14,10">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4" Text="{Binding [Macro.Actions]}" />
+                            <TextBlock FontSize="18" FontWeight="SemiBold"
+                                       Typography.NumeralAlignment="Tabular"
+                                       Text="{Binding ActionCountText}"
+                                       AutomationProperties.AutomationId="MacroActionCountText" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <ProgressBar Margin="0,14,0,0"
+                             Height="8"
+                             Style="{StaticResource ThemedProgressBarStyle}"
+                             Minimum="0"
+                             Maximum="100"
+                             Value="{Binding ProgressPercent, Mode=OneWay}"
+                             AutomationProperties.AutomationId="MacroProgressBar" />
+
                 <Grid Margin="0,10,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -210,102 +381,105 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Margin="0,0,16,6" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Status]}" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" FontWeight="SemiBold" Text="{Binding StatusText}"
-                               AutomationProperties.AutomationId="MacroStatusText" />
-                    <TextBlock Grid.Row="1" Margin="0,0,16,6" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Duration]}" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DurationText}"
-                               AutomationProperties.AutomationId="MacroDurationText" />
-                    <TextBlock Grid.Row="2" Margin="0,0,16,6" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Actions]}" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ActionCountText}"
-                               AutomationProperties.AutomationId="MacroActionCountText" />
-                    <TextBlock Grid.Row="3" Margin="0,0,16,6" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Progress]}" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ProgressText}" TextWrapping="Wrap"
+                    <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,16,4" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Progress]}" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,0,0,4"
+                               Typography.NumeralAlignment="Tabular"
+                               Text="{Binding ProgressText}" TextWrapping="Wrap"
                                AutomationProperties.AutomationId="MacroProgressText" />
-                    <TextBlock Grid.Row="4" Margin="0,0,16,6" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.CurrentAction]}" />
-                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding CurrentActionText}" TextWrapping="Wrap"
+                    <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,16,0" Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.CurrentAction]}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1"
+                               Text="{Binding CurrentActionText}" TextWrapping="Wrap"
+                               Foreground="{DynamicResource Brush.TextSecondary}"
                                AutomationProperties.AutomationId="MacroCurrentActionText" />
                 </Grid>
-                <ProgressBar Margin="0,8,0,0" Height="8" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}"
-                             AutomationProperties.AutomationId="MacroProgressBar" />
             </StackPanel>
         </Border>
 
-        <!-- Macro Library -->
+        <!-- Stage 3A: Macro Library -->
         <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
             <StackPanel>
                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Macro.Section.Library]}" />
-                <WrapPanel Margin="0,10,0,0">
-                    <StackPanel Margin="0,0,12,8">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Library.Search]}" />
-                        <TextBox Style="{StaticResource InputTextBoxStyle}" Width="240"
-                                 Text="{Binding Library.SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                 IsEnabled="{Binding Library.IsInteractive}"
-                                 AutomationProperties.AutomationId="MacroSearchBox" />
-                    </StackPanel>
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+
+                <StackPanel Margin="0,12,0,10">
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Library.Search]}" />
+                    <TextBox Style="{StaticResource InputTextBoxStyle}"
+                             HorizontalAlignment="Left"
+                             Width="280"
+                             Text="{Binding Library.SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding Library.IsInteractive}"
+                             AutomationProperties.Name="{Binding [Macro.Library.Search]}"
+                             AutomationProperties.AutomationId="MacroSearchBox" />
+                </StackPanel>
+
+                <WrapPanel>
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.New]}" Command="{Binding Library.NewMacroCommand}"
                             AutomationProperties.AutomationId="NewMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Load]}" Command="{Binding Library.LoadMacroCommand}"
                             AutomationProperties.AutomationId="LoadMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.SaveAs]}" Command="{Binding Library.SaveAsMacroCommand}"
                             AutomationProperties.AutomationId="SaveAsMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Rename]}" Command="{Binding Library.RenameMacroCommand}"
                             AutomationProperties.AutomationId="RenameMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Duplicate]}" Command="{Binding Library.DuplicateMacroCommand}"
                             AutomationProperties.AutomationId="DuplicateMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Delete]}" Command="{Binding Library.DeleteMacroCommand}"
                             AutomationProperties.AutomationId="DeleteMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Import]}" Command="{Binding Library.ImportJsonCommand}"
                             AutomationProperties.AutomationId="ImportMacroButton" />
-                    <Button Style="{StaticResource ToolButton}" VerticalAlignment="Bottom"
+                    <Button Style="{StaticResource ToolButton}"
                             Content="{Binding [Macro.Library.Export]}" Command="{Binding Library.ExportJsonCommand}"
                             AutomationProperties.AutomationId="ExportMacroButton" />
                 </WrapPanel>
-                <ListBox ItemsSource="{Binding Library.LibraryMacros}"
+
+                <ListBox Style="{StaticResource ThemedListBoxStyle}"
+                         ItemsSource="{Binding Library.LibraryMacros}"
                          SelectedItem="{Binding Library.SelectedLibraryMacro, Mode=TwoWay}"
                          IsEnabled="{Binding Library.IsInteractive}"
                          MinHeight="110" MaxHeight="180" Margin="0,6,0,0"
-                         Background="{DynamicResource Brush.SurfaceAlt}"
-                         Foreground="{DynamicResource Brush.TextPrimary}"
-                         BorderBrush="{DynamicResource Brush.Border}"
+                         HorizontalContentAlignment="Stretch"
+                         AutomationProperties.Name="{Binding [Macro.Section.Library]}"
                          AutomationProperties.AutomationId="MacroLibraryList">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="2">
-                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Width="220" TextTrimming="CharacterEllipsis" />
-                                <TextBlock Margin="12,0,0,0" Foreground="{DynamicResource Brush.TextSecondary}">
+                            <Grid Margin="2,1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="1" Margin="12,0,0,0" Opacity="0.8" Typography.NumeralAlignment="Tabular">
                                     <Run Text="{Binding ActionCount, Mode=OneWay}" /><Run Text=" " /><Run><Run.Style><Style TargetType="Run"><Setter Property="Text" Value="{Binding DataContext[Macro.Library.ActionsUnit], RelativeSource={RelativeSource AncestorType=UserControl}, Mode=OneWay}" /><Style.Triggers><DataTrigger Binding="{Binding ActionCount}" Value="1"><Setter Property="Text" Value="{Binding DataContext[Macro.Library.ActionUnit], RelativeSource={RelativeSource AncestorType=UserControl}, Mode=OneWay}" /></DataTrigger></Style.Triggers></Style></Run.Style></Run>
                                 </TextBlock>
-                            </StackPanel>
+                            </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
         </Border>
 
-        <!-- Timeline Editor & Action Properties -->
+        <!-- Stage 3B: Timeline Editor & Action Properties -->
         <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
             <StackPanel>
                 <DockPanel>
                     <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding [Macro.Section.Timeline]}" />
-                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                    <TextBlock HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               FontSize="12.5"
+                               Typography.NumeralAlignment="Tabular"
                                Text="{Binding Timeline.SummaryText}"
                                Foreground="{DynamicResource Brush.TextSecondary}"
                                AutomationProperties.AutomationId="TimelineSummaryText" />
                 </DockPanel>
 
-                <WrapPanel Margin="0,10,0,0">
+                <WrapPanel Margin="0,12,0,0">
                     <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Timeline.Undo]}"
                             Command="{Binding Timeline.UndoCommand}" AutomationProperties.AutomationId="TimelineUndoButton" />
                     <Button Style="{StaticResource ToolButton}" Content="{Binding [Macro.Timeline.Redo]}"
@@ -324,113 +498,141 @@
                             Command="{Binding Timeline.DeleteActionCommand}" AutomationProperties.AutomationId="TimelineDeleteButton" />
                 </WrapPanel>
 
-                <ListBox ItemsSource="{Binding Timeline.Rows}"
+                <ListBox Style="{StaticResource ThemedListBoxStyle}"
+                         ItemsSource="{Binding Timeline.Rows}"
                          SelectedIndex="{Binding Timeline.SelectedIndex, Mode=TwoWay}"
                          IsEnabled="{Binding Timeline.IsEditingEnabled}"
-                         MinHeight="140" MaxHeight="240" Margin="0,4,0,12"
-                         Background="{DynamicResource Brush.SurfaceAlt}"
-                         Foreground="{DynamicResource Brush.TextPrimary}"
-                         BorderBrush="{DynamicResource Brush.Border}"
+                         MinHeight="140" MaxHeight="240" Margin="0,4,0,14"
+                         HorizontalContentAlignment="Stretch"
+                         AutomationProperties.Name="{Binding [Macro.Section.Timeline]}"
                          AutomationProperties.AutomationId="TimelineActionList">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="2">
-                                <TextBlock Text="{Binding DisplayNumber, StringFormat=#{0}}" Width="38" FontWeight="SemiBold" />
-                                <TextBlock Text="{Binding OffsetText}" Width="74" Foreground="{DynamicResource Brush.TextSecondary}" />
-                                <TextBlock Text="{Binding DelayText}" Width="70" Foreground="{DynamicResource Brush.TextSecondary}" />
-                                <TextBlock Text="{Binding Description}" />
-                            </StackPanel>
+                            <Grid Margin="2,1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="42" />
+                                    <ColumnDefinition Width="76" />
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding DisplayNumber, StringFormat=#{0}}" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" />
+                                <TextBlock Grid.Column="1" Text="{Binding OffsetText}" Opacity="0.8" Typography.NumeralAlignment="Tabular" />
+                                <TextBlock Grid.Column="2" Text="{Binding DelayText}" Opacity="0.8" Typography.NumeralAlignment="Tabular" />
+                                <TextBlock Grid.Column="3" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+                            </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
 
-                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Section.Properties]}" FontWeight="SemiBold" />
-                <WrapPanel Margin="0,8,0,0" IsEnabled="{Binding Timeline.IsEditingEnabled}">
-                    <StackPanel Margin="0,0,16,8">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Type]}" />
-                        <ComboBox ItemsSource="{Binding Timeline.ActionTypeOptions}"
-                                  SelectedValuePath="Value"
-                                  SelectedValue="{Binding Timeline.ActionType, Mode=TwoWay}"
-                                  DisplayMemberPath="DisplayName"
-                                  MinWidth="150"
-                                  AutomationProperties.AutomationId="TimelineTypeCombo" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,16,8">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.DelayBefore]}" />
-                        <TextBox Style="{StaticResource SmallBox}"
-                                 Text="{Binding Timeline.DelayBeforeMsText, UpdateSourceTrigger=PropertyChanged}"
-                                 AutomationProperties.AutomationId="TimelineDelayBox" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,16,8" Visibility="{Binding Timeline.SupportsButton, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Button]}" />
-                        <ComboBox ItemsSource="{Binding Timeline.ButtonOptions}"
-                                  SelectedValuePath="Value"
-                                  SelectedValue="{Binding Timeline.Button, Mode=TwoWay}"
-                                  DisplayMemberPath="DisplayName"
-                                  MinWidth="110"
-                                  AutomationProperties.AutomationId="TimelineButtonCombo" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,16,8" Visibility="{Binding Timeline.SupportsDuration, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Duration]}" />
-                        <TextBox Style="{StaticResource SmallBox}"
-                                 Text="{Binding Timeline.DurationMsText, UpdateSourceTrigger=PropertyChanged}"
-                                 AutomationProperties.AutomationId="TimelineDurationBox" />
-                    </StackPanel>
-                </WrapPanel>
+                <!-- Action Properties Inspector Well -->
+                <Border Style="{StaticResource InsetPanelStyle}" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabelStyle}"
+                                   Margin="0,0,0,10"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding [Macro.Section.Properties]}" />
 
-                <WrapPanel Margin="0,0,0,8"
-                           IsEnabled="{Binding Timeline.IsEditingEnabled}"
-                           Visibility="{Binding Timeline.SupportsPosition, Converter={StaticResource BoolToVisibility}}">
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,16,8"
-                              Content="{Binding [Macro.Timeline.UseCursor]}"
-                              IsChecked="{Binding Timeline.UseCursorPosition, Mode=TwoWay}"
-                              Visibility="{Binding Timeline.RequiresPosition, Converter={StaticResource BoolToVisibility}, FallbackValue=Visible}" />
-                    <StackPanel Margin="0,0,12,0">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Position]}" />
-                        <StackPanel Orientation="Horizontal">
-                            <TextBox Style="{StaticResource SmallBox}" Width="72"
-                                     Text="{Binding Timeline.XText, UpdateSourceTrigger=PropertyChanged}"
-                                     AutomationProperties.AutomationId="TimelineXBox" />
-                            <TextBox Style="{StaticResource SmallBox}" Width="72" Margin="8,0,0,0"
-                                     Text="{Binding Timeline.YText, UpdateSourceTrigger=PropertyChanged}"
-                                     AutomationProperties.AutomationId="TimelineYBox" />
-                            <Button Style="{StaticResource ToolButton}" Margin="8,0,0,0"
-                                    Content="{Binding [Macro.Timeline.Pick]}"
-                                    Command="{Binding Timeline.PickPositionCommand}"
-                                    AutomationProperties.AutomationId="TimelinePickButton" />
-                        </StackPanel>
-                    </StackPanel>
-                </WrapPanel>
+                        <WrapPanel IsEnabled="{Binding Timeline.IsEditingEnabled}">
+                            <StackPanel Margin="0,0,16,10">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Type]}" />
+                                <ComboBox ItemsSource="{Binding Timeline.ActionTypeOptions}"
+                                          SelectedValuePath="Value"
+                                          SelectedValue="{Binding Timeline.ActionType, Mode=TwoWay}"
+                                          DisplayMemberPath="DisplayName"
+                                          MinWidth="150"
+                                          AutomationProperties.Name="{Binding [Macro.Timeline.Type]}"
+                                          AutomationProperties.AutomationId="TimelineTypeCombo" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,10">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.DelayBefore]}" />
+                                <TextBox Style="{StaticResource SmallBox}"
+                                         Text="{Binding Timeline.DelayBeforeMsText, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.AutomationId="TimelineDelayBox" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,10" Visibility="{Binding Timeline.SupportsButton, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Button]}" />
+                                <ComboBox ItemsSource="{Binding Timeline.ButtonOptions}"
+                                          SelectedValuePath="Value"
+                                          SelectedValue="{Binding Timeline.Button, Mode=TwoWay}"
+                                          DisplayMemberPath="DisplayName"
+                                          MinWidth="110"
+                                          AutomationProperties.Name="{Binding [Macro.Timeline.Button]}"
+                                          AutomationProperties.AutomationId="TimelineButtonCombo" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,10" Visibility="{Binding Timeline.SupportsDuration, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Duration]}" />
+                                <TextBox Style="{StaticResource SmallBox}"
+                                         Text="{Binding Timeline.DurationMsText, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.AutomationId="TimelineDurationBox" />
+                            </StackPanel>
+                        </WrapPanel>
 
-                <WrapPanel Margin="0,0,0,8"
-                           IsEnabled="{Binding Timeline.IsEditingEnabled}"
-                           Visibility="{Binding Timeline.SupportsKey, Converter={StaticResource BoolToVisibility}}">
-                    <StackPanel Margin="0,0,16,8">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.VirtualKey]}" />
-                        <TextBox Style="{StaticResource SmallBox}"
-                                 Text="{Binding Timeline.VirtualKeyText, UpdateSourceTrigger=PropertyChanged}"
-                                 AutomationProperties.AutomationId="TimelineVkBox" />
-                    </StackPanel>
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,16,12"
-                              Content="{Binding [Macro.Timeline.ExtendedKey]}"
-                              IsChecked="{Binding Timeline.IsExtendedKey, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
-                              Content="Ctrl" IsChecked="{Binding Timeline.ModControl, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
-                              Content="Shift" IsChecked="{Binding Timeline.ModShift, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
-                              Content="Alt" IsChecked="{Binding Timeline.ModAlt, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,0,12"
-                              Content="Win" IsChecked="{Binding Timeline.ModWin, Mode=TwoWay}" />
-                </WrapPanel>
+                        <WrapPanel Margin="0,2,0,0"
+                                   IsEnabled="{Binding Timeline.IsEditingEnabled}"
+                                   Visibility="{Binding Timeline.SupportsPosition, Converter={StaticResource BoolToVisibility}}">
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,16,10"
+                                      Content="{Binding [Macro.Timeline.UseCursor]}"
+                                      IsChecked="{Binding Timeline.UseCursorPosition, Mode=TwoWay}"
+                                      Visibility="{Binding Timeline.RequiresPosition, Converter={StaticResource BoolToVisibility}, FallbackValue=Visible}" />
+                            <StackPanel Margin="0,0,12,8">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.Position]}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource SmallBox}" Width="72"
+                                             Text="{Binding Timeline.XText, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.AutomationId="TimelineXBox" />
+                                    <TextBox Style="{StaticResource SmallBox}" Width="72" Margin="8,0,0,0"
+                                             Text="{Binding Timeline.YText, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.AutomationId="TimelineYBox" />
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            MinWidth="84"
+                                            Margin="8,0,0,0"
+                                            Content="{Binding [Macro.Timeline.Pick]}"
+                                            Command="{Binding Timeline.PickPositionCommand}"
+                                            AutomationProperties.AutomationId="TimelinePickButton" />
+                                </StackPanel>
+                            </StackPanel>
+                        </WrapPanel>
 
-                <TextBlock Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap"
-                           Text="{Binding Timeline.FormError}"
-                           Visibility="{Binding Timeline.HasFormError, Converter={StaticResource BoolToVisibility}}" />
+                        <WrapPanel Margin="0,2,0,0"
+                                   IsEnabled="{Binding Timeline.IsEditingEnabled}"
+                                   Visibility="{Binding Timeline.SupportsKey, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding [Macro.Timeline.VirtualKey]}" />
+                                <TextBox Style="{StaticResource SmallBox}"
+                                         Text="{Binding Timeline.VirtualKeyText, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.AutomationId="TimelineVkBox" />
+                            </StackPanel>
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,16,12"
+                                      Content="{Binding [Macro.Timeline.ExtendedKey]}"
+                                      IsChecked="{Binding Timeline.IsExtendedKey, Mode=TwoWay}" />
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
+                                      Content="Ctrl" IsChecked="{Binding Timeline.ModControl, Mode=TwoWay}" />
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
+                                      Content="Shift" IsChecked="{Binding Timeline.ModShift, Mode=TwoWay}" />
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,12,12"
+                                      Content="Alt" IsChecked="{Binding Timeline.ModAlt, Mode=TwoWay}" />
+                            <CheckBox Style="{StaticResource ThemedCheckBoxStyle}" VerticalAlignment="Bottom" Margin="0,0,0,12"
+                                      Content="Win" IsChecked="{Binding Timeline.ModWin, Mode=TwoWay}" />
+                        </WrapPanel>
+
+                        <Border Margin="0,8,0,0"
+                                Style="{StaticResource InlineErrorCalloutStyle}"
+                                Padding="12,10"
+                                Visibility="{Binding Timeline.HasFormError, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Foreground="{DynamicResource Brush.Error}"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Text="{Binding Timeline.FormError}" />
+                        </Border>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </Border>
 
-        <TextBlock Margin="0,16,0,0" TextWrapping="Wrap" Text="{Binding [Macro.Privacy]}"
+        <TextBlock Margin="0,14,0,0"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Text="{Binding [Macro.Privacy]}"
                    Foreground="{DynamicResource Brush.TextSecondary}" />
     </StackPanel>
 </UserControl>
